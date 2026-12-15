@@ -1,0 +1,3219 @@
+[
+  {
+    "title": "Feature rollout flowchart",
+    "collection": "product",
+    "path": "product/feature-rollout-flowchart.md",
+    "mode": "Creates files",
+    "prompt": "Draw \"Feature rollout flowchart\" in Hitet. Start at \"Enroll pilot\" and ask \"Activation improves?\". Yes leads to \"Expand cohort\". No leads to \"Interview drop-offs\" and then back to the decision. Add this review reminder beside the flow: Pause if support tickets rise even when activation improves.",
+    "check": "Follow both exits from \"Activation improves?\". Only \"Interview drop-offs\" should loop back. The reminder belongs beside the flow.",
+    "steps": [
+      {
+        "name": "create_board",
+        "arguments": {
+          "title": "Feature rollout flowchart",
+          "flowchart": {
+            "direction": "TB",
+            "nodes": [
+              {
+                "id": "begin",
+                "label": "Enroll pilot",
+                "shape": "start"
+              },
+              {
+                "id": "gate",
+                "label": "Activation improves?",
+                "shape": "decision"
+              },
+              {
+                "id": "pass",
+                "label": "Expand cohort",
+                "shape": "end"
+              },
+              {
+                "id": "retry",
+                "label": "Interview drop-offs",
+                "shape": "process"
+              }
+            ],
+            "edges": [
+              {
+                "from": "begin",
+                "to": "gate"
+              },
+              {
+                "from": "gate",
+                "to": "pass",
+                "label": "Yes"
+              },
+              {
+                "from": "gate",
+                "to": "retry",
+                "label": "No"
+              },
+              {
+                "from": "retry",
+                "to": "gate"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "add_to_board",
+        "arguments": {
+          "board_id": "BOARD_ID",
+          "stickies": [
+            {
+              "text": "Pause if support tickets rise even when activation improves.",
+              "color": "yellow"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Product discovery tree",
+    "collection": "product",
+    "path": "product/product-discovery-tree.md",
+    "mode": "Creates files",
+    "prompt": "Create a standalone Hitet mind map titled \"Product discovery tree\". Use these branches: First session (Connect a data source, Invite a teammate); Return visit (Reopen last project, Complete a second task); Friction (Expired invite, Missing sample data). Add a separate Review branch with the question “Which obstacle prevents a second visit?”",
+    "check": "Check for four first-level branches. \"Complete a second task\" should belong under \"Return visit\". Leave the review question open until you have evidence.",
+    "steps": [
+      {
+        "name": "create_mindmap",
+        "arguments": {
+          "outline": "Product discovery tree\n- First session\n  - Connect a data source\n  - Invite a teammate\n- Return visit\n  - Reopen last project\n  - Complete a second task\n- Friction\n  - Expired invite\n  - Missing sample data",
+          "layout": "right"
+        }
+      },
+      {
+        "name": "add_to_mindmap",
+        "arguments": {
+          "mindmap_id": "MINDMAP_ID",
+          "outline": "- Review\n  - Which obstacle prevents a second visit?"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Product requirements document",
+    "collection": "product",
+    "path": "product/product-requirements-document.md",
+    "mode": "Creates files",
+    "prompt": "Write a Hitet doc called \"Product requirements document\". Goal: Help new editors publish a first page without a tutorial. Context: A blank editor hides the first useful action. Approach: Offer an editable sample and a blank starting point. Out of scope: Changing the billing funnel. End with these two unchecked review items: A new account can publish and remove a sample without touching another project. Compare first publication and seven-day return rates separately.",
+    "check": "Confirm the document treats “Changing the billing funnel” as outside the scope. Leave both review items unchecked until verified.",
+    "steps": [
+      {
+        "name": "create_doc",
+        "arguments": {
+          "title": "Product requirements document",
+          "markdown": "## Goal\nHelp new editors publish a first page without a tutorial.\n\n## Context\nA blank editor hides the first useful action.\n\n## Approach\nOffer an editable sample and a blank starting point.\n\n## Out of scope\nChanging the billing funnel"
+        }
+      },
+      {
+        "name": "append_to_doc",
+        "arguments": {
+          "doc_id": "DOC_ID",
+          "markdown": "## Review\n- [ ] A new account can publish and remove a sample without touching another project.\n- [ ] Compare first publication and seven-day return rates separately."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Sprint planning board",
+    "collection": "product",
+    "path": "product/sprint-planning-board.md",
+    "mode": "Creates files",
+    "prompt": "Create \"Sprint planning board\" in Hitet with lists Ready → Building → Acceptance. Put both tasks in Ready with their own checklists. Add starter page: Create sample fixture, Test blank option. Measure first publish: Exclude staff events, Check repeated clicks. Add this rule to the first card: Move the sample only after the blank path still works.",
+    "check": "Both cards should still be in Ready. Move the sample only after the blank path still works.",
+    "steps": [
+      {
+        "name": "create_kanban",
+        "arguments": {
+          "title": "Sprint planning board",
+          "lists": [
+            {
+              "title": "Ready"
+            },
+            {
+              "title": "Building"
+            },
+            {
+              "title": "Acceptance"
+            }
+          ]
+        }
+      },
+      {
+        "name": "add_kanban_cards",
+        "arguments": {
+          "kanban_id": "KANBAN_ID",
+          "cards": [
+            {
+              "title": "Add starter page",
+              "list": "Ready",
+              "checklist": [
+                "Create sample fixture",
+                "Test blank option"
+              ],
+              "description": "Move the sample only after the blank path still works."
+            },
+            {
+              "title": "Measure first publish",
+              "list": "Ready",
+              "checklist": [
+                "Exclude staff events",
+                "Check repeated clicks"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Beta feedback survey",
+    "collection": "product",
+    "path": "product/beta-feedback-survey.md",
+    "mode": "Creates files",
+    "prompt": "Draft \"Beta feedback survey\" in Hitet. Require a 1–5 score for “How easy was it to publish your first page?”. Only below 4, ask “What slowed you down?” with Finding the editor, Choosing a template, Sharing the page and Other as single-choice options. Ask everyone “What did you expect to see instead?” as optional text. Keep it unpublished.",
+    "check": "Preview scores 3 and 4. Only 3 should reveal “What slowed you down?”. Once responses exist, compare the follow-up count with eligible respondents. Compare low scores with first-session obstacles before expanding.",
+    "steps": [
+      {
+        "name": "create_form",
+        "arguments": {
+          "title": "Beta feedback survey",
+          "publish": false,
+          "questions": [
+            {
+              "title": "How easy was it to publish your first page?",
+              "type": "scale",
+              "min": 1,
+              "max": 5,
+              "required": true
+            },
+            {
+              "title": "What slowed you down?",
+              "type": "choice",
+              "options": [
+                "Finding the editor",
+                "Choosing a template",
+                "Sharing the page"
+              ],
+              "other": true,
+              "show_if": {
+                "question": "How easy was it to publish your first page?",
+                "op": "lt",
+                "value": "4"
+              }
+            },
+            {
+              "type": "long",
+              "title": "What did you expect to see instead?"
+            }
+          ]
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "FORM_ID"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Database migration decision flow",
+    "collection": "engineering",
+    "path": "engineering/database-migration-decision-flow.md",
+    "mode": "Creates files",
+    "prompt": "Draw \"Database migration decision flow\" in Hitet. Start at \"Compare shadow reads\" and ask \"Reports match?\". Yes leads to \"Switch reads\". No leads to \"Investigate mismatches\" and then back to the decision. Add this review reminder beside the flow: Keep writes on the original path until parity is verified.",
+    "check": "Follow both exits from \"Reports match?\". Only \"Investigate mismatches\" should loop back. The reminder belongs beside the flow.",
+    "steps": [
+      {
+        "name": "create_board",
+        "arguments": {
+          "title": "Database migration decision flow",
+          "flowchart": {
+            "direction": "LR",
+            "nodes": [
+              {
+                "id": "begin",
+                "label": "Compare shadow reads",
+                "shape": "start"
+              },
+              {
+                "id": "gate",
+                "label": "Reports match?",
+                "shape": "decision"
+              },
+              {
+                "id": "pass",
+                "label": "Switch reads",
+                "shape": "end"
+              },
+              {
+                "id": "retry",
+                "label": "Investigate mismatches",
+                "shape": "process"
+              }
+            ],
+            "edges": [
+              {
+                "from": "begin",
+                "to": "gate"
+              },
+              {
+                "from": "gate",
+                "to": "pass",
+                "label": "Yes"
+              },
+              {
+                "from": "gate",
+                "to": "retry",
+                "label": "No"
+              },
+              {
+                "from": "retry",
+                "to": "gate"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "add_to_board",
+        "arguments": {
+          "board_id": "BOARD_ID",
+          "stickies": [
+            {
+              "text": "Keep writes on the original path until parity is verified.",
+              "color": "yellow"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "System architecture map",
+    "collection": "engineering",
+    "path": "engineering/system-architecture-map.md",
+    "mode": "Creates files",
+    "prompt": "Create a standalone Hitet mind map titled \"System architecture map\". Use these branches: Query layer (Filters, Pagination); Storage (Current database, Shadow replica); Observability (Mismatch counts, Tail latency). Add a separate Review branch with the question “Which boundary owns normalization of dates?”",
+    "check": "Check for four first-level branches. \"Shadow replica\" should belong under \"Storage\". Leave the review question open until you have evidence.",
+    "steps": [
+      {
+        "name": "create_mindmap",
+        "arguments": {
+          "outline": "System architecture map\n- Query layer\n  - Filters\n  - Pagination\n- Storage\n  - Current database\n  - Shadow replica\n- Observability\n  - Mismatch counts\n  - Tail latency",
+          "layout": "map"
+        }
+      },
+      {
+        "name": "add_to_mindmap",
+        "arguments": {
+          "mindmap_id": "MINDMAP_ID",
+          "outline": "- Review\n  - Which boundary owns normalization of dates?"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Architecture decision record",
+    "collection": "engineering",
+    "path": "engineering/architecture-decision-record.md",
+    "mode": "Creates files",
+    "prompt": "Write a Hitet doc called \"Architecture decision record\". Goal: Choose how to validate a replacement reporting database. Context: Time-zone differences can change daily totals. Approach: Run both readers against a fixed historical interval and compare normalized output. Out of scope: Moving production writes. End with these two unchecked review items: Rows, totals and date boundaries match for the agreed fixtures. Record latency separately so one fast result cannot hide a count mismatch.",
+    "check": "Confirm the document treats “Moving production writes” as outside the scope. Leave both review items unchecked until verified.",
+    "steps": [
+      {
+        "name": "create_doc",
+        "arguments": {
+          "title": "Architecture decision record",
+          "markdown": "## Goal\nChoose how to validate a replacement reporting database.\n\n## Context\nTime-zone differences can change daily totals.\n\n## Approach\nRun both readers against a fixed historical interval and compare normalized output.\n\n## Out of scope\nMoving production writes"
+        }
+      },
+      {
+        "name": "append_to_doc",
+        "arguments": {
+          "doc_id": "DOC_ID",
+          "markdown": "## Review\n- [ ] Rows, totals and date boundaries match for the agreed fixtures.\n- [ ] Record latency separately so one fast result cannot hide a count mismatch."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Release checklist board",
+    "collection": "engineering",
+    "path": "engineering/release-checklist-board.md",
+    "mode": "Creates files",
+    "prompt": "Create \"Release checklist board\" in Hitet with lists Queued → Implementing → Verified. Put both tasks in Queued with their own checklists. Build parity fixtures: Include leap day, Include empty date range. Document rollback: Identify read switch, Rehearse in staging. Add this rule to the first card: Keep rollback open until someone other than the author can follow it.",
+    "check": "Both cards should still be in Queued. Keep rollback open until someone other than the author can follow it.",
+    "steps": [
+      {
+        "name": "create_kanban",
+        "arguments": {
+          "title": "Release checklist board",
+          "lists": [
+            {
+              "title": "Queued"
+            },
+            {
+              "title": "Implementing"
+            },
+            {
+              "title": "Verified"
+            }
+          ]
+        }
+      },
+      {
+        "name": "add_kanban_cards",
+        "arguments": {
+          "kanban_id": "KANBAN_ID",
+          "cards": [
+            {
+              "title": "Build parity fixtures",
+              "list": "Queued",
+              "checklist": [
+                "Include leap day",
+                "Include empty date range"
+              ],
+              "description": "Keep rollback open until someone other than the author can follow it."
+            },
+            {
+              "title": "Document rollback",
+              "list": "Queued",
+              "checklist": [
+                "Identify read switch",
+                "Rehearse in staging"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Developer experience survey",
+    "collection": "engineering",
+    "path": "engineering/developer-experience-survey.md",
+    "mode": "Creates files",
+    "prompt": "Draft \"Developer experience survey\" in Hitet. Require a 1–5 score for “How easy was the staging rehearsal?”. Only below 4, ask “Where did you lose time?” with Local setup, Fixture loading, Interpreting differences and Other as single-choice options. Ask everyone “Which instruction was unclear?” as optional text. Keep it unpublished.",
+    "check": "Preview scores 3 and 4. Only 3 should reveal “Where did you lose time?”. Once responses exist, compare the follow-up count with eligible respondents. Prioritize the slowest step shared by multiple engineers.",
+    "steps": [
+      {
+        "name": "create_form",
+        "arguments": {
+          "title": "Developer experience survey",
+          "publish": false,
+          "questions": [
+            {
+              "title": "How easy was the staging rehearsal?",
+              "type": "scale",
+              "min": 1,
+              "max": 5,
+              "required": true
+            },
+            {
+              "title": "Where did you lose time?",
+              "type": "choice",
+              "options": [
+                "Local setup",
+                "Fixture loading",
+                "Interpreting differences"
+              ],
+              "other": true,
+              "show_if": {
+                "question": "How easy was the staging rehearsal?",
+                "op": "lt",
+                "value": "4"
+              }
+            },
+            {
+              "type": "long",
+              "title": "Which instruction was unclear?"
+            }
+          ]
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "FORM_ID"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Remote job screening flowchart",
+    "collection": "career",
+    "path": "career/remote-job-screening-flowchart.md",
+    "mode": "Creates files",
+    "prompt": "Draw \"Remote job screening flowchart\" in Hitet. Start at \"Read listing\" and ask \"Location and hours fit?\". Yes leads to \"Review skill match\". No leads to \"Record reason to skip\" and then back to the decision. Add this review reminder beside the flow: Check eligibility against the original posting before investing time.",
+    "check": "Follow both exits from \"Location and hours fit?\". Only \"Record reason to skip\" should loop back. The reminder belongs beside the flow.",
+    "steps": [
+      {
+        "name": "create_board",
+        "arguments": {
+          "title": "Remote job screening flowchart",
+          "flowchart": {
+            "direction": "TB",
+            "nodes": [
+              {
+                "id": "begin",
+                "label": "Read listing",
+                "shape": "start"
+              },
+              {
+                "id": "gate",
+                "label": "Location and hours fit?",
+                "shape": "decision"
+              },
+              {
+                "id": "pass",
+                "label": "Review skill match",
+                "shape": "end"
+              },
+              {
+                "id": "retry",
+                "label": "Record reason to skip",
+                "shape": "process"
+              }
+            ],
+            "edges": [
+              {
+                "from": "begin",
+                "to": "gate"
+              },
+              {
+                "from": "gate",
+                "to": "pass",
+                "label": "Yes"
+              },
+              {
+                "from": "gate",
+                "to": "retry",
+                "label": "No"
+              },
+              {
+                "from": "retry",
+                "to": "gate"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "add_to_board",
+        "arguments": {
+          "board_id": "BOARD_ID",
+          "stickies": [
+            {
+              "text": "Check eligibility against the original posting before investing time.",
+              "color": "yellow"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Career roadmap for product analytics",
+    "collection": "career",
+    "path": "career/career-roadmap-for-product-analytics.md",
+    "mode": "Creates files",
+    "prompt": "Create a standalone Hitet mind map titled \"Career roadmap for product analytics\". Use these branches: Core skills (SQL joins, Cohort analysis); Portfolio (Retention case study, Experiment review); Interviews (Explain assumptions, Present trade-offs). Add a separate Review branch with the question “Which portfolio artifact demonstrates both SQL and communication?”",
+    "check": "Check for four first-level branches. \"Experiment review\" should belong under \"Portfolio\". Leave the review question open until you have evidence.",
+    "steps": [
+      {
+        "name": "create_mindmap",
+        "arguments": {
+          "outline": "Career roadmap for product analytics\n- Core skills\n  - SQL joins\n  - Cohort analysis\n- Portfolio\n  - Retention case study\n  - Experiment review\n- Interviews\n  - Explain assumptions\n  - Present trade-offs",
+          "layout": "down"
+        }
+      },
+      {
+        "name": "add_to_mindmap",
+        "arguments": {
+          "mindmap_id": "MINDMAP_ID",
+          "outline": "- Review\n  - Which portfolio artifact demonstrates both SQL and communication?"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Interview preparation worksheet",
+    "collection": "career",
+    "path": "career/interview-preparation-worksheet.md",
+    "mode": "Creates files",
+    "prompt": "Write a Hitet doc called \"Interview preparation worksheet\". Goal: Prepare a concise story about improving a reporting workflow. Context: The interviewer needs evidence of individual contribution. Approach: Outline situation, task, action and result with a source for every number. Out of scope: Inventing metrics or employer details. End with these two unchecked review items: A two-minute answer distinguishes personal decisions from team outcomes. Flag unsupported claims for removal before rehearsal.",
+    "check": "Confirm the document treats “Inventing metrics or employer details” as outside the scope. Leave both review items unchecked until verified.",
+    "steps": [
+      {
+        "name": "create_doc",
+        "arguments": {
+          "title": "Interview preparation worksheet",
+          "markdown": "## Goal\nPrepare a concise story about improving a reporting workflow.\n\n## Context\nThe interviewer needs evidence of individual contribution.\n\n## Approach\nOutline situation, task, action and result with a source for every number.\n\n## Out of scope\nInventing metrics or employer details"
+        }
+      },
+      {
+        "name": "append_to_doc",
+        "arguments": {
+          "doc_id": "DOC_ID",
+          "markdown": "## Review\n- [ ] A two-minute answer distinguishes personal decisions from team outcomes.\n- [ ] Flag unsupported claims for removal before rehearsal."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Job application tracker",
+    "collection": "career",
+    "path": "career/job-application-tracker.md",
+    "mode": "Creates files",
+    "prompt": "Create \"Job application tracker\" in Hitet with lists Saved → Applied → Interview. Put both tasks in Saved with their own checklists. Product analyst at Example Studio: Check time-zone overlap, Tailor portfolio link. Growth analyst at Sample Labs: Review role scope, Prepare cohort example. Add this rule to the first card: Move a role to Applied only after receiving submission confirmation.",
+    "check": "Both cards should still be in Saved. Move a role to Applied only after receiving submission confirmation.",
+    "steps": [
+      {
+        "name": "create_kanban",
+        "arguments": {
+          "title": "Job application tracker",
+          "lists": [
+            {
+              "title": "Saved"
+            },
+            {
+              "title": "Applied"
+            },
+            {
+              "title": "Interview"
+            }
+          ]
+        }
+      },
+      {
+        "name": "add_kanban_cards",
+        "arguments": {
+          "kanban_id": "KANBAN_ID",
+          "cards": [
+            {
+              "title": "Product analyst at Example Studio",
+              "list": "Saved",
+              "checklist": [
+                "Check time-zone overlap",
+                "Tailor portfolio link"
+              ],
+              "description": "Move a role to Applied only after receiving submission confirmation."
+            },
+            {
+              "title": "Growth analyst at Sample Labs",
+              "list": "Saved",
+              "checklist": [
+                "Review role scope",
+                "Prepare cohort example"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Mock interview feedback form",
+    "collection": "career",
+    "path": "career/mock-interview-feedback-form.md",
+    "mode": "Creates files",
+    "prompt": "Draft \"Mock interview feedback form\" in Hitet. Require a 1–5 score for “How clear was the candidate’s reasoning?”. Only below 4, ask “Where was more detail needed?” with Problem framing, Analysis, Recommendation and Other as single-choice options. Ask everyone “What follow-up question would help?” as optional text. Keep it unpublished.",
+    "check": "Preview scores 3 and 4. Only 3 should reveal “Where was more detail needed?”. Once responses exist, compare the follow-up count with eligible respondents. Use feedback to choose one practice topic for the next session.",
+    "steps": [
+      {
+        "name": "create_form",
+        "arguments": {
+          "title": "Mock interview feedback form",
+          "publish": false,
+          "questions": [
+            {
+              "title": "How clear was the candidate’s reasoning?",
+              "type": "scale",
+              "min": 1,
+              "max": 5,
+              "required": true
+            },
+            {
+              "title": "Where was more detail needed?",
+              "type": "choice",
+              "options": [
+                "Problem framing",
+                "Analysis",
+                "Recommendation"
+              ],
+              "other": true,
+              "show_if": {
+                "question": "How clear was the candidate’s reasoning?",
+                "op": "lt",
+                "value": "4"
+              }
+            },
+            {
+              "type": "long",
+              "title": "What follow-up question would help?"
+            }
+          ]
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "FORM_ID"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Usability test flowchart",
+    "collection": "research",
+    "path": "research/usability-test-flowchart.md",
+    "mode": "Creates files",
+    "prompt": "Draw \"Usability test flowchart\" in Hitet. Start at \"Show landing page\" and ask \"Finds signup unaided?\". Yes leads to \"Observe submission\". No leads to \"Ask where they looked\" and then back to the decision. Add this review reminder beside the flow: Do not reveal the button before recording the first attempt.",
+    "check": "Follow both exits from \"Finds signup unaided?\". Only \"Ask where they looked\" should loop back. The reminder belongs beside the flow.",
+    "steps": [
+      {
+        "name": "create_board",
+        "arguments": {
+          "title": "Usability test flowchart",
+          "flowchart": {
+            "direction": "LR",
+            "nodes": [
+              {
+                "id": "begin",
+                "label": "Show landing page",
+                "shape": "start"
+              },
+              {
+                "id": "gate",
+                "label": "Finds signup unaided?",
+                "shape": "decision"
+              },
+              {
+                "id": "pass",
+                "label": "Observe submission",
+                "shape": "end"
+              },
+              {
+                "id": "retry",
+                "label": "Ask where they looked",
+                "shape": "process"
+              }
+            ],
+            "edges": [
+              {
+                "from": "begin",
+                "to": "gate"
+              },
+              {
+                "from": "gate",
+                "to": "pass",
+                "label": "Yes"
+              },
+              {
+                "from": "gate",
+                "to": "retry",
+                "label": "No"
+              },
+              {
+                "from": "retry",
+                "to": "gate"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "add_to_board",
+        "arguments": {
+          "board_id": "BOARD_ID",
+          "stickies": [
+            {
+              "text": "Do not reveal the button before recording the first attempt.",
+              "color": "yellow"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Customer journey map",
+    "collection": "research",
+    "path": "research/customer-journey-map.md",
+    "mode": "Creates files",
+    "prompt": "Create a standalone Hitet mind map titled \"Customer journey map\". Use these branches: Discovery (Article footer, Referral page); Signup (Email field, Confirmation step); First issue (Inbox placement, Reading on mobile). Add a separate Review branch with the question “Where do participants expect confirmation?”",
+    "check": "Check for four first-level branches. \"Confirmation step\" should belong under \"Signup\". Leave the review question open until you have evidence.",
+    "steps": [
+      {
+        "name": "create_mindmap",
+        "arguments": {
+          "outline": "Customer journey map\n- Discovery\n  - Article footer\n  - Referral page\n- Signup\n  - Email field\n  - Confirmation step\n- First issue\n  - Inbox placement\n  - Reading on mobile",
+          "layout": "left"
+        }
+      },
+      {
+        "name": "add_to_mindmap",
+        "arguments": {
+          "mindmap_id": "MINDMAP_ID",
+          "outline": "- Review\n  - Where do participants expect confirmation?"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Research interview guide",
+    "collection": "research",
+    "path": "research/research-interview-guide.md",
+    "mode": "Creates files",
+    "prompt": "Write a Hitet doc called \"Research interview guide\". Goal: Understand how readers decide whether to subscribe. Context: Signup starts exceed confirmed subscriptions. Approach: Ask participants to narrate their last attempt before showing the current design. Out of scope: Collecting personal email addresses. End with these two unchecked review items: Each note separates observed behavior from the moderator’s interpretation. Record contradictory evidence alongside recurring themes.",
+    "check": "Confirm the document treats “Collecting personal email addresses” as outside the scope. Leave both review items unchecked until verified.",
+    "steps": [
+      {
+        "name": "create_doc",
+        "arguments": {
+          "title": "Research interview guide",
+          "markdown": "## Goal\nUnderstand how readers decide whether to subscribe.\n\n## Context\nSignup starts exceed confirmed subscriptions.\n\n## Approach\nAsk participants to narrate their last attempt before showing the current design.\n\n## Out of scope\nCollecting personal email addresses"
+        }
+      },
+      {
+        "name": "append_to_doc",
+        "arguments": {
+          "doc_id": "DOC_ID",
+          "markdown": "## Review\n- [ ] Each note separates observed behavior from the moderator’s interpretation.\n- [ ] Record contradictory evidence alongside recurring themes."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Research synthesis board",
+    "collection": "research",
+    "path": "research/research-synthesis-board.md",
+    "mode": "Creates files",
+    "prompt": "Create \"Research synthesis board\" in Hitet with lists Observations → Clustering → Validated. Put both tasks in Observations with their own checklists. Group missed confirmation prompts: Remove identifiers, Count distinct sessions. Review mobile failures: Compare screen sizes, Look for counterexamples. Add this rule to the first card: Promote a theme only when its evidence links are recorded.",
+    "check": "Both cards should still be in Observations. Promote a theme only when its evidence links are recorded.",
+    "steps": [
+      {
+        "name": "create_kanban",
+        "arguments": {
+          "title": "Research synthesis board",
+          "lists": [
+            {
+              "title": "Observations"
+            },
+            {
+              "title": "Clustering"
+            },
+            {
+              "title": "Validated"
+            }
+          ]
+        }
+      },
+      {
+        "name": "add_kanban_cards",
+        "arguments": {
+          "kanban_id": "KANBAN_ID",
+          "cards": [
+            {
+              "title": "Group missed confirmation prompts",
+              "list": "Observations",
+              "checklist": [
+                "Remove identifiers",
+                "Count distinct sessions"
+              ],
+              "description": "Promote a theme only when its evidence links are recorded."
+            },
+            {
+              "title": "Review mobile failures",
+              "list": "Observations",
+              "checklist": [
+                "Compare screen sizes",
+                "Look for counterexamples"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Usability testing questionnaire",
+    "collection": "research",
+    "path": "research/usability-testing-questionnaire.md",
+    "mode": "Creates files",
+    "prompt": "Draft \"Usability testing questionnaire\" in Hitet. Require a 1–5 score for “How easy was it to finish signup?”. Only below 4, ask “Which step was hardest?” with Finding signup, Entering details, Confirming subscription and Other as single-choice options. Ask everyone “What did you try next?” as optional text. Keep it unpublished.",
+    "check": "Preview scores 3 and 4. Only 3 should reveal “Which step was hardest?”. Once responses exist, compare the follow-up count with eligible respondents. Separate difficulty finding the form from difficulty submitting it.",
+    "steps": [
+      {
+        "name": "create_form",
+        "arguments": {
+          "title": "Usability testing questionnaire",
+          "publish": false,
+          "questions": [
+            {
+              "title": "How easy was it to finish signup?",
+              "type": "scale",
+              "min": 1,
+              "max": 5,
+              "required": true
+            },
+            {
+              "title": "Which step was hardest?",
+              "type": "choice",
+              "options": [
+                "Finding signup",
+                "Entering details",
+                "Confirming subscription"
+              ],
+              "other": true,
+              "show_if": {
+                "question": "How easy was it to finish signup?",
+                "op": "lt",
+                "value": "4"
+              }
+            },
+            {
+              "type": "long",
+              "title": "What did you try next?"
+            }
+          ]
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "FORM_ID"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Editorial approval diagram",
+    "collection": "marketing",
+    "path": "marketing/editorial-approval-diagram.md",
+    "mode": "Creates files",
+    "prompt": "Draw \"Editorial approval diagram\" in Hitet. Start at \"Submit draft\" and ask \"Claims supported?\". Yes leads to \"Schedule article\". No leads to \"Request sources\" and then back to the decision. Add this review reminder beside the flow: Check the dates of price comparisons before approval.",
+    "check": "Follow both exits from \"Claims supported?\". Only \"Request sources\" should loop back. The reminder belongs beside the flow.",
+    "steps": [
+      {
+        "name": "create_board",
+        "arguments": {
+          "title": "Editorial approval diagram",
+          "flowchart": {
+            "direction": "TB",
+            "nodes": [
+              {
+                "id": "begin",
+                "label": "Submit draft",
+                "shape": "start"
+              },
+              {
+                "id": "gate",
+                "label": "Claims supported?",
+                "shape": "decision"
+              },
+              {
+                "id": "pass",
+                "label": "Schedule article",
+                "shape": "end"
+              },
+              {
+                "id": "retry",
+                "label": "Request sources",
+                "shape": "process"
+              }
+            ],
+            "edges": [
+              {
+                "from": "begin",
+                "to": "gate"
+              },
+              {
+                "from": "gate",
+                "to": "pass",
+                "label": "Yes"
+              },
+              {
+                "from": "gate",
+                "to": "retry",
+                "label": "No"
+              },
+              {
+                "from": "retry",
+                "to": "gate"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "add_to_board",
+        "arguments": {
+          "board_id": "BOARD_ID",
+          "stickies": [
+            {
+              "text": "Check the dates of price comparisons before approval.",
+              "color": "yellow"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "SEO topic cluster map",
+    "collection": "marketing",
+    "path": "marketing/seo-topic-cluster-map.md",
+    "mode": "Creates files",
+    "prompt": "Create a standalone Hitet mind map titled \"SEO topic cluster map\". Use these branches: Buying guide (Evaluation criteria, Comparison table); Implementation (Setup checklist, Migration guide); Troubleshooting (Common mistakes, Support questions). Add a separate Review branch with the question “Which topic answers a distinct search intent?”",
+    "check": "Check for four first-level branches. \"Migration guide\" should belong under \"Implementation\". Leave the review question open until you have evidence.",
+    "steps": [
+      {
+        "name": "create_mindmap",
+        "arguments": {
+          "outline": "SEO topic cluster map\n- Buying guide\n  - Evaluation criteria\n  - Comparison table\n- Implementation\n  - Setup checklist\n  - Migration guide\n- Troubleshooting\n  - Common mistakes\n  - Support questions",
+          "layout": "right"
+        }
+      },
+      {
+        "name": "add_to_mindmap",
+        "arguments": {
+          "mindmap_id": "MINDMAP_ID",
+          "outline": "- Review\n  - Which topic answers a distinct search intent?"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Content brief for a comparison page",
+    "collection": "marketing",
+    "path": "marketing/content-brief-for-a-comparison-page.md",
+    "mode": "Creates files",
+    "prompt": "Write a Hitet doc called \"Content brief for a comparison page\". Goal: Help small teams choose a planning tool. Context: Readers need to compare setup time and collaboration options. Approach: Use one identical sample project for every product and record the test date. Out of scope: Unverified ranking claims. End with these two unchecked review items: Every comparison row links to a dated primary source or a documented test. Recheck pricing before publication.",
+    "check": "Confirm the document treats “Unverified ranking claims” as outside the scope. Leave both review items unchecked until verified.",
+    "steps": [
+      {
+        "name": "create_doc",
+        "arguments": {
+          "title": "Content brief for a comparison page",
+          "markdown": "## Goal\nHelp small teams choose a planning tool.\n\n## Context\nReaders need to compare setup time and collaboration options.\n\n## Approach\nUse one identical sample project for every product and record the test date.\n\n## Out of scope\nUnverified ranking claims"
+        }
+      },
+      {
+        "name": "append_to_doc",
+        "arguments": {
+          "doc_id": "DOC_ID",
+          "markdown": "## Review\n- [ ] Every comparison row links to a dated primary source or a documented test.\n- [ ] Recheck pricing before publication."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Editorial calendar Kanban",
+    "collection": "marketing",
+    "path": "marketing/editorial-calendar-kanban.md",
+    "mode": "Creates files",
+    "prompt": "Create \"Editorial calendar Kanban\" in Hitet with lists Pitched → Editing → Scheduled. Put both tasks in Pitched with their own checklists. Write setup comparison: Capture setup steps, Verify terminology. Prepare launch email: Add article link, Preview mobile layout. Add this rule to the first card: Do not schedule the email until the final URL works.",
+    "check": "Both cards should still be in Pitched. Do not schedule the email until the final URL works.",
+    "steps": [
+      {
+        "name": "create_kanban",
+        "arguments": {
+          "title": "Editorial calendar Kanban",
+          "lists": [
+            {
+              "title": "Pitched"
+            },
+            {
+              "title": "Editing"
+            },
+            {
+              "title": "Scheduled"
+            }
+          ]
+        }
+      },
+      {
+        "name": "add_kanban_cards",
+        "arguments": {
+          "kanban_id": "KANBAN_ID",
+          "cards": [
+            {
+              "title": "Write setup comparison",
+              "list": "Pitched",
+              "checklist": [
+                "Capture setup steps",
+                "Verify terminology"
+              ],
+              "description": "Do not schedule the email until the final URL works."
+            },
+            {
+              "title": "Prepare launch email",
+              "list": "Pitched",
+              "checklist": [
+                "Add article link",
+                "Preview mobile layout"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Newsletter reader poll",
+    "collection": "marketing",
+    "path": "marketing/newsletter-reader-poll.md",
+    "mode": "Creates files",
+    "prompt": "Draft \"Newsletter reader poll\" in Hitet. Require a 1–5 score for “How useful was the comparison?”. Only below 4, ask “What should we expand?” with Pricing details, Setup examples, Migration tips and Other as single-choice options. Ask everyone “Which decision remains difficult?” as optional text. Keep it unpublished.",
+    "check": "Preview scores 3 and 4. Only 3 should reveal “What should we expand?”. Once responses exist, compare the follow-up count with eligible respondents. Use the top unanswered question for a follow-up article.",
+    "steps": [
+      {
+        "name": "create_form",
+        "arguments": {
+          "title": "Newsletter reader poll",
+          "publish": false,
+          "questions": [
+            {
+              "title": "How useful was the comparison?",
+              "type": "scale",
+              "min": 1,
+              "max": 5,
+              "required": true
+            },
+            {
+              "title": "What should we expand?",
+              "type": "choice",
+              "options": [
+                "Pricing details",
+                "Setup examples",
+                "Migration tips"
+              ],
+              "other": true,
+              "show_if": {
+                "question": "How useful was the comparison?",
+                "op": "lt",
+                "value": "4"
+              }
+            },
+            {
+              "type": "long",
+              "title": "Which decision remains difficult?"
+            }
+          ]
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "FORM_ID"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Support ticket triage flow",
+    "collection": "support",
+    "path": "support/support-ticket-triage-flow.md",
+    "mode": "Creates files",
+    "prompt": "Draw \"Support ticket triage flow\" in Hitet. Start at \"Review export issue\" and ask \"Reproducible with sample data?\". Yes leads to \"Send to engineering\". No leads to \"Request minimal steps\" and then back to the decision. Add this review reminder beside the flow: Remove customer data before sharing a reproduction.",
+    "check": "Follow both exits from \"Reproducible with sample data?\". Only \"Request minimal steps\" should loop back. The reminder belongs beside the flow.",
+    "steps": [
+      {
+        "name": "create_board",
+        "arguments": {
+          "title": "Support ticket triage flow",
+          "flowchart": {
+            "direction": "LR",
+            "nodes": [
+              {
+                "id": "begin",
+                "label": "Review export issue",
+                "shape": "start"
+              },
+              {
+                "id": "gate",
+                "label": "Reproducible with sample data?",
+                "shape": "decision"
+              },
+              {
+                "id": "pass",
+                "label": "Send to engineering",
+                "shape": "end"
+              },
+              {
+                "id": "retry",
+                "label": "Request minimal steps",
+                "shape": "process"
+              }
+            ],
+            "edges": [
+              {
+                "from": "begin",
+                "to": "gate"
+              },
+              {
+                "from": "gate",
+                "to": "pass",
+                "label": "Yes"
+              },
+              {
+                "from": "gate",
+                "to": "retry",
+                "label": "No"
+              },
+              {
+                "from": "retry",
+                "to": "gate"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "add_to_board",
+        "arguments": {
+          "board_id": "BOARD_ID",
+          "stickies": [
+            {
+              "text": "Remove customer data before sharing a reproduction.",
+              "color": "yellow"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Help center structure",
+    "collection": "support",
+    "path": "support/help-center-structure.md",
+    "mode": "Creates files",
+    "prompt": "Create a standalone Hitet mind map titled \"Help center structure\". Use these branches: Getting started (First export, Supported formats); Troubleshooting (Blank rows, Wrong date range); Escalation (Sample file, Expected output). Add a separate Review branch with the question “Can a reader distinguish missing data from a filter error?”",
+    "check": "Check for four first-level branches. \"Wrong date range\" should belong under \"Troubleshooting\". Leave the review question open until you have evidence.",
+    "steps": [
+      {
+        "name": "create_mindmap",
+        "arguments": {
+          "outline": "Help center structure\n- Getting started\n  - First export\n  - Supported formats\n- Troubleshooting\n  - Blank rows\n  - Wrong date range\n- Escalation\n  - Sample file\n  - Expected output",
+          "layout": "map"
+        }
+      },
+      {
+        "name": "add_to_mindmap",
+        "arguments": {
+          "mindmap_id": "MINDMAP_ID",
+          "outline": "- Review\n  - Can a reader distinguish missing data from a filter error?"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Support handoff template",
+    "collection": "support",
+    "path": "support/support-handoff-template.md",
+    "mode": "Creates files",
+    "prompt": "Write a Hitet doc called \"Support handoff template\". Goal: Help the next shift continue an export investigation. Context: An empty export can be a valid result for the selected filters. Approach: Record the filter range, sample row count and observed file contents. Out of scope: Including a real customer file. End with these two unchecked review items: A teammate can reproduce the behavior using synthetic rows. State who owns the next update and when it is due.",
+    "check": "Confirm the document treats “Including a real customer file” as outside the scope. Leave both review items unchecked until verified.",
+    "steps": [
+      {
+        "name": "create_doc",
+        "arguments": {
+          "title": "Support handoff template",
+          "markdown": "## Goal\nHelp the next shift continue an export investigation.\n\n## Context\nAn empty export can be a valid result for the selected filters.\n\n## Approach\nRecord the filter range, sample row count and observed file contents.\n\n## Out of scope\nIncluding a real customer file"
+        }
+      },
+      {
+        "name": "append_to_doc",
+        "arguments": {
+          "doc_id": "DOC_ID",
+          "markdown": "## Review\n- [ ] A teammate can reproduce the behavior using synthetic rows.\n- [ ] State who owns the next update and when it is due."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Customer issue queue",
+    "collection": "support",
+    "path": "support/customer-issue-queue.md",
+    "mode": "Creates files",
+    "prompt": "Create \"Customer issue queue\" in Hitet with lists New → Investigating → Resolved. Put both tasks in New with their own checklists. Reproduce empty CSV: Create sample rows, Apply date filter. Revise troubleshooting article: Add empty-state example, Verify instructions. Add this rule to the first card: Resolve the issue only after testing the original filter combination.",
+    "check": "Both cards should still be in New. Resolve the issue only after testing the original filter combination.",
+    "steps": [
+      {
+        "name": "create_kanban",
+        "arguments": {
+          "title": "Customer issue queue",
+          "lists": [
+            {
+              "title": "New"
+            },
+            {
+              "title": "Investigating"
+            },
+            {
+              "title": "Resolved"
+            }
+          ]
+        }
+      },
+      {
+        "name": "add_kanban_cards",
+        "arguments": {
+          "kanban_id": "KANBAN_ID",
+          "cards": [
+            {
+              "title": "Reproduce empty CSV",
+              "list": "New",
+              "checklist": [
+                "Create sample rows",
+                "Apply date filter"
+              ],
+              "description": "Resolve the issue only after testing the original filter combination."
+            },
+            {
+              "title": "Revise troubleshooting article",
+              "list": "New",
+              "checklist": [
+                "Add empty-state example",
+                "Verify instructions"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Customer satisfaction survey",
+    "collection": "support",
+    "path": "support/customer-satisfaction-survey.md",
+    "mode": "Creates files",
+    "prompt": "Draft \"Customer satisfaction survey\" in Hitet. Require a 1–5 score for “How helpful was the reply?”. Only below 4, ask “What was missing?” with Clear steps, Timely reply, Working solution and Other as single-choice options. Ask everyone “What would have resolved the issue sooner?” as optional text. Keep it unpublished.",
+    "check": "Preview scores 3 and 4. Only 3 should reveal “What was missing?”. Once responses exist, compare the follow-up count with eligible respondents. Compare reply quality with resolution quality.",
+    "steps": [
+      {
+        "name": "create_form",
+        "arguments": {
+          "title": "Customer satisfaction survey",
+          "publish": false,
+          "questions": [
+            {
+              "title": "How helpful was the reply?",
+              "type": "scale",
+              "min": 1,
+              "max": 5,
+              "required": true
+            },
+            {
+              "title": "What was missing?",
+              "type": "choice",
+              "options": [
+                "Clear steps",
+                "Timely reply",
+                "Working solution"
+              ],
+              "other": true,
+              "show_if": {
+                "question": "How helpful was the reply?",
+                "op": "lt",
+                "value": "4"
+              }
+            },
+            {
+              "type": "long",
+              "title": "What would have resolved the issue sooner?"
+            }
+          ]
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "FORM_ID"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Adaptive lesson flowchart",
+    "collection": "education",
+    "path": "education/adaptive-lesson-flowchart.md",
+    "mode": "Creates files",
+    "prompt": "Draw \"Adaptive lesson flowchart\" in Hitet. Start at \"Show sample chart\" and ask \"Identifies the units?\". Yes leads to \"Compare trends\". No leads to \"Review axis labels\" and then back to the decision. Add this review reminder beside the flow: Use a different chart for the retry to check transfer.",
+    "check": "Follow both exits from \"Identifies the units?\". Only \"Review axis labels\" should loop back. The reminder belongs beside the flow.",
+    "steps": [
+      {
+        "name": "create_board",
+        "arguments": {
+          "title": "Adaptive lesson flowchart",
+          "flowchart": {
+            "direction": "TB",
+            "nodes": [
+              {
+                "id": "begin",
+                "label": "Show sample chart",
+                "shape": "start"
+              },
+              {
+                "id": "gate",
+                "label": "Identifies the units?",
+                "shape": "decision"
+              },
+              {
+                "id": "pass",
+                "label": "Compare trends",
+                "shape": "end"
+              },
+              {
+                "id": "retry",
+                "label": "Review axis labels",
+                "shape": "process"
+              }
+            ],
+            "edges": [
+              {
+                "from": "begin",
+                "to": "gate"
+              },
+              {
+                "from": "gate",
+                "to": "pass",
+                "label": "Yes"
+              },
+              {
+                "from": "gate",
+                "to": "retry",
+                "label": "No"
+              },
+              {
+                "from": "retry",
+                "to": "gate"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "add_to_board",
+        "arguments": {
+          "board_id": "BOARD_ID",
+          "stickies": [
+            {
+              "text": "Use a different chart for the retry to check transfer.",
+              "color": "yellow"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Study plan mind map",
+    "collection": "education",
+    "path": "education/study-plan-mind-map.md",
+    "mode": "Creates files",
+    "prompt": "Create a standalone Hitet mind map titled \"Study plan mind map\". Use these branches: Reading charts (Axes and units, Legends); Comparing values (Absolute difference, Relative change); Explaining results (One-sentence summary, Limits of the data). Add a separate Review branch with the question “Which task shows understanding beyond naming chart types?”",
+    "check": "Check for four first-level branches. \"Relative change\" should belong under \"Comparing values\". Leave the review question open until you have evidence.",
+    "steps": [
+      {
+        "name": "create_mindmap",
+        "arguments": {
+          "outline": "Study plan mind map\n- Reading charts\n  - Axes and units\n  - Legends\n- Comparing values\n  - Absolute difference\n  - Relative change\n- Explaining results\n  - One-sentence summary\n  - Limits of the data",
+          "layout": "down"
+        }
+      },
+      {
+        "name": "add_to_mindmap",
+        "arguments": {
+          "mindmap_id": "MINDMAP_ID",
+          "outline": "- Review\n  - Which task shows understanding beyond naming chart types?"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Lesson plan for a chart workshop",
+    "collection": "education",
+    "path": "education/lesson-plan-for-a-chart-workshop.md",
+    "mode": "Creates files",
+    "prompt": "Write a Hitet doc called \"Lesson plan for a chart workshop\". Goal: Teach students to spot misleading scales. Context: A truncated axis can exaggerate a small difference. Approach: Compare two charts made from identical values and ask learners to explain the difference. Out of scope: Advanced statistical inference. End with these two unchecked review items: Each learner identifies the baseline and writes one justified conclusion. Collect an exit ticket before revealing the model answer.",
+    "check": "Confirm the document treats “Advanced statistical inference” as outside the scope. Leave both review items unchecked until verified.",
+    "steps": [
+      {
+        "name": "create_doc",
+        "arguments": {
+          "title": "Lesson plan for a chart workshop",
+          "markdown": "## Goal\nTeach students to spot misleading scales.\n\n## Context\nA truncated axis can exaggerate a small difference.\n\n## Approach\nCompare two charts made from identical values and ask learners to explain the difference.\n\n## Out of scope\nAdvanced statistical inference"
+        }
+      },
+      {
+        "name": "append_to_doc",
+        "arguments": {
+          "doc_id": "DOC_ID",
+          "markdown": "## Review\n- [ ] Each learner identifies the baseline and writes one justified conclusion.\n- [ ] Collect an exit ticket before revealing the model answer."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Assignment tracker",
+    "collection": "education",
+    "path": "education/assignment-tracker.md",
+    "mode": "Creates files",
+    "prompt": "Create \"Assignment tracker\" in Hitet with lists Assigned → In review → Complete. Put both tasks in Assigned with their own checklists. Annotate two graphs: Label units, Identify baselines. Write interpretation: Cite two values, State one limitation. Add this rule to the first card: Complete work only when another reader can verify the claim.",
+    "check": "Both cards should still be in Assigned. Complete work only when another reader can verify the claim.",
+    "steps": [
+      {
+        "name": "create_kanban",
+        "arguments": {
+          "title": "Assignment tracker",
+          "lists": [
+            {
+              "title": "Assigned"
+            },
+            {
+              "title": "In review"
+            },
+            {
+              "title": "Complete"
+            }
+          ]
+        }
+      },
+      {
+        "name": "add_kanban_cards",
+        "arguments": {
+          "kanban_id": "KANBAN_ID",
+          "cards": [
+            {
+              "title": "Annotate two graphs",
+              "list": "Assigned",
+              "checklist": [
+                "Label units",
+                "Identify baselines"
+              ],
+              "description": "Complete work only when another reader can verify the claim."
+            },
+            {
+              "title": "Write interpretation",
+              "list": "Assigned",
+              "checklist": [
+                "Cite two values",
+                "State one limitation"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Workshop exit ticket",
+    "collection": "education",
+    "path": "education/workshop-exit-ticket.md",
+    "mode": "Creates files",
+    "prompt": "Draft \"Workshop exit ticket\" in Hitet. Require a 1–5 score for “How confident are you reading this chart?”. Only below 4, ask “Which skill needs practice?” with Reading units, Comparing values, Explaining changes and Other as single-choice options. Ask everyone “What example should we work through next?” as optional text. Keep it unpublished.",
+    "check": "Preview scores 3 and 4. Only 3 should reveal “Which skill needs practice?”. Once responses exist, compare the follow-up count with eligible respondents. Use the answers to select a short opening exercise.",
+    "steps": [
+      {
+        "name": "create_form",
+        "arguments": {
+          "title": "Workshop exit ticket",
+          "publish": false,
+          "questions": [
+            {
+              "title": "How confident are you reading this chart?",
+              "type": "scale",
+              "min": 1,
+              "max": 5,
+              "required": true
+            },
+            {
+              "title": "Which skill needs practice?",
+              "type": "choice",
+              "options": [
+                "Reading units",
+                "Comparing values",
+                "Explaining changes"
+              ],
+              "other": true,
+              "show_if": {
+                "question": "How confident are you reading this chart?",
+                "op": "lt",
+                "value": "4"
+              }
+            },
+            {
+              "type": "long",
+              "title": "What example should we work through next?"
+            }
+          ]
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "FORM_ID"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Hybrid event readiness flow",
+    "collection": "events",
+    "path": "events/hybrid-event-readiness-flow.md",
+    "mode": "Creates files",
+    "prompt": "Draw \"Hybrid event readiness flow\" in Hitet. Start at \"Run audio check\" and ask \"Remote audience can hear?\". Yes leads to \"Start session\". No leads to \"Switch audio source\" and then back to the decision. Add this review reminder beside the flow: Repeat the check from a participant device.",
+    "check": "Follow both exits from \"Remote audience can hear?\". Only \"Switch audio source\" should loop back. The reminder belongs beside the flow.",
+    "steps": [
+      {
+        "name": "create_board",
+        "arguments": {
+          "title": "Hybrid event readiness flow",
+          "flowchart": {
+            "direction": "LR",
+            "nodes": [
+              {
+                "id": "begin",
+                "label": "Run audio check",
+                "shape": "start"
+              },
+              {
+                "id": "gate",
+                "label": "Remote audience can hear?",
+                "shape": "decision"
+              },
+              {
+                "id": "pass",
+                "label": "Start session",
+                "shape": "end"
+              },
+              {
+                "id": "retry",
+                "label": "Switch audio source",
+                "shape": "process"
+              }
+            ],
+            "edges": [
+              {
+                "from": "begin",
+                "to": "gate"
+              },
+              {
+                "from": "gate",
+                "to": "pass",
+                "label": "Yes"
+              },
+              {
+                "from": "gate",
+                "to": "retry",
+                "label": "No"
+              },
+              {
+                "from": "retry",
+                "to": "gate"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "add_to_board",
+        "arguments": {
+          "board_id": "BOARD_ID",
+          "stickies": [
+            {
+              "text": "Repeat the check from a participant device.",
+              "color": "yellow"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Conference planning map",
+    "collection": "events",
+    "path": "events/conference-planning-map.md",
+    "mode": "Creates files",
+    "prompt": "Create a standalone Hitet mind map titled \"Conference planning map\". Use these branches: Venue (Seating plan, Signage); Remote audience (Live captions, Moderated chat); Speakers (Slide deadline, Sound check). Add a separate Review branch with the question “Which live task lacks a backup owner?”",
+    "check": "Check for four first-level branches. \"Moderated chat\" should belong under \"Remote audience\". Leave the review question open until you have evidence.",
+    "steps": [
+      {
+        "name": "create_mindmap",
+        "arguments": {
+          "outline": "Conference planning map\n- Venue\n  - Seating plan\n  - Signage\n- Remote audience\n  - Live captions\n  - Moderated chat\n- Speakers\n  - Slide deadline\n  - Sound check",
+          "layout": "left"
+        }
+      },
+      {
+        "name": "add_to_mindmap",
+        "arguments": {
+          "mindmap_id": "MINDMAP_ID",
+          "outline": "- Review\n  - Which live task lacks a backup owner?"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Event run of show",
+    "collection": "events",
+    "path": "events/event-run-of-show.md",
+    "mode": "Creates files",
+    "prompt": "Write a Hitet doc called \"Event run of show\". Goal: Coordinate the first 15 minutes of a hybrid session. Context: People joining online need the same instructions as people in the room. Approach: Open captions at minute zero, introduce the host at minute two and start the exercise at minute five. Out of scope: Recording attendee discussions. End with these two unchecked review items: A remote participant can hear the host and locate the exercise link. Keep an offline copy of the agenda with the host.",
+    "check": "Confirm the document treats “Recording attendee discussions” as outside the scope. Leave both review items unchecked until verified.",
+    "steps": [
+      {
+        "name": "create_doc",
+        "arguments": {
+          "title": "Event run of show",
+          "markdown": "## Goal\nCoordinate the first 15 minutes of a hybrid session.\n\n## Context\nPeople joining online need the same instructions as people in the room.\n\n## Approach\nOpen captions at minute zero, introduce the host at minute two and start the exercise at minute five.\n\n## Out of scope\nRecording attendee discussions"
+        }
+      },
+      {
+        "name": "append_to_doc",
+        "arguments": {
+          "doc_id": "DOC_ID",
+          "markdown": "## Review\n- [ ] A remote participant can hear the host and locate the exercise link.\n- [ ] Keep an offline copy of the agenda with the host."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Event logistics board",
+    "collection": "events",
+    "path": "events/event-logistics-board.md",
+    "mode": "Creates files",
+    "prompt": "Create \"Event logistics board\" in Hitet with lists Proposed → Confirmed → Rehearsed. Put both tasks in Proposed with their own checklists. Prepare remote room: Enable captions, Check guest access. Brief presenters: Confirm slot length, Collect backup slides. Add this rule to the first card: Only move a task to Rehearsed after a live walkthrough.",
+    "check": "Both cards should still be in Proposed. Only move a task to Rehearsed after a live walkthrough.",
+    "steps": [
+      {
+        "name": "create_kanban",
+        "arguments": {
+          "title": "Event logistics board",
+          "lists": [
+            {
+              "title": "Proposed"
+            },
+            {
+              "title": "Confirmed"
+            },
+            {
+              "title": "Rehearsed"
+            }
+          ]
+        }
+      },
+      {
+        "name": "add_kanban_cards",
+        "arguments": {
+          "kanban_id": "KANBAN_ID",
+          "cards": [
+            {
+              "title": "Prepare remote room",
+              "list": "Proposed",
+              "checklist": [
+                "Enable captions",
+                "Check guest access"
+              ],
+              "description": "Only move a task to Rehearsed after a live walkthrough."
+            },
+            {
+              "title": "Brief presenters",
+              "list": "Proposed",
+              "checklist": [
+                "Confirm slot length",
+                "Collect backup slides"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Event evaluation form",
+    "collection": "events",
+    "path": "events/event-evaluation-form.md",
+    "mode": "Creates files",
+    "prompt": "Draft \"Event evaluation form\" in Hitet. Require a 1–5 score for “How easy was it to participate?”. Only below 4, ask “What limited participation?” with Audio quality, Pacing, Access to materials and Other as single-choice options. Ask everyone “What adjustment would help next time?” as optional text. Keep it unpublished.",
+    "check": "Preview scores 3 and 4. Only 3 should reveal “What limited participation?”. Once responses exist, compare the follow-up count with eligible respondents. Compare remote and in-room feedback only if attendance mode was collected.",
+    "steps": [
+      {
+        "name": "create_form",
+        "arguments": {
+          "title": "Event evaluation form",
+          "publish": false,
+          "questions": [
+            {
+              "title": "How easy was it to participate?",
+              "type": "scale",
+              "min": 1,
+              "max": 5,
+              "required": true
+            },
+            {
+              "title": "What limited participation?",
+              "type": "choice",
+              "options": [
+                "Audio quality",
+                "Pacing",
+                "Access to materials"
+              ],
+              "other": true,
+              "show_if": {
+                "question": "How easy was it to participate?",
+                "op": "lt",
+                "value": "4"
+              }
+            },
+            {
+              "type": "long",
+              "title": "What adjustment would help next time?"
+            }
+          ]
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "FORM_ID"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Vendor approval workflow",
+    "collection": "operations",
+    "path": "operations/vendor-approval-workflow.md",
+    "mode": "Creates files",
+    "prompt": "Draw \"Vendor approval workflow\" in Hitet. Start at \"Receive sample\" and ask \"Meets print specification?\". Yes leads to \"Order pilot batch\". No leads to \"Request revised proof\" and then back to the decision. Add this review reminder beside the flow: Keep a dated sample identifier with each decision.",
+    "check": "Follow both exits from \"Meets print specification?\". Only \"Request revised proof\" should loop back. The reminder belongs beside the flow.",
+    "steps": [
+      {
+        "name": "create_board",
+        "arguments": {
+          "title": "Vendor approval workflow",
+          "flowchart": {
+            "direction": "TB",
+            "nodes": [
+              {
+                "id": "begin",
+                "label": "Receive sample",
+                "shape": "start"
+              },
+              {
+                "id": "gate",
+                "label": "Meets print specification?",
+                "shape": "decision"
+              },
+              {
+                "id": "pass",
+                "label": "Order pilot batch",
+                "shape": "end"
+              },
+              {
+                "id": "retry",
+                "label": "Request revised proof",
+                "shape": "process"
+              }
+            ],
+            "edges": [
+              {
+                "from": "begin",
+                "to": "gate"
+              },
+              {
+                "from": "gate",
+                "to": "pass",
+                "label": "Yes"
+              },
+              {
+                "from": "gate",
+                "to": "retry",
+                "label": "No"
+              },
+              {
+                "from": "retry",
+                "to": "gate"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "add_to_board",
+        "arguments": {
+          "board_id": "BOARD_ID",
+          "stickies": [
+            {
+              "text": "Keep a dated sample identifier with each decision.",
+              "color": "yellow"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Supplier evaluation criteria",
+    "collection": "operations",
+    "path": "operations/supplier-evaluation-criteria.md",
+    "mode": "Creates files",
+    "prompt": "Create a standalone Hitet mind map titled \"Supplier evaluation criteria\". Use these branches: Quality (Color match, Paper weight); Delivery (Lead time, Packaging); Service (Proof turnaround, Correction process). Add a separate Review branch with the question “Which requirement disqualifies a supplier regardless of price?”",
+    "check": "Check for four first-level branches. \"Packaging\" should belong under \"Delivery\". Leave the review question open until you have evidence.",
+    "steps": [
+      {
+        "name": "create_mindmap",
+        "arguments": {
+          "outline": "Supplier evaluation criteria\n- Quality\n  - Color match\n  - Paper weight\n- Delivery\n  - Lead time\n  - Packaging\n- Service\n  - Proof turnaround\n  - Correction process",
+          "layout": "right"
+        }
+      },
+      {
+        "name": "add_to_mindmap",
+        "arguments": {
+          "mindmap_id": "MINDMAP_ID",
+          "outline": "- Review\n  - Which requirement disqualifies a supplier regardless of price?"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Standard operating procedure for sample review",
+    "collection": "operations",
+    "path": "operations/standard-operating-procedure-for-sample-review.md",
+    "mode": "Creates files",
+    "prompt": "Write a Hitet doc called \"Standard operating procedure for sample review\". Goal: Make print sample reviews repeatable. Context: Different lighting conditions can lead to inconsistent evaluations. Approach: Compare labeled proofs against a reference sheet under the same lighting. Out of scope: Negotiating contract terms. End with these two unchecked review items: Two reviewers record independent results against the same criteria. Resolve differences before placing the pilot order.",
+    "check": "Confirm the document treats “Negotiating contract terms” as outside the scope. Leave both review items unchecked until verified.",
+    "steps": [
+      {
+        "name": "create_doc",
+        "arguments": {
+          "title": "Standard operating procedure for sample review",
+          "markdown": "## Goal\nMake print sample reviews repeatable.\n\n## Context\nDifferent lighting conditions can lead to inconsistent evaluations.\n\n## Approach\nCompare labeled proofs against a reference sheet under the same lighting.\n\n## Out of scope\nNegotiating contract terms"
+        }
+      },
+      {
+        "name": "append_to_doc",
+        "arguments": {
+          "doc_id": "DOC_ID",
+          "markdown": "## Review\n- [ ] Two reviewers record independent results against the same criteria.\n- [ ] Resolve differences before placing the pilot order."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Inventory replenishment board",
+    "collection": "operations",
+    "path": "operations/inventory-replenishment-board.md",
+    "mode": "Creates files",
+    "prompt": "Create \"Inventory replenishment board\" in Hitet with lists Requested → Ordered → Received. Put both tasks in Requested with their own checklists. Restock sample paper: Count remaining sheets, Confirm paper weight. Order shipping sleeves: Measure format, Check delivery date. Add this rule to the first card: Mark received only after comparing delivered quantities with the order.",
+    "check": "Both cards should still be in Requested. Mark received only after comparing delivered quantities with the order.",
+    "steps": [
+      {
+        "name": "create_kanban",
+        "arguments": {
+          "title": "Inventory replenishment board",
+          "lists": [
+            {
+              "title": "Requested"
+            },
+            {
+              "title": "Ordered"
+            },
+            {
+              "title": "Received"
+            }
+          ]
+        }
+      },
+      {
+        "name": "add_kanban_cards",
+        "arguments": {
+          "kanban_id": "KANBAN_ID",
+          "cards": [
+            {
+              "title": "Restock sample paper",
+              "list": "Requested",
+              "checklist": [
+                "Count remaining sheets",
+                "Confirm paper weight"
+              ],
+              "description": "Mark received only after comparing delivered quantities with the order."
+            },
+            {
+              "title": "Order shipping sleeves",
+              "list": "Requested",
+              "checklist": [
+                "Measure format",
+                "Check delivery date"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Supplier performance scorecard",
+    "collection": "operations",
+    "path": "operations/supplier-performance-scorecard.md",
+    "mode": "Creates files",
+    "prompt": "Draft \"Supplier performance scorecard\" in Hitet. Require a 1–5 score for “How closely did the sample meet expectations?”. Only below 4, ask “Which area needs attention?” with Print quality, Packaging, Delivery time and Other as single-choice options. Ask everyone “What difference did you observe?” as optional text. Keep it unpublished.",
+    "check": "Preview scores 3 and 4. Only 3 should reveal “Which area needs attention?”. Once responses exist, compare the follow-up count with eligible respondents. Attach the sample reference in the internal review record.",
+    "steps": [
+      {
+        "name": "create_form",
+        "arguments": {
+          "title": "Supplier performance scorecard",
+          "publish": false,
+          "questions": [
+            {
+              "title": "How closely did the sample meet expectations?",
+              "type": "scale",
+              "min": 1,
+              "max": 5,
+              "required": true
+            },
+            {
+              "title": "Which area needs attention?",
+              "type": "choice",
+              "options": [
+                "Print quality",
+                "Packaging",
+                "Delivery time"
+              ],
+              "other": true,
+              "show_if": {
+                "question": "How closely did the sample meet expectations?",
+                "op": "lt",
+                "value": "4"
+              }
+            },
+            {
+              "type": "long",
+              "title": "What difference did you observe?"
+            }
+          ]
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "FORM_ID"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Checkout validation flow",
+    "collection": "design",
+    "path": "design/checkout-validation-flow.md",
+    "mode": "Creates files",
+    "prompt": "Draw \"Checkout validation flow\" in Hitet. Start at \"Submit address\" and ask \"Fields complete?\". Yes leads to \"Show order review\". No leads to \"Focus first error\" and then back to the decision. Add this review reminder beside the flow: Keep entered values available when the user corrects an error.",
+    "check": "Follow both exits from \"Fields complete?\". Only \"Focus first error\" should loop back. The reminder belongs beside the flow.",
+    "steps": [
+      {
+        "name": "create_board",
+        "arguments": {
+          "title": "Checkout validation flow",
+          "flowchart": {
+            "direction": "LR",
+            "nodes": [
+              {
+                "id": "begin",
+                "label": "Submit address",
+                "shape": "start"
+              },
+              {
+                "id": "gate",
+                "label": "Fields complete?",
+                "shape": "decision"
+              },
+              {
+                "id": "pass",
+                "label": "Show order review",
+                "shape": "end"
+              },
+              {
+                "id": "retry",
+                "label": "Focus first error",
+                "shape": "process"
+              }
+            ],
+            "edges": [
+              {
+                "from": "begin",
+                "to": "gate"
+              },
+              {
+                "from": "gate",
+                "to": "pass",
+                "label": "Yes"
+              },
+              {
+                "from": "gate",
+                "to": "retry",
+                "label": "No"
+              },
+              {
+                "from": "retry",
+                "to": "gate"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "add_to_board",
+        "arguments": {
+          "board_id": "BOARD_ID",
+          "stickies": [
+            {
+              "text": "Keep entered values available when the user corrects an error.",
+              "color": "yellow"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Design system inventory",
+    "collection": "design",
+    "path": "design/design-system-inventory.md",
+    "mode": "Creates files",
+    "prompt": "Create a standalone Hitet mind map titled \"Design system inventory\". Use these branches: Inputs (Text field, Country selector); Feedback (Inline error, Success message); Navigation (Back action, Continue button). Add a separate Review branch with the question “Which components need visible focus examples?”",
+    "check": "Check for four first-level branches. \"Success message\" should belong under \"Feedback\". Leave the review question open until you have evidence.",
+    "steps": [
+      {
+        "name": "create_mindmap",
+        "arguments": {
+          "outline": "Design system inventory\n- Inputs\n  - Text field\n  - Country selector\n- Feedback\n  - Inline error\n  - Success message\n- Navigation\n  - Back action\n  - Continue button",
+          "layout": "map"
+        }
+      },
+      {
+        "name": "add_to_mindmap",
+        "arguments": {
+          "mindmap_id": "MINDMAP_ID",
+          "outline": "- Review\n  - Which components need visible focus examples?"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Design critique worksheet",
+    "collection": "design",
+    "path": "design/design-critique-worksheet.md",
+    "mode": "Creates files",
+    "prompt": "Write a Hitet doc called \"Design critique worksheet\". Goal: Check whether someone can recover from an address error. Context: A generic message leaves the incorrect field unclear. Approach: Pair an error summary with field-level guidance and preserve entered values. Out of scope: Redesigning payment methods. End with these two unchecked review items: A keyboard user can reach the field, fix it and continue without retyping other values. Record device and input method with each observation.",
+    "check": "Confirm the document treats “Redesigning payment methods” as outside the scope. Leave both review items unchecked until verified.",
+    "steps": [
+      {
+        "name": "create_doc",
+        "arguments": {
+          "title": "Design critique worksheet",
+          "markdown": "## Goal\nCheck whether someone can recover from an address error.\n\n## Context\nA generic message leaves the incorrect field unclear.\n\n## Approach\nPair an error summary with field-level guidance and preserve entered values.\n\n## Out of scope\nRedesigning payment methods"
+        }
+      },
+      {
+        "name": "append_to_doc",
+        "arguments": {
+          "doc_id": "DOC_ID",
+          "markdown": "## Review\n- [ ] A keyboard user can reach the field, fix it and continue without retyping other values.\n- [ ] Record device and input method with each observation."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Accessibility review board",
+    "collection": "design",
+    "path": "design/accessibility-review-board.md",
+    "mode": "Creates files",
+    "prompt": "Create \"Accessibility review board\" in Hitet with lists To test → Needs changes → Retested. Put both tasks in To test with their own checklists. Check focus order: Tab through fields, Verify reverse order. Review error copy: Trigger empty input, Check recovery guidance. Add this rule to the first card: Retest the same interaction after changes.",
+    "check": "Both cards should still be in To test. Retest the same interaction after changes.",
+    "steps": [
+      {
+        "name": "create_kanban",
+        "arguments": {
+          "title": "Accessibility review board",
+          "lists": [
+            {
+              "title": "To test"
+            },
+            {
+              "title": "Needs changes"
+            },
+            {
+              "title": "Retested"
+            }
+          ]
+        }
+      },
+      {
+        "name": "add_kanban_cards",
+        "arguments": {
+          "kanban_id": "KANBAN_ID",
+          "cards": [
+            {
+              "title": "Check focus order",
+              "list": "To test",
+              "checklist": [
+                "Tab through fields",
+                "Verify reverse order"
+              ],
+              "description": "Retest the same interaction after changes."
+            },
+            {
+              "title": "Review error copy",
+              "list": "To test",
+              "checklist": [
+                "Trigger empty input",
+                "Check recovery guidance"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Checkout experience survey",
+    "collection": "design",
+    "path": "design/checkout-experience-survey.md",
+    "mode": "Creates files",
+    "prompt": "Draft \"Checkout experience survey\" in Hitet. Require a 1–5 score for “How easy was correcting a mistake?”. Only below 4, ask “Where did you get stuck?” with Finding the error, Understanding the message, Saving the correction and Other as single-choice options. Ask everyone “What wording would have helped?” as optional text. Keep it unpublished.",
+    "check": "Preview scores 3 and 4. Only 3 should reveal “Where did you get stuck?”. Once responses exist, compare the follow-up count with eligible respondents. Review free-text suggestions before changing labels.",
+    "steps": [
+      {
+        "name": "create_form",
+        "arguments": {
+          "title": "Checkout experience survey",
+          "publish": false,
+          "questions": [
+            {
+              "title": "How easy was correcting a mistake?",
+              "type": "scale",
+              "min": 1,
+              "max": 5,
+              "required": true
+            },
+            {
+              "title": "Where did you get stuck?",
+              "type": "choice",
+              "options": [
+                "Finding the error",
+                "Understanding the message",
+                "Saving the correction"
+              ],
+              "other": true,
+              "show_if": {
+                "question": "How easy was correcting a mistake?",
+                "op": "lt",
+                "value": "4"
+              }
+            },
+            {
+              "type": "long",
+              "title": "What wording would have helped?"
+            }
+          ]
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "FORM_ID"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Find a missing project plan",
+    "collection": "workspace",
+    "path": "workspace/find-a-missing-project-plan.md",
+    "mode": "Read only",
+    "prompt": "Search my Hitet docs for launch plan. If nothing matches, try just launch. Show matches and ask me to choose before opening one.",
+    "check": "Run the second search only if necessary. Check the file title and matching passage. Archived files are excluded.",
+    "steps": [
+      {
+        "name": "search",
+        "arguments": {
+          "query": "launch plan",
+          "kind": "doc"
+        }
+      },
+      {
+        "name": "search",
+        "arguments": {
+          "query": "launch",
+          "kind": "doc"
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "DOC_ID"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Resume work after a break",
+    "collection": "workspace",
+    "path": "workspace/resume-work-after-a-break.md",
+    "mode": "Read only",
+    "prompt": "List my eight most recently accessed files. Ask which to open, then summarize the next unresolved decision without editing.",
+    "check": "Recent activity can include views. Do not infer authorship or completion from the order.",
+    "steps": [
+      {
+        "name": "list_recent",
+        "arguments": {
+          "limit": 8
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "FILE_ID"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Choose a team workspace for meeting notes",
+    "collection": "workspace",
+    "path": "workspace/choose-a-team-workspace-for-meeting-notes.md",
+    "mode": "Writes to Hitet",
+    "prompt": "Show the workspaces where I can create a file. Wait for my selection, then create a blank weekly notes doc with sections for decisions and owners.",
+    "check": "Verify the chosen workspace ID before creating the doc. Omitting it would save to the personal workspace.",
+    "steps": [
+      {
+        "name": "list_workspaces",
+        "arguments": {}
+      },
+      {
+        "name": "create_doc",
+        "arguments": {
+          "workspace_id": "WORKSPACE_ID",
+          "title": "Weekly notes",
+          "markdown": "## Decisions\n\n## Owners\n\n## Open questions"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Compare two versions of a proposal",
+    "collection": "workspace",
+    "path": "workspace/compare-two-versions-of-a-proposal.md",
+    "mode": "Read only",
+    "prompt": "Read the two Hitet docs I select. Show a table of scope changes, new commitments and missing decisions. Quote a short supporting line for each difference.",
+    "check": "Compare content, not just titles. Report which document you treated as the baseline. The assistant performs the comparison.",
+    "steps": [
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "BASELINE_DOC_ID"
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "REVISED_DOC_ID"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Check for duplicate project boards",
+    "collection": "workspace",
+    "path": "workspace/check-for-duplicate-project-boards.md",
+    "mode": "Read only",
+    "prompt": "Search for boards containing migration. Inspect the two I select and compare their objects and connectors. Do not change either.",
+    "check": "A matching title alone is insufficient. Compare decision nodes, labels and outgoing edges before calling them duplicates.",
+    "steps": [
+      {
+        "name": "search",
+        "arguments": {
+          "query": "migration",
+          "kind": "board"
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "BOARD_A_ID"
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "BOARD_B_ID"
+        }
+      }
+    ]
+  },
+  {
+    "title": "SWOT analysis workshop",
+    "collection": "canvas",
+    "path": "canvas/swot-analysis-workshop.md",
+    "mode": "Creates files",
+    "prompt": "Create a Hitet SWOT canvas with four colored quadrants. Use an in-house editor, limited translation time, a partner newsletter and a competing launch as sample entries.",
+    "check": "Strengths and weaknesses describe internal factors. Opportunities and threats describe the environment. Replace the four samples during the workshop.",
+    "steps": [
+      {
+        "name": "create_board",
+        "arguments": {
+          "title": "SWOT workshop",
+          "objects": [
+            {
+              "type": "sticky",
+              "text": "Strengths\nIn-house editor",
+              "x": 0,
+              "y": 0,
+              "width": 260,
+              "height": 180,
+              "fill": "#bbf7d0"
+            },
+            {
+              "type": "sticky",
+              "text": "Weaknesses\nLimited translation time",
+              "x": 300,
+              "y": 0,
+              "width": 260,
+              "height": 180,
+              "fill": "#fecaca"
+            },
+            {
+              "type": "sticky",
+              "text": "Opportunities\nPartner newsletter",
+              "x": 0,
+              "y": 220,
+              "width": 260,
+              "height": 180,
+              "fill": "#bfdbfe"
+            },
+            {
+              "type": "sticky",
+              "text": "Threats\nCompeting launch",
+              "x": 300,
+              "y": 220,
+              "width": 260,
+              "height": 180,
+              "fill": "#fde68a"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Start stop continue retrospective",
+    "collection": "canvas",
+    "path": "canvas/start-stop-continue-retrospective.md",
+    "mode": "Creates files",
+    "prompt": "Create a retrospective board with three labeled columns and one sample behavior each. Keep the notes anonymous.",
+    "check": "Ask the group to choose one behavior to test next week. A note describes an action, not a person.",
+    "steps": [
+      {
+        "name": "create_board",
+        "arguments": {
+          "title": "Sprint retrospective",
+          "objects": [
+            {
+              "type": "text",
+              "text": "Start",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "type": "sticky",
+              "x": 0,
+              "y": 90,
+              "text": "Pair on tricky reviews"
+            },
+            {
+              "type": "text",
+              "text": "Stop",
+              "x": 300,
+              "y": 0
+            },
+            {
+              "type": "sticky",
+              "x": 300,
+              "y": 90,
+              "text": "Schedule status-only meetings"
+            },
+            {
+              "type": "text",
+              "text": "Continue",
+              "x": 600,
+              "y": 0
+            },
+            {
+              "type": "sticky",
+              "x": 600,
+              "y": 90,
+              "text": "Demo unfinished work"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Connect a new step to an existing diagram",
+    "collection": "canvas",
+    "path": "canvas/connect-a-new-step-to-an-existing-diagram.md",
+    "mode": "Writes to Hitet",
+    "prompt": "Read my order flow. After I confirm the existing dispatch object, connect it to a new Delivery receipt node with an arrow labeled Delivered.",
+    "check": "Replace the source with the stored object ID from the read. The destination key is local to the addition. Verify the arrow direction.",
+    "steps": [
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "BOARD_ID"
+        }
+      },
+      {
+        "name": "add_to_board",
+        "arguments": {
+          "board_id": "BOARD_ID",
+          "objects": [
+            {
+              "type": "rounded",
+              "id": "receipt",
+              "text": "Delivery receipt"
+            }
+          ],
+          "connectors": [
+            {
+              "from": "DISPATCH_OBJECT_ID",
+              "to": "receipt",
+              "label": "Delivered"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Wireframe a newsletter signup page",
+    "collection": "canvas",
+    "path": "canvas/wireframe-a-newsletter-signup-page.md",
+    "mode": "Creates files",
+    "prompt": "Sketch a low-fidelity signup panel with a heading, an email placeholder and a Subscribe button.",
+    "check": "These are editable shapes. The button is illustrative. Use a Hitet form to collect real answers.",
+    "steps": [
+      {
+        "name": "create_board",
+        "arguments": {
+          "title": "Newsletter wireframe",
+          "objects": [
+            {
+              "type": "text",
+              "text": "Weekly design notes",
+              "x": 40,
+              "y": 40,
+              "width": 320,
+              "height": 50
+            },
+            {
+              "type": "rectangle",
+              "text": "Email address",
+              "x": 40,
+              "y": 115,
+              "width": 320,
+              "height": 56
+            },
+            {
+              "type": "pill",
+              "text": "Subscribe",
+              "x": 40,
+              "y": 195,
+              "width": 160,
+              "height": 50,
+              "fill": "#bfdbfe"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Brainstorm beside a mind map",
+    "collection": "canvas",
+    "path": "canvas/brainstorm-beside-a-mind-map.md",
+    "mode": "Creates files",
+    "prompt": "Draw a workshop map on a whiteboard with People and Process branches. Put two open questions beside it on sticky notes.",
+    "check": "The map and notes belong to the same whiteboard. To use topic IDs later, create a standalone mind map instead.",
+    "steps": [
+      {
+        "name": "create_board",
+        "arguments": {
+          "title": "Workshop prompts",
+          "mindmap": "Launch review\n- People\n  - Facilitator\n- Process\n  - Handoff"
+        }
+      },
+      {
+        "name": "add_to_board",
+        "arguments": {
+          "board_id": "BOARD_ID",
+          "stickies": [
+            {
+              "color": "pink",
+              "text": "Who covers absences?"
+            },
+            {
+              "color": "green",
+              "text": "Where does work wait?"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Event registration with conditional attendance",
+    "collection": "form-builder",
+    "path": "form-builder/event-registration-with-conditional-attendance.md",
+    "mode": "Creates files",
+    "prompt": "Draft a registration form with name, email and attendance mode. Show an arrival page with date and time only for in-person guests.",
+    "check": "Preview both modes. Remote guests must skip the arrival page. Use fictional contact details while testing.",
+    "steps": [
+      {
+        "name": "create_form",
+        "arguments": {
+          "title": "Event registration",
+          "questions": [
+            {
+              "type": "short",
+              "title": "Name",
+              "required": true
+            },
+            {
+              "type": "email",
+              "title": "Email",
+              "required": true
+            },
+            {
+              "type": "dropdown",
+              "title": "Attendance",
+              "options": [
+                "Remote",
+                "In person"
+              ],
+              "required": true
+            },
+            {
+              "type": "section",
+              "title": "Arrival",
+              "show_if": {
+                "question": "Attendance",
+                "value": "In person",
+                "op": "is"
+              }
+            },
+            {
+              "type": "date",
+              "title": "Arrival date"
+            },
+            {
+              "type": "time",
+              "title": "Arrival time"
+            }
+          ],
+          "publish": false
+        }
+      }
+    ]
+  },
+  {
+    "title": "Collect a speaker proposal with file uploads",
+    "collection": "form-builder",
+    "path": "form-builder/collect-a-speaker-proposal-with-file-uploads.md",
+    "mode": "Creates files",
+    "prompt": "Draft a speaker proposal form with a portfolio link, optional phone, session length from 10 to 45 minutes and one PDF or slide deck up to 10 MB.",
+    "check": "Confirm the workspace supports file uploads before sharing. Test one allowed file and one unsupported format.",
+    "steps": [
+      {
+        "name": "create_form",
+        "arguments": {
+          "title": "Speaker proposal",
+          "questions": [
+            {
+              "type": "url",
+              "title": "Portfolio"
+            },
+            {
+              "type": "phone",
+              "title": "Optional contact number"
+            },
+            {
+              "type": "number",
+              "title": "Minutes",
+              "min": 10,
+              "max": 45
+            },
+            {
+              "type": "file",
+              "title": "Slides",
+              "accept": [
+                "pdf",
+                "presentation"
+              ],
+              "max_files": 1,
+              "max_size": 10
+            }
+          ],
+          "publish": false
+        }
+      }
+    ]
+  },
+  {
+    "title": "Build a feature prioritization grid",
+    "collection": "form-builder",
+    "path": "form-builder/build-a-feature-prioritization-grid.md",
+    "mode": "Creates files",
+    "prompt": "Draft a poll with a short introduction, a randomized shortlist of up to two features, a priority matrix and a five-star overall rating.",
+    "check": "The grid takes one answer per row. Check that a third shortlist selection is blocked. Randomize the shortlist only.",
+    "steps": [
+      {
+        "name": "create_form",
+        "arguments": {
+          "title": "Feature priorities",
+          "questions": [
+            {
+              "type": "text",
+              "title": "Roadmap input",
+              "description": "Choose your top requests, then rate each area."
+            },
+            {
+              "type": "checkboxes",
+              "title": "Top requests",
+              "options": [
+                "Search",
+                "Export",
+                "Comments"
+              ],
+              "shuffle": true,
+              "min": 1,
+              "max": 2,
+              "required": true
+            },
+            {
+              "type": "grid",
+              "title": "Priority",
+              "rows": [
+                "Search",
+                "Export",
+                "Comments"
+              ],
+              "columns": [
+                "Later",
+                "Soon",
+                "Now"
+              ]
+            },
+            {
+              "type": "rating",
+              "title": "Current experience",
+              "max": 5
+            }
+          ],
+          "publish": false
+        }
+      }
+    ]
+  },
+  {
+    "title": "Track a newsletter campaign with hidden fields",
+    "collection": "form-builder",
+    "path": "form-builder/track-a-newsletter-campaign-with-hidden-fields.md",
+    "mode": "Writes to Hitet",
+    "prompt": "Add a hidden utm_source field with direct as the fallback. Do not publish or change the current link.",
+    "check": "Test a preview or authorized public URL with and without `utm_source=newsletter`. Use campaign labels only. Link values can be changed by respondents.",
+    "steps": [
+      {
+        "name": "add_form_questions",
+        "arguments": {
+          "form_id": "FORM_ID",
+          "questions": [
+            {
+              "type": "hidden",
+              "title": "Campaign source",
+              "name": "utm_source",
+              "default": "direct"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Insert a follow-up and revise options safely",
+    "collection": "form-builder",
+    "path": "form-builder/insert-a-follow-up-and-revise-options-safely.md",
+    "mode": "Writes to Hitet",
+    "prompt": "Read my survey. After Channel add a short question for newsletter readers. If Channel currently offers Search and Newsletter, add Referral without removing either.",
+    "check": "Stop if the stored choices differ. Options replace the full set. Keep the trigger question before the follow-up.",
+    "steps": [
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "FORM_ID"
+        }
+      },
+      {
+        "name": "add_form_questions",
+        "arguments": {
+          "form_id": "FORM_ID",
+          "after": "Channel",
+          "questions": [
+            {
+              "type": "short",
+              "title": "Which newsletter?",
+              "show_if": {
+                "question": "Channel",
+                "op": "is",
+                "value": "Newsletter"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "update_form_question",
+        "arguments": {
+          "form_id": "FORM_ID",
+          "question": "Channel",
+          "options": [
+            "Search",
+            "Newsletter",
+            "Referral"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Schedule a survey close and customize confirmation",
+    "collection": "form-builder",
+    "path": "form-builder/schedule-a-survey-close-and-customize-confirmation.md",
+    "mode": "Writes to Hitet",
+    "prompt": "On the selected draft, cap submissions at 75, show progress, close at 18:00 UTC on May 1, 2027 and offer email receipts. Leave publication unchanged.",
+    "check": "Replace the example timestamp. Collect email only if appropriate for this survey. A browser restriction cannot establish unique identity.",
+    "steps": [
+      {
+        "name": "update_form",
+        "arguments": {
+          "form_id": "FORM_ID",
+          "settings": {
+            "limit": 75,
+            "progress": true,
+            "close_at": "2027-05-01T18:00:00Z",
+            "collect_email": true,
+            "send_copy": true,
+            "confirmation": "Thanks for taking part.",
+            "once_per_browser": true,
+            "submit_label": "Send feedback"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "title": "Publish an approved form and pause collection later",
+    "collection": "form-builder",
+    "path": "form-builder/publish-an-approved-form-and-pause-collection-later.md",
+    "mode": "Writes to Hitet",
+    "prompt": "Inspect the selected draft and wait for explicit approval before publishing. Return its respondent link. Only pause when I separately request it.",
+    "check": "These calls represent separate moments. Verify the audience before publishing. Pausing retains the link. Setting publish to false takes the form down.",
+    "steps": [
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "FORM_ID"
+        }
+      },
+      {
+        "name": "update_form",
+        "arguments": {
+          "form_id": "FORM_ID",
+          "publish": true
+        }
+      },
+      {
+        "name": "update_form",
+        "arguments": {
+          "form_id": "FORM_ID",
+          "settings": {
+            "accepting": false,
+            "closed_message": "Registration is full."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "title": "Calculate survey results without exposing raw answers",
+    "collection": "analysis",
+    "path": "analysis/calculate-survey-results-without-exposing-raw-answers.md",
+    "mode": "Read only",
+    "prompt": "Summarize my survey by question. Include counts, percentages and averages when available. Avoid raw quotes.",
+    "check": "Use each question’s answer count as its denominator. Conditional questions may have fewer eligible respondents.",
+    "steps": [
+      {
+        "name": "get_form_responses",
+        "arguments": {
+          "form_id": "FORM_ID",
+          "summary": true
+        }
+      }
+    ]
+  },
+  {
+    "title": "Read survey answers in batches",
+    "collection": "analysis",
+    "path": "analysis/read-survey-answers-in-batches.md",
+    "mode": "Read only",
+    "prompt": "Read the oldest 25 responses. If there are more, continue once after the last response number. Report recurring topics without personal details.",
+    "check": "The second call assumes the last number was 25. Use the observed number even if it differs from the batch size. Stop when there are no more answers.",
+    "steps": [
+      {
+        "name": "get_form_responses",
+        "arguments": {
+          "form_id": "FORM_ID",
+          "limit": 25
+        }
+      },
+      {
+        "name": "get_form_responses",
+        "arguments": {
+          "form_id": "FORM_ID",
+          "limit": 25,
+          "after": 25
+        }
+      }
+    ]
+  },
+  {
+    "title": "Turn survey responses into a research wall",
+    "collection": "analysis",
+    "path": "analysis/turn-survey-responses-into-a-research-wall.md",
+    "mode": "Writes to Hitet",
+    "prompt": "Make a new whiteboard with a column per survey question and counts for choices.",
+    "check": "Check that written answers are safe for the board audience. Use layout `responses` instead to keep each submission together.",
+    "steps": [
+      {
+        "name": "export_form_responses",
+        "arguments": {
+          "form_id": "FORM_ID",
+          "to": "board",
+          "layout": "questions"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Convert requests into Kanban cards",
+    "collection": "analysis",
+    "path": "analysis/convert-requests-into-kanban-cards.md",
+    "mode": "Writes to Hitet",
+    "prompt": "Copy requests starting at response 51 to the Intake list on my selected board. Use the answer to Request title as the card name.",
+    "check": "Confirm responses 1–50 are already imported. Each card contains all answers. One call adds at most 500 cards. Record the last imported number before repeating.",
+    "steps": [
+      {
+        "name": "export_form_responses",
+        "arguments": {
+          "form_id": "FORM_ID",
+          "to": "kanban",
+          "kanban_id": "KANBAN_ID",
+          "list": "Intake",
+          "from": 51,
+          "title_question": "Request title"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Create a fresh survey report with AI insights",
+    "collection": "analysis",
+    "path": "analysis/create-a-fresh-survey-report-with-ai-insights.md",
+    "mode": "Writes to Hitet",
+    "prompt": "Check the response count. If there are at least three responses and AI is available, create a new report with themes and suggestions. Otherwise use a standard report.",
+    "check": "Set insights to false for the fallback. Omit doc_id to preserve old reports. Review quoted answers and distinguish generated themes from measured counts.",
+    "steps": [
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "FORM_ID"
+        }
+      },
+      {
+        "name": "export_form_responses",
+        "arguments": {
+          "form_id": "FORM_ID",
+          "to": "doc",
+          "insights": true
+        }
+      }
+    ]
+  },
+  {
+    "title": "Turn meeting notes into a project board",
+    "collection": "workflows",
+    "path": "workflows/turn-meeting-notes-into-a-project-board.md",
+    "mode": "Writes to Hitet",
+    "prompt": "Read my meeting doc. Extract only explicit commitments. Show the proposed cards and wait for approval before creating a board. Leave uncertain owners blank.",
+    "check": "For “We will test signup and review copy. Maybe redesign later”, create two cards. Keep the speculative redesign out of the queue.",
+    "steps": [
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "DOC_ID"
+        }
+      },
+      {
+        "name": "create_kanban",
+        "arguments": {
+          "title": "Meeting actions",
+          "lists": [
+            {
+              "title": "Agreed",
+              "cards": [
+                {
+                  "title": "Test signup"
+                },
+                {
+                  "title": "Review copy"
+                }
+              ]
+            },
+            {
+              "title": "Done"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Convert a mind map into a structured document",
+    "collection": "workflows",
+    "path": "workflows/convert-a-mind-map-into-a-structured-document.md",
+    "mode": "Writes to Hitet",
+    "prompt": "Read my course map and turn first-level topics into Markdown headings with child topics as bullets. Create a separate doc and keep the source intact.",
+    "check": "Compare heading and branch counts. In this sample, the map has Reading and Practice branches.",
+    "steps": [
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "MINDMAP_ID"
+        }
+      },
+      {
+        "name": "create_doc",
+        "arguments": {
+          "title": "Course outline",
+          "markdown": "## Reading\n- Units\n- Legends\n\n## Practice\n- Compare two charts\n- Explain the difference"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Summarize a Kanban board for a weekly update",
+    "collection": "workflows",
+    "path": "workflows/summarize-a-kanban-board-for-a-weekly-update.md",
+    "mode": "Writes to Hitet",
+    "prompt": "Read the delivery board. Draft a weekly update grouped by completed, blocked and open work. After my review append it to the team log.",
+    "check": "Check the log for an existing update first. Use a blocker only when explicitly recorded. A current snapshot alone cannot establish when a card moved.",
+    "steps": [
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "KANBAN_ID"
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "DOC_ID"
+        }
+      },
+      {
+        "name": "append_to_doc",
+        "arguments": {
+          "doc_id": "DOC_ID",
+          "markdown": "## Delivery snapshot\n\n- Completed: Prepare fixtures\n- Blocked: Translation review (waiting for copy)\n- Open: Check links"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Turn a process diagram into a runbook",
+    "collection": "workflows",
+    "path": "workflows/turn-a-process-diagram-into-a-runbook.md",
+    "mode": "Writes to Hitet",
+    "prompt": "Read the approval board, trace labeled arrows and create a runbook with each decision and retry path. Flag unlabeled exits for review.",
+    "check": "Compare the runbook against every outgoing connector. This sample assumes a single approval gate.",
+    "steps": [
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "BOARD_ID"
+        }
+      },
+      {
+        "name": "create_doc",
+        "arguments": {
+          "title": "Approval runbook",
+          "markdown": "1. Prepare the draft.\n2. Request approval.\n3. If approved, publish.\n4. Otherwise revise and return to step 2."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Expand a research branch by topic ID",
+    "collection": "workflows",
+    "path": "workflows/expand-a-research-branch-by-topic-id.md",
+    "mode": "Writes to Hitet",
+    "prompt": "Read the research map. Locate Mobile under Signup, then add Keyboard and Autofill beneath that exact topic.",
+    "check": "When Mobile occurs twice, verify the parent in the outline. Replace TOPIC_ID with the selected node ID.",
+    "steps": [
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "MINDMAP_ID"
+        }
+      },
+      {
+        "name": "add_to_mindmap",
+        "arguments": {
+          "mindmap_id": "MINDMAP_ID",
+          "under": "TOPIC_ID",
+          "outline": "- Keyboard\n- Autofill"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Move a task without losing assignments",
+    "collection": "workflows",
+    "path": "workflows/move-a-task-without-losing-assignments.md",
+    "mode": "Writes to Hitet",
+    "prompt": "Read the launch board. Move the selected card to the top of Review, check Test links and add a new Verify translations item. Preserve current owners and labels.",
+    "check": "Use a card ID when titles repeat. Omit members and labels to preserve them. Moving a card does not by itself mark it done.",
+    "steps": [
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "KANBAN_ID"
+        }
+      },
+      {
+        "name": "update_kanban_card",
+        "arguments": {
+          "kanban_id": "KANBAN_ID",
+          "card": "CARD_ID",
+          "list": "Review",
+          "position": "top",
+          "check": [
+            "Test links"
+          ],
+          "add_checklist": [
+            "Verify translations"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Build a retrospective action plan from sticky notes",
+    "collection": "workflows",
+    "path": "workflows/build-a-retrospective-action-plan-from-sticky-notes.md",
+    "mode": "Writes to Hitet",
+    "prompt": "Read my retrospective board. Group repeated observations. After I approve one theme, create a small experiment board with a measurable review step.",
+    "check": "Three notes about slow review can come from one person. Count observations separately from participants.",
+    "steps": [
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "BOARD_ID"
+        }
+      },
+      {
+        "name": "create_kanban",
+        "arguments": {
+          "title": "Review turnaround experiment",
+          "lists": [
+            {
+              "title": "Try",
+              "cards": [
+                {
+                  "title": "Reserve one daily review slot",
+                  "checklist": [
+                    "Record baseline time",
+                    "Pilot for five days",
+                    "Compare median wait"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Measure"
+            },
+            {
+              "title": "Decide"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Create a decision log with a linked board",
+    "collection": "workflows",
+    "path": "workflows/create-a-decision-log-with-a-linked-board.md",
+    "mode": "Creates files",
+    "prompt": "Create a whiteboard with two alternative release strategies. Create a separate decision doc linking back to the returned board URL. Leave the decision open.",
+    "check": "Replace BOARD_URL with the link from the first result. Check that readers can open both files. A link alone does not grant permission.",
+    "steps": [
+      {
+        "name": "create_board",
+        "arguments": {
+          "title": "Release alternatives",
+          "stickies": [
+            {
+              "text": "Small pilot",
+              "color": "green"
+            },
+            {
+              "text": "Single release",
+              "color": "blue"
+            }
+          ]
+        }
+      },
+      {
+        "name": "create_doc",
+        "arguments": {
+          "title": "Release decision",
+          "markdown": "[Review the alternatives](BOARD_URL)\n\n## Decision\nPending\n\n## Criteria\n- Reversibility\n- Support capacity"
+        }
+      }
+    ]
+  }
+]
