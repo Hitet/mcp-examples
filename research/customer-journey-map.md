@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [User research](README.md) · **Creates files**
 
-Investigate why readers abandon a newsletter signup. Keep participant identities out of shared notes.
-
 ## Prompt
 
 > Create a standalone Hitet mind map titled "Customer journey map". Use these branches: Discovery (Article footer, Referral page); Signup (Email field, Confirmation step); First issue (Inbox placement, Reading on mobile). Add a separate Review branch with the question “Where do participants expect confirmation?”
@@ -14,24 +12,42 @@ Check for four first-level branches. "Confirmation step" should belong under "Si
 
 ## MCP arguments
 
-Replace `MINDMAP_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `MINDMAP_ID` with values from the selected file or prior results.
 
-### 1. [`create_mindmap`](https://github.com/Hitet/mcp/blob/main/docs/mind-maps.md#create_mindmap)
-
-```json
-{
-  "outline": "Customer journey map\n- Discovery\n  - Article footer\n  - Referral page\n- Signup\n  - Email field\n  - Confirmation step\n- First issue\n  - Inbox placement\n  - Reading on mobile",
-  "layout": "left"
-}
-```
-
-### 2. [`add_to_mindmap`](https://github.com/Hitet/mcp/blob/main/docs/mind-maps.md#add_to_mindmap)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
-  "mindmap_id": "MINDMAP_ID",
-  "outline": "- Review\n  - Where do participants expect confirmation?"
+  "kind": "mindmap",
+  "title": "Customer journey map",
+  "content": "Customer journey map\n- Discovery\n  - Article footer\n  - Referral page\n- Signup\n  - Email field\n  - Confirmation step\n- First issue\n  - Inbox placement\n  - Reading on mobile",
+  "operations": [
+    {
+      "op": "update",
+      "id": "file",
+      "props": {
+        "layout": "left"
+      }
+    }
+  ]
 }
 ```
 
-**Next in this collection** · [Research interview guide](research-interview-guide.md)
+### 2. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
+
+```json
+{
+  "id": "MINDMAP_ID",
+  "operations": [
+    {
+      "op": "add",
+      "type": "outline",
+      "props": {
+        "text": "Review\n  Where do participants expect confirmation?"
+      }
+    }
+  ]
+}
+```
+
+Next → [Research interview guide](research-interview-guide.md)

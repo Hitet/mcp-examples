@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Product management](README.md) · **Creates files**
 
-A team is testing a shorter onboarding path. Decide whether a faster first session actually helps people return.
-
 ## Prompt
 
 > Draw "Feature rollout flowchart" in Hitet. Start at "Enroll pilot" and ask "Activation improves?". Yes leads to "Expand cohort". No leads to "Interview drop-offs" and then back to the decision. Add this review reminder beside the flow: Pause if support tickets rise even when activation improves.
@@ -14,73 +12,84 @@ Follow both exits from "Activation improves?". Only "Interview drop-offs" should
 
 ## MCP arguments
 
-Replace `BOARD_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `BOARD_ID` with values from the selected file or prior results.
 
-### 1. [`create_board`](https://github.com/Hitet/mcp/blob/main/docs/boards.md#create_board)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "board",
   "title": "Feature rollout flowchart",
-  "flowchart": {
-    "direction": "TB",
-    "nodes": [
-      {
-        "id": "begin",
-        "label": "Enroll pilot",
-        "shape": "start"
-      },
-      {
-        "id": "gate",
-        "label": "Activation improves?",
-        "shape": "decision"
-      },
-      {
-        "id": "pass",
-        "label": "Expand cohort",
-        "shape": "end"
-      },
-      {
-        "id": "retry",
-        "label": "Interview drop-offs",
-        "shape": "process"
-      }
-    ],
-    "edges": [
-      {
-        "from": "begin",
-        "to": "gate"
-      },
-      {
-        "from": "gate",
-        "to": "pass",
-        "label": "Yes"
-      },
-      {
-        "from": "gate",
-        "to": "retry",
-        "label": "No"
-      },
-      {
-        "from": "retry",
-        "to": "gate"
-      }
-    ]
-  }
-}
-```
-
-### 2. [`add_to_board`](https://github.com/Hitet/mcp/blob/main/docs/boards.md#add_to_board)
-
-```json
-{
-  "board_id": "BOARD_ID",
-  "stickies": [
+  "operations": [
     {
-      "text": "Pause if support tickets rise even when activation improves.",
-      "color": "yellow"
+      "op": "add",
+      "type": "flowchart",
+      "props": {
+        "direction": "TB",
+        "nodes": [
+          {
+            "id": "begin",
+            "label": "Enroll pilot",
+            "shape": "start"
+          },
+          {
+            "id": "gate",
+            "label": "Activation improves?",
+            "shape": "decision"
+          },
+          {
+            "id": "pass",
+            "label": "Expand cohort",
+            "shape": "end"
+          },
+          {
+            "id": "retry",
+            "label": "Interview drop-offs",
+            "shape": "process"
+          }
+        ],
+        "edges": [
+          {
+            "from": "begin",
+            "to": "gate"
+          },
+          {
+            "from": "gate",
+            "to": "pass",
+            "label": "Yes"
+          },
+          {
+            "from": "gate",
+            "to": "retry",
+            "label": "No"
+          },
+          {
+            "from": "retry",
+            "to": "gate"
+          }
+        ]
+      }
     }
   ]
 }
 ```
 
-**Next in this collection** · [Product discovery tree](product-discovery-tree.md)
+### 2. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
+
+```json
+{
+  "id": "BOARD_ID",
+  "operations": [
+    {
+      "op": "add",
+      "type": "sticky",
+      "props": {
+        "text": "Pause if support tickets rise even when activation improves.",
+        "tone": "yellow"
+      }
+    }
+  ]
+}
+```
+
+Next → [Product discovery tree](product-discovery-tree.md)

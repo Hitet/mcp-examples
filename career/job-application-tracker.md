@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Career planning and job search](README.md) · **Creates files**
 
-A job seeker is moving into product analytics. Keep employer requirements separate from personal preferences.
-
 ## Prompt
 
 > Create "Job application tracker" in Hitet with lists Saved → Applied → Interview. Put both tasks in Saved with their own checklists. Product analyst at Example Studio: Check time-zone overlap, Tailor portfolio link. Growth analyst at Sample Labs: Review role scope, Prepare cohort example. Add this rule to the first card: Move a role to Applied only after receiving submission confirmation.
@@ -14,52 +12,74 @@ Both cards should still be in Saved. Move a role to Applied only after receiving
 
 ## MCP arguments
 
-Replace `KANBAN_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples)
 
-### 1. [`create_kanban`](https://github.com/Hitet/mcp/blob/main/docs/kanban.md#create_kanban)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "kanban",
   "title": "Job application tracker",
-  "lists": [
+  "operations": [
     {
-      "title": "Saved"
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Saved"
+      },
+      "key": "list0"
     },
     {
-      "title": "Applied"
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Applied"
+      },
+      "key": "list1"
     },
     {
-      "title": "Interview"
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Interview"
+      },
+      "key": "list2"
+    },
+    {
+      "op": "add",
+      "type": "card",
+      "props": {
+        "title": "Product analyst at Example Studio",
+        "description": "Move a role to Applied only after receiving submission confirmation.",
+        "checklist": [
+          {
+            "text": "Check time-zone overlap"
+          },
+          {
+            "text": "Tailor portfolio link"
+          }
+        ]
+      },
+      "parent": "list0"
+    },
+    {
+      "op": "add",
+      "type": "card",
+      "props": {
+        "title": "Growth analyst at Sample Labs",
+        "checklist": [
+          {
+            "text": "Review role scope"
+          },
+          {
+            "text": "Prepare cohort example"
+          }
+        ]
+      },
+      "parent": "list0"
     }
   ]
 }
 ```
 
-### 2. [`add_kanban_cards`](https://github.com/Hitet/mcp/blob/main/docs/kanban.md#add_kanban_cards)
-
-```json
-{
-  "kanban_id": "KANBAN_ID",
-  "cards": [
-    {
-      "title": "Product analyst at Example Studio",
-      "list": "Saved",
-      "checklist": [
-        "Check time-zone overlap",
-        "Tailor portfolio link"
-      ],
-      "description": "Move a role to Applied only after receiving submission confirmation."
-    },
-    {
-      "title": "Growth analyst at Sample Labs",
-      "list": "Saved",
-      "checklist": [
-        "Review role scope",
-        "Prepare cohort example"
-      ]
-    }
-  ]
-}
-```
-
-**Next in this collection** · [Mock interview feedback form](mock-interview-feedback-form.md)
+Next → [Mock interview feedback form](mock-interview-feedback-form.md)

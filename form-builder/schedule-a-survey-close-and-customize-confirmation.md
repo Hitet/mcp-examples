@@ -12,24 +12,30 @@ Replace the example timestamp. Collect email only if appropriate for this survey
 
 ## MCP arguments
 
-Replace `FORM_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `FORM_ID` with values from the selected file or prior results.
 
-### 1. [`update_form`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#update_form)
+### 1. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
 
 ```json
 {
-  "form_id": "FORM_ID",
-  "settings": {
-    "limit": 75,
-    "progress": true,
-    "close_at": "2027-05-01T18:00:00Z",
-    "collect_email": true,
-    "send_copy": true,
-    "confirmation": "Thanks for taking part.",
-    "once_per_browser": true,
-    "submit_label": "Send feedback"
-  }
+  "id": "FORM_ID",
+  "operations": [
+    {
+      "op": "update",
+      "id": "file",
+      "props": {
+        "limit": 75,
+        "progress": true,
+        "closeAt": "2027-05-01T18:00:00Z",
+        "collectEmail": true,
+        "sendCopy": true,
+        "confirmation": "Thanks for taking part.",
+        "oncePerBrowser": true,
+        "submitLabel": "Send feedback"
+      }
+    }
+  ]
 }
 ```
 
-**Next in this collection** · [Publish an approved form and pause collection later](publish-an-approved-form-and-pause-collection-later.md)
+Next → [Publish an approved form and pause collection later](publish-an-approved-form-and-pause-collection-later.md)

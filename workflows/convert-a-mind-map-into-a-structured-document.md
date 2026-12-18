@@ -12,23 +12,25 @@ Compare heading and branch counts. In this sample, the map has Reading and Pract
 
 ## MCP arguments
 
-Replace `MINDMAP_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `MINDMAP_ID` with values from the selected file or prior results.
 
-### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "MINDMAP_ID"
+  "id": "MINDMAP_ID",
+  "detail": "full"
 }
 ```
 
-### 2. [`create_doc`](https://github.com/Hitet/mcp/blob/main/docs/documents.md#create_doc)
+### 2. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "doc",
   "title": "Course outline",
-  "markdown": "## Reading\n- Units\n- Legends\n\n## Practice\n- Compare two charts\n- Explain the difference"
+  "content": "## Reading\n- Units\n- Legends\n\n## Practice\n- Compare two charts\n- Explain the difference"
 }
 ```
 
-**Next in this collection** · [Summarize a Kanban board for a weekly update](summarize-a-kanban-board-for-a-weekly-update.md)
+Next → [Summarize a Kanban board for a weekly update](summarize-a-kanban-board-for-a-weekly-update.md)

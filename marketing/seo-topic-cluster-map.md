@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Content and marketing](README.md) · **Creates files**
 
-A small editorial team is preparing a comparison guide. Review claims before scheduling distribution.
-
 ## Prompt
 
 > Create a standalone Hitet mind map titled "SEO topic cluster map". Use these branches: Buying guide (Evaluation criteria, Comparison table); Implementation (Setup checklist, Migration guide); Troubleshooting (Common mistakes, Support questions). Add a separate Review branch with the question “Which topic answers a distinct search intent?”
@@ -14,24 +12,42 @@ Check for four first-level branches. "Migration guide" should belong under "Impl
 
 ## MCP arguments
 
-Replace `MINDMAP_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `MINDMAP_ID` with values from the selected file or prior results.
 
-### 1. [`create_mindmap`](https://github.com/Hitet/mcp/blob/main/docs/mind-maps.md#create_mindmap)
-
-```json
-{
-  "outline": "SEO topic cluster map\n- Buying guide\n  - Evaluation criteria\n  - Comparison table\n- Implementation\n  - Setup checklist\n  - Migration guide\n- Troubleshooting\n  - Common mistakes\n  - Support questions",
-  "layout": "right"
-}
-```
-
-### 2. [`add_to_mindmap`](https://github.com/Hitet/mcp/blob/main/docs/mind-maps.md#add_to_mindmap)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
-  "mindmap_id": "MINDMAP_ID",
-  "outline": "- Review\n  - Which topic answers a distinct search intent?"
+  "kind": "mindmap",
+  "title": "SEO topic cluster map",
+  "content": "SEO topic cluster map\n- Buying guide\n  - Evaluation criteria\n  - Comparison table\n- Implementation\n  - Setup checklist\n  - Migration guide\n- Troubleshooting\n  - Common mistakes\n  - Support questions",
+  "operations": [
+    {
+      "op": "update",
+      "id": "file",
+      "props": {
+        "layout": "right"
+      }
+    }
+  ]
 }
 ```
 
-**Next in this collection** · [Content brief for a comparison page](content-brief-for-a-comparison-page.md)
+### 2. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
+
+```json
+{
+  "id": "MINDMAP_ID",
+  "operations": [
+    {
+      "op": "add",
+      "type": "outline",
+      "props": {
+        "text": "Review\n  Which topic answers a distinct search intent?"
+      }
+    }
+  ]
+}
+```
+
+Next → [Content brief for a comparison page](content-brief-for-a-comparison-page.md)

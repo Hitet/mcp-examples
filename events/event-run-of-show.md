@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Event planning](README.md) · **Creates files**
 
-A community group is hosting a hybrid workshop. Rehearse remote participation before opening the room.
-
 ## Prompt
 
 > Write a Hitet doc called "Event run of show". Goal: Coordinate the first 15 minutes of a hybrid session. Context: People joining online need the same instructions as people in the room. Approach: Open captions at minute zero, introduce the host at minute two and start the exercise at minute five. Out of scope: Recording attendee discussions. End with these two unchecked review items: A remote participant can hear the host and locate the exercise link. Keep an offline copy of the agenda with the host.
@@ -14,24 +12,33 @@ Confirm the document treats “Recording attendee discussions” as outside the 
 
 ## MCP arguments
 
-Replace `DOC_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `DOC_ID` with values from the selected file or prior results.
 
-### 1. [`create_doc`](https://github.com/Hitet/mcp/blob/main/docs/documents.md#create_doc)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "doc",
   "title": "Event run of show",
-  "markdown": "## Goal\nCoordinate the first 15 minutes of a hybrid session.\n\n## Context\nPeople joining online need the same instructions as people in the room.\n\n## Approach\nOpen captions at minute zero, introduce the host at minute two and start the exercise at minute five.\n\n## Out of scope\nRecording attendee discussions"
+  "content": "## Goal\nCoordinate the first 15 minutes of a hybrid session.\n\n## Context\nPeople joining online need the same instructions as people in the room.\n\n## Approach\nOpen captions at minute zero, introduce the host at minute two and start the exercise at minute five.\n\n## Out of scope\nRecording attendee discussions"
 }
 ```
 
-### 2. [`append_to_doc`](https://github.com/Hitet/mcp/blob/main/docs/documents.md#append_to_doc)
+### 2. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
 
 ```json
 {
-  "doc_id": "DOC_ID",
-  "markdown": "## Review\n- [ ] A remote participant can hear the host and locate the exercise link.\n- [ ] Keep an offline copy of the agenda with the host."
+  "id": "DOC_ID",
+  "operations": [
+    {
+      "op": "add",
+      "type": "markdown",
+      "props": {
+        "text": "## Review\n- [ ] A remote participant can hear the host and locate the exercise link.\n- [ ] Keep an offline copy of the agenda with the host."
+      }
+    }
+  ]
 }
 ```
 
-**Next in this collection** · [Event logistics board](event-logistics-board.md)
+Next → [Event logistics board](event-logistics-board.md)

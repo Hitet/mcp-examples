@@ -12,48 +12,61 @@ Stop if the stored choices differ. Options replace the full set. Keep the trigge
 
 ## MCP arguments
 
-Replace `FORM_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `FORM_ID`, `CHANNEL_ID`, `SEARCH_ID`, `NEWSLETTER_ID` with values from the selected file or prior results.
 
-### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "FORM_ID"
+  "id": "FORM_ID",
+  "detail": "full"
 }
 ```
 
-### 2. [`add_form_questions`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#add_form_questions)
+### 2. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
 
 ```json
 {
-  "form_id": "FORM_ID",
-  "after": "Channel",
-  "questions": [
+  "id": "FORM_ID",
+  "operations": [
     {
+      "op": "add",
       "type": "short",
-      "title": "Which newsletter?",
-      "show_if": {
-        "question": "Channel",
-        "op": "is",
-        "value": "Newsletter"
+      "props": {
+        "title": "Which newsletter?",
+        "conditions": [
+          {
+            "question": "CHANNEL_ID",
+            "op": "is",
+            "value": "Newsletter"
+          }
+        ]
+      },
+      "key": "q0",
+      "place": {
+        "near": "CHANNEL_ID",
+        "side": "after"
+      }
+    },
+    {
+      "op": "update",
+      "id": "CHANNEL_ID",
+      "props": {
+        "options": [
+          {
+            "id": "SEARCH_ID",
+            "label": "Search"
+          },
+          {
+            "id": "NEWSLETTER_ID",
+            "label": "Newsletter"
+          },
+          "Referral"
+        ]
       }
     }
   ]
 }
 ```
 
-### 3. [`update_form_question`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#update_form_question)
-
-```json
-{
-  "form_id": "FORM_ID",
-  "question": "Channel",
-  "options": [
-    "Search",
-    "Newsletter",
-    "Referral"
-  ]
-}
-```
-
-**Next in this collection** · [Schedule a survey close and customize confirmation](schedule-a-survey-close-and-customize-confirmation.md)
+Next → [Schedule a survey close and customize confirmation](schedule-a-survey-close-and-customize-confirmation.md)

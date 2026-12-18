@@ -12,33 +12,50 @@ The map and notes belong to the same whiteboard. To use topic IDs later, create 
 
 ## MCP arguments
 
-Replace `BOARD_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `BOARD_ID` with values from the selected file or prior results.
 
-### 1. [`create_board`](https://github.com/Hitet/mcp/blob/main/docs/boards.md#create_board)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "board",
   "title": "Workshop prompts",
-  "mindmap": "Launch review\n- People\n  - Facilitator\n- Process\n  - Handoff"
-}
-```
-
-### 2. [`add_to_board`](https://github.com/Hitet/mcp/blob/main/docs/boards.md#add_to_board)
-
-```json
-{
-  "board_id": "BOARD_ID",
-  "stickies": [
+  "operations": [
     {
-      "color": "pink",
-      "text": "Who covers absences?"
-    },
-    {
-      "color": "green",
-      "text": "Where does work wait?"
+      "op": "add",
+      "type": "outline",
+      "props": {
+        "text": "Launch review\n  People\n    Facilitator\n  Process\n    Handoff"
+      }
     }
   ]
 }
 ```
 
-**Next in this collection** · [SWOT analysis workshop](swot-analysis-workshop.md)
+### 2. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
+
+```json
+{
+  "id": "BOARD_ID",
+  "operations": [
+    {
+      "op": "add",
+      "type": "sticky",
+      "props": {
+        "text": "Who covers absences?",
+        "tone": "pink"
+      }
+    },
+    {
+      "op": "add",
+      "type": "sticky",
+      "props": {
+        "text": "Where does work wait?",
+        "tone": "green"
+      }
+    }
+  ]
+}
+```
+
+Next → [SWOT analysis workshop](swot-analysis-workshop.md)

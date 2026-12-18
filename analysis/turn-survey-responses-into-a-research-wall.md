@@ -12,9 +12,9 @@ Check that written answers are safe for the board audience. Use layout `response
 
 ## MCP arguments
 
-Replace `FORM_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `FORM_ID` with values from the selected file or prior results.
 
-### 1. [`export_form_responses`](https://github.com/Hitet/mcp/blob/main/docs/responses.md#export_form_responses)
+### 1. [`export_form_responses`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#export_form_responses)
 
 ```json
 {
@@ -24,4 +24,4 @@ Replace `FORM_ID` with values from your selected files or earlier results. Use e
 }
 ```
 
-**Next in this collection** · [Convert requests into Kanban cards](convert-requests-into-kanban-cards.md)
+Next → [Convert requests into Kanban cards](convert-requests-into-kanban-cards.md)

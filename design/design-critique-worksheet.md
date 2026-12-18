@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Design and accessibility](README.md) · **Creates files**
 
-A design team is revising a checkout form. Test comprehension with a keyboard and a small screen.
-
 ## Prompt
 
 > Write a Hitet doc called "Design critique worksheet". Goal: Check whether someone can recover from an address error. Context: A generic message leaves the incorrect field unclear. Approach: Pair an error summary with field-level guidance and preserve entered values. Out of scope: Redesigning payment methods. End with these two unchecked review items: A keyboard user can reach the field, fix it and continue without retyping other values. Record device and input method with each observation.
@@ -14,24 +12,33 @@ Confirm the document treats “Redesigning payment methods” as outside the sco
 
 ## MCP arguments
 
-Replace `DOC_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `DOC_ID` with values from the selected file or prior results.
 
-### 1. [`create_doc`](https://github.com/Hitet/mcp/blob/main/docs/documents.md#create_doc)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "doc",
   "title": "Design critique worksheet",
-  "markdown": "## Goal\nCheck whether someone can recover from an address error.\n\n## Context\nA generic message leaves the incorrect field unclear.\n\n## Approach\nPair an error summary with field-level guidance and preserve entered values.\n\n## Out of scope\nRedesigning payment methods"
+  "content": "## Goal\nCheck whether someone can recover from an address error.\n\n## Context\nA generic message leaves the incorrect field unclear.\n\n## Approach\nPair an error summary with field-level guidance and preserve entered values.\n\n## Out of scope\nRedesigning payment methods"
 }
 ```
 
-### 2. [`append_to_doc`](https://github.com/Hitet/mcp/blob/main/docs/documents.md#append_to_doc)
+### 2. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
 
 ```json
 {
-  "doc_id": "DOC_ID",
-  "markdown": "## Review\n- [ ] A keyboard user can reach the field, fix it and continue without retyping other values.\n- [ ] Record device and input method with each observation."
+  "id": "DOC_ID",
+  "operations": [
+    {
+      "op": "add",
+      "type": "markdown",
+      "props": {
+        "text": "## Review\n- [ ] A keyboard user can reach the field, fix it and continue without retyping other values.\n- [ ] Record device and input method with each observation."
+      }
+    }
+  ]
 }
 ```
 
-**Next in this collection** · [Accessibility review board](accessibility-review-board.md)
+Next → [Accessibility review board](accessibility-review-board.md)

@@ -8,39 +8,46 @@
 
 ## What to verify
 
-These calls represent separate moments. Verify the audience before publishing. Pausing retains the link. Setting publish to false takes the form down.
+These calls represent separate moments. Verify the audience before publishing. Pausing retains the link. Using the unpublish action takes the form down.
 
 ## MCP arguments
 
-Replace `FORM_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `FORM_ID` with values from the selected file or prior results.
 
-### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
-
-```json
-{
-  "id": "FORM_ID"
-}
-```
-
-### 2. [`update_form`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#update_form)
+### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "form_id": "FORM_ID",
-  "publish": true
+  "id": "FORM_ID",
+  "detail": "full"
 }
 ```
 
-### 3. [`update_form`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#update_form)
+### 2. [`publish_form`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#publish_form)
 
 ```json
 {
-  "form_id": "FORM_ID",
-  "settings": {
-    "accepting": false,
-    "closed_message": "Registration is full."
-  }
+  "action": "publish",
+  "form_id": "FORM_ID"
 }
 ```
 
-**Next in this collection** · [Event registration with conditional attendance](event-registration-with-conditional-attendance.md)
+### 3. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
+
+```json
+{
+  "id": "FORM_ID",
+  "operations": [
+    {
+      "op": "update",
+      "id": "file",
+      "props": {
+        "closedMessage": "Registration is full.",
+        "closed": true
+      }
+    }
+  ]
+}
+```
+
+Next → [Event registration with conditional attendance](event-registration-with-conditional-attendance.md)

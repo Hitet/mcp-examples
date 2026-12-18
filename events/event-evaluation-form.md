@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Event planning](README.md) · **Creates files**
 
-A community group is hosting a hybrid workshop. Rehearse remote participation before opening the room.
-
 ## Prompt
 
 > Draft "Event evaluation form" in Hitet. Require a 1–5 score for “How easy was it to participate?”. Only below 4, ask “What limited participation?” with Audio quality, Pacing, Access to materials and Other as single-choice options. Ask everyone “What adjustment would help next time?” as optional text. Keep it unpublished.
@@ -14,51 +12,66 @@ Preview scores 3 and 4. Only 3 should reveal “What limited participation?”. 
 
 ## MCP arguments
 
-Replace `FORM_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `FORM_ID` with values from the selected file or prior results.
 
-### 1. [`create_form`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#create_form)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "form",
   "title": "Event evaluation form",
-  "publish": false,
-  "questions": [
+  "operations": [
     {
-      "title": "How easy was it to participate?",
+      "op": "add",
       "type": "scale",
-      "min": 1,
-      "max": 5,
-      "required": true
+      "props": {
+        "title": "How easy was it to participate?",
+        "min": 1,
+        "max": 5,
+        "required": true
+      },
+      "key": "q0"
     },
     {
-      "title": "What limited participation?",
+      "op": "add",
       "type": "choice",
-      "options": [
-        "Audio quality",
-        "Pacing",
-        "Access to materials"
-      ],
-      "other": true,
-      "show_if": {
-        "question": "How easy was it to participate?",
-        "op": "lt",
-        "value": "4"
-      }
+      "props": {
+        "title": "What limited participation?",
+        "options": [
+          "Audio quality",
+          "Pacing",
+          "Access to materials"
+        ],
+        "other": true,
+        "conditions": [
+          {
+            "question": "q0",
+            "op": "lt",
+            "value": "4"
+          }
+        ]
+      },
+      "key": "q1"
     },
     {
+      "op": "add",
       "type": "long",
-      "title": "What adjustment would help next time?"
+      "props": {
+        "title": "What adjustment would help next time?"
+      },
+      "key": "q2"
     }
   ]
 }
 ```
 
-### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "FORM_ID"
+  "id": "FORM_ID",
+  "detail": "full"
 }
 ```
 
-**Next in this collection** · [Hybrid event readiness flow](hybrid-event-readiness-flow.md)
+Next → [Hybrid event readiness flow](hybrid-event-readiness-flow.md)

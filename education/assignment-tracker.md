@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Teaching and learning](README.md) · **Creates files**
 
-An instructor is planning a short course on interpreting charts. Build practice around mistakes learners actually make.
-
 ## Prompt
 
 > Create "Assignment tracker" in Hitet with lists Assigned → In review → Complete. Put both tasks in Assigned with their own checklists. Annotate two graphs: Label units, Identify baselines. Write interpretation: Cite two values, State one limitation. Add this rule to the first card: Complete work only when another reader can verify the claim.
@@ -14,52 +12,74 @@ Both cards should still be in Assigned. Complete work only when another reader c
 
 ## MCP arguments
 
-Replace `KANBAN_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples)
 
-### 1. [`create_kanban`](https://github.com/Hitet/mcp/blob/main/docs/kanban.md#create_kanban)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "kanban",
   "title": "Assignment tracker",
-  "lists": [
+  "operations": [
     {
-      "title": "Assigned"
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Assigned"
+      },
+      "key": "list0"
     },
     {
-      "title": "In review"
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "In review"
+      },
+      "key": "list1"
     },
     {
-      "title": "Complete"
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Complete"
+      },
+      "key": "list2"
+    },
+    {
+      "op": "add",
+      "type": "card",
+      "props": {
+        "title": "Annotate two graphs",
+        "description": "Complete work only when another reader can verify the claim.",
+        "checklist": [
+          {
+            "text": "Label units"
+          },
+          {
+            "text": "Identify baselines"
+          }
+        ]
+      },
+      "parent": "list0"
+    },
+    {
+      "op": "add",
+      "type": "card",
+      "props": {
+        "title": "Write interpretation",
+        "checklist": [
+          {
+            "text": "Cite two values"
+          },
+          {
+            "text": "State one limitation"
+          }
+        ]
+      },
+      "parent": "list0"
     }
   ]
 }
 ```
 
-### 2. [`add_kanban_cards`](https://github.com/Hitet/mcp/blob/main/docs/kanban.md#add_kanban_cards)
-
-```json
-{
-  "kanban_id": "KANBAN_ID",
-  "cards": [
-    {
-      "title": "Annotate two graphs",
-      "list": "Assigned",
-      "checklist": [
-        "Label units",
-        "Identify baselines"
-      ],
-      "description": "Complete work only when another reader can verify the claim."
-    },
-    {
-      "title": "Write interpretation",
-      "list": "Assigned",
-      "checklist": [
-        "Cite two values",
-        "State one limitation"
-      ]
-    }
-  ]
-}
-```
-
-**Next in this collection** · [Workshop exit ticket](workshop-exit-ticket.md)
+Next → [Workshop exit ticket](workshop-exit-ticket.md)

@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Career planning and job search](README.md) · **Creates files**
 
-A job seeker is moving into product analytics. Keep employer requirements separate from personal preferences.
-
 ## Prompt
 
 > Create a standalone Hitet mind map titled "Career roadmap for product analytics". Use these branches: Core skills (SQL joins, Cohort analysis); Portfolio (Retention case study, Experiment review); Interviews (Explain assumptions, Present trade-offs). Add a separate Review branch with the question “Which portfolio artifact demonstrates both SQL and communication?”
@@ -14,24 +12,42 @@ Check for four first-level branches. "Experiment review" should belong under "Po
 
 ## MCP arguments
 
-Replace `MINDMAP_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `MINDMAP_ID` with values from the selected file or prior results.
 
-### 1. [`create_mindmap`](https://github.com/Hitet/mcp/blob/main/docs/mind-maps.md#create_mindmap)
-
-```json
-{
-  "outline": "Career roadmap for product analytics\n- Core skills\n  - SQL joins\n  - Cohort analysis\n- Portfolio\n  - Retention case study\n  - Experiment review\n- Interviews\n  - Explain assumptions\n  - Present trade-offs",
-  "layout": "down"
-}
-```
-
-### 2. [`add_to_mindmap`](https://github.com/Hitet/mcp/blob/main/docs/mind-maps.md#add_to_mindmap)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
-  "mindmap_id": "MINDMAP_ID",
-  "outline": "- Review\n  - Which portfolio artifact demonstrates both SQL and communication?"
+  "kind": "mindmap",
+  "title": "Career roadmap for product analytics",
+  "content": "Career roadmap for product analytics\n- Core skills\n  - SQL joins\n  - Cohort analysis\n- Portfolio\n  - Retention case study\n  - Experiment review\n- Interviews\n  - Explain assumptions\n  - Present trade-offs",
+  "operations": [
+    {
+      "op": "update",
+      "id": "file",
+      "props": {
+        "layout": "down"
+      }
+    }
+  ]
 }
 ```
 
-**Next in this collection** · [Interview preparation worksheet](interview-preparation-worksheet.md)
+### 2. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
+
+```json
+{
+  "id": "MINDMAP_ID",
+  "operations": [
+    {
+      "op": "add",
+      "type": "outline",
+      "props": {
+        "text": "Review\n  Which portfolio artifact demonstrates both SQL and communication?"
+      }
+    }
+  ]
+}
+```
+
+Next → [Interview preparation worksheet](interview-preparation-worksheet.md)

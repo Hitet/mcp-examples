@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Software engineering](README.md) · **Creates files**
 
-A reporting service is switching to a new data store. Keep the release reversible until output matches.
-
 ## Prompt
 
 > Draw "Database migration decision flow" in Hitet. Start at "Compare shadow reads" and ask "Reports match?". Yes leads to "Switch reads". No leads to "Investigate mismatches" and then back to the decision. Add this review reminder beside the flow: Keep writes on the original path until parity is verified.
@@ -14,73 +12,84 @@ Follow both exits from "Reports match?". Only "Investigate mismatches" should lo
 
 ## MCP arguments
 
-Replace `BOARD_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `BOARD_ID` with values from the selected file or prior results.
 
-### 1. [`create_board`](https://github.com/Hitet/mcp/blob/main/docs/boards.md#create_board)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "board",
   "title": "Database migration decision flow",
-  "flowchart": {
-    "direction": "LR",
-    "nodes": [
-      {
-        "id": "begin",
-        "label": "Compare shadow reads",
-        "shape": "start"
-      },
-      {
-        "id": "gate",
-        "label": "Reports match?",
-        "shape": "decision"
-      },
-      {
-        "id": "pass",
-        "label": "Switch reads",
-        "shape": "end"
-      },
-      {
-        "id": "retry",
-        "label": "Investigate mismatches",
-        "shape": "process"
-      }
-    ],
-    "edges": [
-      {
-        "from": "begin",
-        "to": "gate"
-      },
-      {
-        "from": "gate",
-        "to": "pass",
-        "label": "Yes"
-      },
-      {
-        "from": "gate",
-        "to": "retry",
-        "label": "No"
-      },
-      {
-        "from": "retry",
-        "to": "gate"
-      }
-    ]
-  }
-}
-```
-
-### 2. [`add_to_board`](https://github.com/Hitet/mcp/blob/main/docs/boards.md#add_to_board)
-
-```json
-{
-  "board_id": "BOARD_ID",
-  "stickies": [
+  "operations": [
     {
-      "text": "Keep writes on the original path until parity is verified.",
-      "color": "yellow"
+      "op": "add",
+      "type": "flowchart",
+      "props": {
+        "direction": "LR",
+        "nodes": [
+          {
+            "id": "begin",
+            "label": "Compare shadow reads",
+            "shape": "start"
+          },
+          {
+            "id": "gate",
+            "label": "Reports match?",
+            "shape": "decision"
+          },
+          {
+            "id": "pass",
+            "label": "Switch reads",
+            "shape": "end"
+          },
+          {
+            "id": "retry",
+            "label": "Investigate mismatches",
+            "shape": "process"
+          }
+        ],
+        "edges": [
+          {
+            "from": "begin",
+            "to": "gate"
+          },
+          {
+            "from": "gate",
+            "to": "pass",
+            "label": "Yes"
+          },
+          {
+            "from": "gate",
+            "to": "retry",
+            "label": "No"
+          },
+          {
+            "from": "retry",
+            "to": "gate"
+          }
+        ]
+      }
     }
   ]
 }
 ```
 
-**Next in this collection** · [System architecture map](system-architecture-map.md)
+### 2. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
+
+```json
+{
+  "id": "BOARD_ID",
+  "operations": [
+    {
+      "op": "add",
+      "type": "sticky",
+      "props": {
+        "text": "Keep writes on the original path until parity is verified.",
+        "tone": "yellow"
+      }
+    }
+  ]
+}
+```
+
+Next → [System architecture map](system-architecture-map.md)

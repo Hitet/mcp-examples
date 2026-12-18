@@ -12,22 +12,26 @@ Test a preview or authorized public URL with and without `utm_source=newsletter`
 
 ## MCP arguments
 
-Replace `FORM_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `FORM_ID` with values from the selected file or prior results.
 
-### 1. [`add_form_questions`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#add_form_questions)
+### 1. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
 
 ```json
 {
-  "form_id": "FORM_ID",
-  "questions": [
+  "id": "FORM_ID",
+  "operations": [
     {
+      "op": "add",
       "type": "hidden",
-      "title": "Campaign source",
-      "name": "utm_source",
-      "default": "direct"
+      "props": {
+        "title": "Campaign source",
+        "name": "utm_source",
+        "default": "direct"
+      },
+      "key": "q0"
     }
   ]
 }
 ```
 
-**Next in this collection** · [Insert a follow-up and revise options safely](insert-a-follow-up-and-revise-options-safely.md)
+Next → [Insert a follow-up and revise options safely](insert-a-follow-up-and-revise-options-safely.md)

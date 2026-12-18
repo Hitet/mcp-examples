@@ -12,9 +12,9 @@ A matching title alone is insufficient. Compare decision nodes, labels and outgo
 
 ## MCP arguments
 
-Replace `BOARD_A_ID`, `BOARD_B_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `BOARD_A_ID`, `BOARD_B_ID` with values from the selected file or prior results.
 
-### 1. [`search`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#search)
+### 1. [`search`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#search)
 
 ```json
 {
@@ -23,20 +23,22 @@ Replace `BOARD_A_ID`, `BOARD_B_ID` with values from your selected files or earli
 }
 ```
 
-### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "BOARD_A_ID"
+  "id": "BOARD_A_ID",
+  "detail": "full"
 }
 ```
 
-### 3. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 3. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "BOARD_B_ID"
+  "id": "BOARD_B_ID",
+  "detail": "full"
 }
 ```
 
-**Next in this collection** · [Find a missing project plan](find-a-missing-project-plan.md)
+Next → [Find a missing project plan](find-a-missing-project-plan.md)

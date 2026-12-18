@@ -8,64 +8,75 @@
     "check": "Follow both exits from \"Activation improves?\". Only \"Interview drop-offs\" should loop back. The reminder belongs beside the flow.",
     "steps": [
       {
-        "name": "create_board",
+        "name": "create_file",
         "arguments": {
+          "kind": "board",
           "title": "Feature rollout flowchart",
-          "flowchart": {
-            "direction": "TB",
-            "nodes": [
-              {
-                "id": "begin",
-                "label": "Enroll pilot",
-                "shape": "start"
-              },
-              {
-                "id": "gate",
-                "label": "Activation improves?",
-                "shape": "decision"
-              },
-              {
-                "id": "pass",
-                "label": "Expand cohort",
-                "shape": "end"
-              },
-              {
-                "id": "retry",
-                "label": "Interview drop-offs",
-                "shape": "process"
+          "operations": [
+            {
+              "op": "add",
+              "type": "flowchart",
+              "props": {
+                "direction": "TB",
+                "nodes": [
+                  {
+                    "id": "begin",
+                    "label": "Enroll pilot",
+                    "shape": "start"
+                  },
+                  {
+                    "id": "gate",
+                    "label": "Activation improves?",
+                    "shape": "decision"
+                  },
+                  {
+                    "id": "pass",
+                    "label": "Expand cohort",
+                    "shape": "end"
+                  },
+                  {
+                    "id": "retry",
+                    "label": "Interview drop-offs",
+                    "shape": "process"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "begin",
+                    "to": "gate"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "pass",
+                    "label": "Yes"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "retry",
+                    "label": "No"
+                  },
+                  {
+                    "from": "retry",
+                    "to": "gate"
+                  }
+                ]
               }
-            ],
-            "edges": [
-              {
-                "from": "begin",
-                "to": "gate"
-              },
-              {
-                "from": "gate",
-                "to": "pass",
-                "label": "Yes"
-              },
-              {
-                "from": "gate",
-                "to": "retry",
-                "label": "No"
-              },
-              {
-                "from": "retry",
-                "to": "gate"
-              }
-            ]
-          }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_board",
+        "name": "edit_file",
         "arguments": {
-          "board_id": "BOARD_ID",
-          "stickies": [
+          "id": "BOARD_ID",
+          "operations": [
             {
-              "text": "Pause if support tickets rise even when activation improves.",
-              "color": "yellow"
+              "op": "add",
+              "type": "sticky",
+              "props": {
+                "text": "Pause if support tickets rise even when activation improves.",
+                "tone": "yellow"
+              }
             }
           ]
         }
@@ -81,17 +92,35 @@
     "check": "Check for four first-level branches. \"Complete a second task\" should belong under \"Return visit\". Leave the review question open until you have evidence.",
     "steps": [
       {
-        "name": "create_mindmap",
+        "name": "create_file",
         "arguments": {
-          "outline": "Product discovery tree\n- First session\n  - Connect a data source\n  - Invite a teammate\n- Return visit\n  - Reopen last project\n  - Complete a second task\n- Friction\n  - Expired invite\n  - Missing sample data",
-          "layout": "right"
+          "kind": "mindmap",
+          "title": "Product discovery tree",
+          "content": "Product discovery tree\n- First session\n  - Connect a data source\n  - Invite a teammate\n- Return visit\n  - Reopen last project\n  - Complete a second task\n- Friction\n  - Expired invite\n  - Missing sample data",
+          "operations": [
+            {
+              "op": "update",
+              "id": "file",
+              "props": {
+                "layout": "right"
+              }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_mindmap",
+        "name": "edit_file",
         "arguments": {
-          "mindmap_id": "MINDMAP_ID",
-          "outline": "- Review\n  - Which obstacle prevents a second visit?"
+          "id": "MINDMAP_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "outline",
+              "props": {
+                "text": "Review\n  Which obstacle prevents a second visit?"
+              }
+            }
+          ]
         }
       }
     ]
@@ -105,17 +134,26 @@
     "check": "Confirm the document treats “Changing the billing funnel” as outside the scope. Leave both review items unchecked until verified.",
     "steps": [
       {
-        "name": "create_doc",
+        "name": "create_file",
         "arguments": {
+          "kind": "doc",
           "title": "Product requirements document",
-          "markdown": "## Goal\nHelp new editors publish a first page without a tutorial.\n\n## Context\nA blank editor hides the first useful action.\n\n## Approach\nOffer an editable sample and a blank starting point.\n\n## Out of scope\nChanging the billing funnel"
+          "content": "## Goal\nHelp new editors publish a first page without a tutorial.\n\n## Context\nA blank editor hides the first useful action.\n\n## Approach\nOffer an editable sample and a blank starting point.\n\n## Out of scope\nChanging the billing funnel"
         }
       },
       {
-        "name": "append_to_doc",
+        "name": "edit_file",
         "arguments": {
-          "doc_id": "DOC_ID",
-          "markdown": "## Review\n- [ ] A new account can publish and remove a sample without touching another project.\n- [ ] Compare first publication and seven-day return rates separately."
+          "id": "DOC_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "markdown",
+              "props": {
+                "text": "## Review\n- [ ] A new account can publish and remove a sample without touching another project.\n- [ ] Compare first publication and seven-day return rates separately."
+              }
+            }
+          ]
         }
       }
     ]
@@ -129,43 +167,67 @@
     "check": "Both cards should still be in Ready. Move the sample only after the blank path still works.",
     "steps": [
       {
-        "name": "create_kanban",
+        "name": "create_file",
         "arguments": {
+          "kind": "kanban",
           "title": "Sprint planning board",
-          "lists": [
+          "operations": [
             {
-              "title": "Ready"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Ready"
+              },
+              "key": "list0"
             },
             {
-              "title": "Building"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Building"
+              },
+              "key": "list1"
             },
             {
-              "title": "Acceptance"
-            }
-          ]
-        }
-      },
-      {
-        "name": "add_kanban_cards",
-        "arguments": {
-          "kanban_id": "KANBAN_ID",
-          "cards": [
-            {
-              "title": "Add starter page",
-              "list": "Ready",
-              "checklist": [
-                "Create sample fixture",
-                "Test blank option"
-              ],
-              "description": "Move the sample only after the blank path still works."
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Acceptance"
+              },
+              "key": "list2"
             },
             {
-              "title": "Measure first publish",
-              "list": "Ready",
-              "checklist": [
-                "Exclude staff events",
-                "Check repeated clicks"
-              ]
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Add starter page",
+                "description": "Move the sample only after the blank path still works.",
+                "checklist": [
+                  {
+                    "text": "Create sample fixture"
+                  },
+                  {
+                    "text": "Test blank option"
+                  }
+                ]
+              },
+              "parent": "list0"
+            },
+            {
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Measure first publish",
+                "checklist": [
+                  {
+                    "text": "Exclude staff events"
+                  },
+                  {
+                    "text": "Check repeated clicks"
+                  }
+                ]
+              },
+              "parent": "list0"
             }
           ]
         }
@@ -181,36 +243,50 @@
     "check": "Preview scores 3 and 4. Only 3 should reveal “What slowed you down?”. Once responses exist, compare the follow-up count with eligible respondents. Compare low scores with first-session obstacles before expanding.",
     "steps": [
       {
-        "name": "create_form",
+        "name": "create_file",
         "arguments": {
+          "kind": "form",
           "title": "Beta feedback survey",
-          "publish": false,
-          "questions": [
+          "operations": [
             {
-              "title": "How easy was it to publish your first page?",
+              "op": "add",
               "type": "scale",
-              "min": 1,
-              "max": 5,
-              "required": true
+              "props": {
+                "title": "How easy was it to publish your first page?",
+                "min": 1,
+                "max": 5,
+                "required": true
+              },
+              "key": "q0"
             },
             {
-              "title": "What slowed you down?",
+              "op": "add",
               "type": "choice",
-              "options": [
-                "Finding the editor",
-                "Choosing a template",
-                "Sharing the page"
-              ],
-              "other": true,
-              "show_if": {
-                "question": "How easy was it to publish your first page?",
-                "op": "lt",
-                "value": "4"
-              }
+              "props": {
+                "title": "What slowed you down?",
+                "options": [
+                  "Finding the editor",
+                  "Choosing a template",
+                  "Sharing the page"
+                ],
+                "other": true,
+                "conditions": [
+                  {
+                    "question": "q0",
+                    "op": "lt",
+                    "value": "4"
+                  }
+                ]
+              },
+              "key": "q1"
             },
             {
+              "op": "add",
               "type": "long",
-              "title": "What did you expect to see instead?"
+              "props": {
+                "title": "What did you expect to see instead?"
+              },
+              "key": "q2"
             }
           ]
         }
@@ -218,7 +294,8 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "FORM_ID"
+          "id": "FORM_ID",
+          "detail": "full"
         }
       }
     ]
@@ -232,64 +309,75 @@
     "check": "Follow both exits from \"Reports match?\". Only \"Investigate mismatches\" should loop back. The reminder belongs beside the flow.",
     "steps": [
       {
-        "name": "create_board",
+        "name": "create_file",
         "arguments": {
+          "kind": "board",
           "title": "Database migration decision flow",
-          "flowchart": {
-            "direction": "LR",
-            "nodes": [
-              {
-                "id": "begin",
-                "label": "Compare shadow reads",
-                "shape": "start"
-              },
-              {
-                "id": "gate",
-                "label": "Reports match?",
-                "shape": "decision"
-              },
-              {
-                "id": "pass",
-                "label": "Switch reads",
-                "shape": "end"
-              },
-              {
-                "id": "retry",
-                "label": "Investigate mismatches",
-                "shape": "process"
+          "operations": [
+            {
+              "op": "add",
+              "type": "flowchart",
+              "props": {
+                "direction": "LR",
+                "nodes": [
+                  {
+                    "id": "begin",
+                    "label": "Compare shadow reads",
+                    "shape": "start"
+                  },
+                  {
+                    "id": "gate",
+                    "label": "Reports match?",
+                    "shape": "decision"
+                  },
+                  {
+                    "id": "pass",
+                    "label": "Switch reads",
+                    "shape": "end"
+                  },
+                  {
+                    "id": "retry",
+                    "label": "Investigate mismatches",
+                    "shape": "process"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "begin",
+                    "to": "gate"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "pass",
+                    "label": "Yes"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "retry",
+                    "label": "No"
+                  },
+                  {
+                    "from": "retry",
+                    "to": "gate"
+                  }
+                ]
               }
-            ],
-            "edges": [
-              {
-                "from": "begin",
-                "to": "gate"
-              },
-              {
-                "from": "gate",
-                "to": "pass",
-                "label": "Yes"
-              },
-              {
-                "from": "gate",
-                "to": "retry",
-                "label": "No"
-              },
-              {
-                "from": "retry",
-                "to": "gate"
-              }
-            ]
-          }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_board",
+        "name": "edit_file",
         "arguments": {
-          "board_id": "BOARD_ID",
-          "stickies": [
+          "id": "BOARD_ID",
+          "operations": [
             {
-              "text": "Keep writes on the original path until parity is verified.",
-              "color": "yellow"
+              "op": "add",
+              "type": "sticky",
+              "props": {
+                "text": "Keep writes on the original path until parity is verified.",
+                "tone": "yellow"
+              }
             }
           ]
         }
@@ -305,17 +393,35 @@
     "check": "Check for four first-level branches. \"Shadow replica\" should belong under \"Storage\". Leave the review question open until you have evidence.",
     "steps": [
       {
-        "name": "create_mindmap",
+        "name": "create_file",
         "arguments": {
-          "outline": "System architecture map\n- Query layer\n  - Filters\n  - Pagination\n- Storage\n  - Current database\n  - Shadow replica\n- Observability\n  - Mismatch counts\n  - Tail latency",
-          "layout": "map"
+          "kind": "mindmap",
+          "title": "System architecture map",
+          "content": "System architecture map\n- Query layer\n  - Filters\n  - Pagination\n- Storage\n  - Current database\n  - Shadow replica\n- Observability\n  - Mismatch counts\n  - Tail latency",
+          "operations": [
+            {
+              "op": "update",
+              "id": "file",
+              "props": {
+                "layout": "map"
+              }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_mindmap",
+        "name": "edit_file",
         "arguments": {
-          "mindmap_id": "MINDMAP_ID",
-          "outline": "- Review\n  - Which boundary owns normalization of dates?"
+          "id": "MINDMAP_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "outline",
+              "props": {
+                "text": "Review\n  Which boundary owns normalization of dates?"
+              }
+            }
+          ]
         }
       }
     ]
@@ -329,17 +435,26 @@
     "check": "Confirm the document treats “Moving production writes” as outside the scope. Leave both review items unchecked until verified.",
     "steps": [
       {
-        "name": "create_doc",
+        "name": "create_file",
         "arguments": {
+          "kind": "doc",
           "title": "Architecture decision record",
-          "markdown": "## Goal\nChoose how to validate a replacement reporting database.\n\n## Context\nTime-zone differences can change daily totals.\n\n## Approach\nRun both readers against a fixed historical interval and compare normalized output.\n\n## Out of scope\nMoving production writes"
+          "content": "## Goal\nChoose how to validate a replacement reporting database.\n\n## Context\nTime-zone differences can change daily totals.\n\n## Approach\nRun both readers against a fixed historical interval and compare normalized output.\n\n## Out of scope\nMoving production writes"
         }
       },
       {
-        "name": "append_to_doc",
+        "name": "edit_file",
         "arguments": {
-          "doc_id": "DOC_ID",
-          "markdown": "## Review\n- [ ] Rows, totals and date boundaries match for the agreed fixtures.\n- [ ] Record latency separately so one fast result cannot hide a count mismatch."
+          "id": "DOC_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "markdown",
+              "props": {
+                "text": "## Review\n- [ ] Rows, totals and date boundaries match for the agreed fixtures.\n- [ ] Record latency separately so one fast result cannot hide a count mismatch."
+              }
+            }
+          ]
         }
       }
     ]
@@ -353,43 +468,67 @@
     "check": "Both cards should still be in Queued. Keep rollback open until someone other than the author can follow it.",
     "steps": [
       {
-        "name": "create_kanban",
+        "name": "create_file",
         "arguments": {
+          "kind": "kanban",
           "title": "Release checklist board",
-          "lists": [
+          "operations": [
             {
-              "title": "Queued"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Queued"
+              },
+              "key": "list0"
             },
             {
-              "title": "Implementing"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Implementing"
+              },
+              "key": "list1"
             },
             {
-              "title": "Verified"
-            }
-          ]
-        }
-      },
-      {
-        "name": "add_kanban_cards",
-        "arguments": {
-          "kanban_id": "KANBAN_ID",
-          "cards": [
-            {
-              "title": "Build parity fixtures",
-              "list": "Queued",
-              "checklist": [
-                "Include leap day",
-                "Include empty date range"
-              ],
-              "description": "Keep rollback open until someone other than the author can follow it."
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Verified"
+              },
+              "key": "list2"
             },
             {
-              "title": "Document rollback",
-              "list": "Queued",
-              "checklist": [
-                "Identify read switch",
-                "Rehearse in staging"
-              ]
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Build parity fixtures",
+                "description": "Keep rollback open until someone other than the author can follow it.",
+                "checklist": [
+                  {
+                    "text": "Include leap day"
+                  },
+                  {
+                    "text": "Include empty date range"
+                  }
+                ]
+              },
+              "parent": "list0"
+            },
+            {
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Document rollback",
+                "checklist": [
+                  {
+                    "text": "Identify read switch"
+                  },
+                  {
+                    "text": "Rehearse in staging"
+                  }
+                ]
+              },
+              "parent": "list0"
             }
           ]
         }
@@ -405,36 +544,50 @@
     "check": "Preview scores 3 and 4. Only 3 should reveal “Where did you lose time?”. Once responses exist, compare the follow-up count with eligible respondents. Prioritize the slowest step shared by multiple engineers.",
     "steps": [
       {
-        "name": "create_form",
+        "name": "create_file",
         "arguments": {
+          "kind": "form",
           "title": "Developer experience survey",
-          "publish": false,
-          "questions": [
+          "operations": [
             {
-              "title": "How easy was the staging rehearsal?",
+              "op": "add",
               "type": "scale",
-              "min": 1,
-              "max": 5,
-              "required": true
+              "props": {
+                "title": "How easy was the staging rehearsal?",
+                "min": 1,
+                "max": 5,
+                "required": true
+              },
+              "key": "q0"
             },
             {
-              "title": "Where did you lose time?",
+              "op": "add",
               "type": "choice",
-              "options": [
-                "Local setup",
-                "Fixture loading",
-                "Interpreting differences"
-              ],
-              "other": true,
-              "show_if": {
-                "question": "How easy was the staging rehearsal?",
-                "op": "lt",
-                "value": "4"
-              }
+              "props": {
+                "title": "Where did you lose time?",
+                "options": [
+                  "Local setup",
+                  "Fixture loading",
+                  "Interpreting differences"
+                ],
+                "other": true,
+                "conditions": [
+                  {
+                    "question": "q0",
+                    "op": "lt",
+                    "value": "4"
+                  }
+                ]
+              },
+              "key": "q1"
             },
             {
+              "op": "add",
               "type": "long",
-              "title": "Which instruction was unclear?"
+              "props": {
+                "title": "Which instruction was unclear?"
+              },
+              "key": "q2"
             }
           ]
         }
@@ -442,7 +595,8 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "FORM_ID"
+          "id": "FORM_ID",
+          "detail": "full"
         }
       }
     ]
@@ -456,64 +610,75 @@
     "check": "Follow both exits from \"Location and hours fit?\". Only \"Record reason to skip\" should loop back. The reminder belongs beside the flow.",
     "steps": [
       {
-        "name": "create_board",
+        "name": "create_file",
         "arguments": {
+          "kind": "board",
           "title": "Remote job screening flowchart",
-          "flowchart": {
-            "direction": "TB",
-            "nodes": [
-              {
-                "id": "begin",
-                "label": "Read listing",
-                "shape": "start"
-              },
-              {
-                "id": "gate",
-                "label": "Location and hours fit?",
-                "shape": "decision"
-              },
-              {
-                "id": "pass",
-                "label": "Review skill match",
-                "shape": "end"
-              },
-              {
-                "id": "retry",
-                "label": "Record reason to skip",
-                "shape": "process"
+          "operations": [
+            {
+              "op": "add",
+              "type": "flowchart",
+              "props": {
+                "direction": "TB",
+                "nodes": [
+                  {
+                    "id": "begin",
+                    "label": "Read listing",
+                    "shape": "start"
+                  },
+                  {
+                    "id": "gate",
+                    "label": "Location and hours fit?",
+                    "shape": "decision"
+                  },
+                  {
+                    "id": "pass",
+                    "label": "Review skill match",
+                    "shape": "end"
+                  },
+                  {
+                    "id": "retry",
+                    "label": "Record reason to skip",
+                    "shape": "process"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "begin",
+                    "to": "gate"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "pass",
+                    "label": "Yes"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "retry",
+                    "label": "No"
+                  },
+                  {
+                    "from": "retry",
+                    "to": "gate"
+                  }
+                ]
               }
-            ],
-            "edges": [
-              {
-                "from": "begin",
-                "to": "gate"
-              },
-              {
-                "from": "gate",
-                "to": "pass",
-                "label": "Yes"
-              },
-              {
-                "from": "gate",
-                "to": "retry",
-                "label": "No"
-              },
-              {
-                "from": "retry",
-                "to": "gate"
-              }
-            ]
-          }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_board",
+        "name": "edit_file",
         "arguments": {
-          "board_id": "BOARD_ID",
-          "stickies": [
+          "id": "BOARD_ID",
+          "operations": [
             {
-              "text": "Check eligibility against the original posting before investing time.",
-              "color": "yellow"
+              "op": "add",
+              "type": "sticky",
+              "props": {
+                "text": "Check eligibility against the original posting before investing time.",
+                "tone": "yellow"
+              }
             }
           ]
         }
@@ -529,17 +694,35 @@
     "check": "Check for four first-level branches. \"Experiment review\" should belong under \"Portfolio\". Leave the review question open until you have evidence.",
     "steps": [
       {
-        "name": "create_mindmap",
+        "name": "create_file",
         "arguments": {
-          "outline": "Career roadmap for product analytics\n- Core skills\n  - SQL joins\n  - Cohort analysis\n- Portfolio\n  - Retention case study\n  - Experiment review\n- Interviews\n  - Explain assumptions\n  - Present trade-offs",
-          "layout": "down"
+          "kind": "mindmap",
+          "title": "Career roadmap for product analytics",
+          "content": "Career roadmap for product analytics\n- Core skills\n  - SQL joins\n  - Cohort analysis\n- Portfolio\n  - Retention case study\n  - Experiment review\n- Interviews\n  - Explain assumptions\n  - Present trade-offs",
+          "operations": [
+            {
+              "op": "update",
+              "id": "file",
+              "props": {
+                "layout": "down"
+              }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_mindmap",
+        "name": "edit_file",
         "arguments": {
-          "mindmap_id": "MINDMAP_ID",
-          "outline": "- Review\n  - Which portfolio artifact demonstrates both SQL and communication?"
+          "id": "MINDMAP_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "outline",
+              "props": {
+                "text": "Review\n  Which portfolio artifact demonstrates both SQL and communication?"
+              }
+            }
+          ]
         }
       }
     ]
@@ -553,17 +736,26 @@
     "check": "Confirm the document treats “Inventing metrics or employer details” as outside the scope. Leave both review items unchecked until verified.",
     "steps": [
       {
-        "name": "create_doc",
+        "name": "create_file",
         "arguments": {
+          "kind": "doc",
           "title": "Interview preparation worksheet",
-          "markdown": "## Goal\nPrepare a concise story about improving a reporting workflow.\n\n## Context\nThe interviewer needs evidence of individual contribution.\n\n## Approach\nOutline situation, task, action and result with a source for every number.\n\n## Out of scope\nInventing metrics or employer details"
+          "content": "## Goal\nPrepare a concise story about improving a reporting workflow.\n\n## Context\nThe interviewer needs evidence of individual contribution.\n\n## Approach\nOutline situation, task, action and result with a source for every number.\n\n## Out of scope\nInventing metrics or employer details"
         }
       },
       {
-        "name": "append_to_doc",
+        "name": "edit_file",
         "arguments": {
-          "doc_id": "DOC_ID",
-          "markdown": "## Review\n- [ ] A two-minute answer distinguishes personal decisions from team outcomes.\n- [ ] Flag unsupported claims for removal before rehearsal."
+          "id": "DOC_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "markdown",
+              "props": {
+                "text": "## Review\n- [ ] A two-minute answer distinguishes personal decisions from team outcomes.\n- [ ] Flag unsupported claims for removal before rehearsal."
+              }
+            }
+          ]
         }
       }
     ]
@@ -577,43 +769,67 @@
     "check": "Both cards should still be in Saved. Move a role to Applied only after receiving submission confirmation.",
     "steps": [
       {
-        "name": "create_kanban",
+        "name": "create_file",
         "arguments": {
+          "kind": "kanban",
           "title": "Job application tracker",
-          "lists": [
+          "operations": [
             {
-              "title": "Saved"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Saved"
+              },
+              "key": "list0"
             },
             {
-              "title": "Applied"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Applied"
+              },
+              "key": "list1"
             },
             {
-              "title": "Interview"
-            }
-          ]
-        }
-      },
-      {
-        "name": "add_kanban_cards",
-        "arguments": {
-          "kanban_id": "KANBAN_ID",
-          "cards": [
-            {
-              "title": "Product analyst at Example Studio",
-              "list": "Saved",
-              "checklist": [
-                "Check time-zone overlap",
-                "Tailor portfolio link"
-              ],
-              "description": "Move a role to Applied only after receiving submission confirmation."
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Interview"
+              },
+              "key": "list2"
             },
             {
-              "title": "Growth analyst at Sample Labs",
-              "list": "Saved",
-              "checklist": [
-                "Review role scope",
-                "Prepare cohort example"
-              ]
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Product analyst at Example Studio",
+                "description": "Move a role to Applied only after receiving submission confirmation.",
+                "checklist": [
+                  {
+                    "text": "Check time-zone overlap"
+                  },
+                  {
+                    "text": "Tailor portfolio link"
+                  }
+                ]
+              },
+              "parent": "list0"
+            },
+            {
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Growth analyst at Sample Labs",
+                "checklist": [
+                  {
+                    "text": "Review role scope"
+                  },
+                  {
+                    "text": "Prepare cohort example"
+                  }
+                ]
+              },
+              "parent": "list0"
             }
           ]
         }
@@ -629,36 +845,50 @@
     "check": "Preview scores 3 and 4. Only 3 should reveal “Where was more detail needed?”. Once responses exist, compare the follow-up count with eligible respondents. Use feedback to choose one practice topic for the next session.",
     "steps": [
       {
-        "name": "create_form",
+        "name": "create_file",
         "arguments": {
+          "kind": "form",
           "title": "Mock interview feedback form",
-          "publish": false,
-          "questions": [
+          "operations": [
             {
-              "title": "How clear was the candidate’s reasoning?",
+              "op": "add",
               "type": "scale",
-              "min": 1,
-              "max": 5,
-              "required": true
+              "props": {
+                "title": "How clear was the candidate’s reasoning?",
+                "min": 1,
+                "max": 5,
+                "required": true
+              },
+              "key": "q0"
             },
             {
-              "title": "Where was more detail needed?",
+              "op": "add",
               "type": "choice",
-              "options": [
-                "Problem framing",
-                "Analysis",
-                "Recommendation"
-              ],
-              "other": true,
-              "show_if": {
-                "question": "How clear was the candidate’s reasoning?",
-                "op": "lt",
-                "value": "4"
-              }
+              "props": {
+                "title": "Where was more detail needed?",
+                "options": [
+                  "Problem framing",
+                  "Analysis",
+                  "Recommendation"
+                ],
+                "other": true,
+                "conditions": [
+                  {
+                    "question": "q0",
+                    "op": "lt",
+                    "value": "4"
+                  }
+                ]
+              },
+              "key": "q1"
             },
             {
+              "op": "add",
               "type": "long",
-              "title": "What follow-up question would help?"
+              "props": {
+                "title": "What follow-up question would help?"
+              },
+              "key": "q2"
             }
           ]
         }
@@ -666,7 +896,8 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "FORM_ID"
+          "id": "FORM_ID",
+          "detail": "full"
         }
       }
     ]
@@ -680,64 +911,75 @@
     "check": "Follow both exits from \"Finds signup unaided?\". Only \"Ask where they looked\" should loop back. The reminder belongs beside the flow.",
     "steps": [
       {
-        "name": "create_board",
+        "name": "create_file",
         "arguments": {
+          "kind": "board",
           "title": "Usability test flowchart",
-          "flowchart": {
-            "direction": "LR",
-            "nodes": [
-              {
-                "id": "begin",
-                "label": "Show landing page",
-                "shape": "start"
-              },
-              {
-                "id": "gate",
-                "label": "Finds signup unaided?",
-                "shape": "decision"
-              },
-              {
-                "id": "pass",
-                "label": "Observe submission",
-                "shape": "end"
-              },
-              {
-                "id": "retry",
-                "label": "Ask where they looked",
-                "shape": "process"
+          "operations": [
+            {
+              "op": "add",
+              "type": "flowchart",
+              "props": {
+                "direction": "LR",
+                "nodes": [
+                  {
+                    "id": "begin",
+                    "label": "Show landing page",
+                    "shape": "start"
+                  },
+                  {
+                    "id": "gate",
+                    "label": "Finds signup unaided?",
+                    "shape": "decision"
+                  },
+                  {
+                    "id": "pass",
+                    "label": "Observe submission",
+                    "shape": "end"
+                  },
+                  {
+                    "id": "retry",
+                    "label": "Ask where they looked",
+                    "shape": "process"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "begin",
+                    "to": "gate"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "pass",
+                    "label": "Yes"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "retry",
+                    "label": "No"
+                  },
+                  {
+                    "from": "retry",
+                    "to": "gate"
+                  }
+                ]
               }
-            ],
-            "edges": [
-              {
-                "from": "begin",
-                "to": "gate"
-              },
-              {
-                "from": "gate",
-                "to": "pass",
-                "label": "Yes"
-              },
-              {
-                "from": "gate",
-                "to": "retry",
-                "label": "No"
-              },
-              {
-                "from": "retry",
-                "to": "gate"
-              }
-            ]
-          }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_board",
+        "name": "edit_file",
         "arguments": {
-          "board_id": "BOARD_ID",
-          "stickies": [
+          "id": "BOARD_ID",
+          "operations": [
             {
-              "text": "Do not reveal the button before recording the first attempt.",
-              "color": "yellow"
+              "op": "add",
+              "type": "sticky",
+              "props": {
+                "text": "Do not reveal the button before recording the first attempt.",
+                "tone": "yellow"
+              }
             }
           ]
         }
@@ -753,17 +995,35 @@
     "check": "Check for four first-level branches. \"Confirmation step\" should belong under \"Signup\". Leave the review question open until you have evidence.",
     "steps": [
       {
-        "name": "create_mindmap",
+        "name": "create_file",
         "arguments": {
-          "outline": "Customer journey map\n- Discovery\n  - Article footer\n  - Referral page\n- Signup\n  - Email field\n  - Confirmation step\n- First issue\n  - Inbox placement\n  - Reading on mobile",
-          "layout": "left"
+          "kind": "mindmap",
+          "title": "Customer journey map",
+          "content": "Customer journey map\n- Discovery\n  - Article footer\n  - Referral page\n- Signup\n  - Email field\n  - Confirmation step\n- First issue\n  - Inbox placement\n  - Reading on mobile",
+          "operations": [
+            {
+              "op": "update",
+              "id": "file",
+              "props": {
+                "layout": "left"
+              }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_mindmap",
+        "name": "edit_file",
         "arguments": {
-          "mindmap_id": "MINDMAP_ID",
-          "outline": "- Review\n  - Where do participants expect confirmation?"
+          "id": "MINDMAP_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "outline",
+              "props": {
+                "text": "Review\n  Where do participants expect confirmation?"
+              }
+            }
+          ]
         }
       }
     ]
@@ -777,17 +1037,26 @@
     "check": "Confirm the document treats “Collecting personal email addresses” as outside the scope. Leave both review items unchecked until verified.",
     "steps": [
       {
-        "name": "create_doc",
+        "name": "create_file",
         "arguments": {
+          "kind": "doc",
           "title": "Research interview guide",
-          "markdown": "## Goal\nUnderstand how readers decide whether to subscribe.\n\n## Context\nSignup starts exceed confirmed subscriptions.\n\n## Approach\nAsk participants to narrate their last attempt before showing the current design.\n\n## Out of scope\nCollecting personal email addresses"
+          "content": "## Goal\nUnderstand how readers decide whether to subscribe.\n\n## Context\nSignup starts exceed confirmed subscriptions.\n\n## Approach\nAsk participants to narrate their last attempt before showing the current design.\n\n## Out of scope\nCollecting personal email addresses"
         }
       },
       {
-        "name": "append_to_doc",
+        "name": "edit_file",
         "arguments": {
-          "doc_id": "DOC_ID",
-          "markdown": "## Review\n- [ ] Each note separates observed behavior from the moderator’s interpretation.\n- [ ] Record contradictory evidence alongside recurring themes."
+          "id": "DOC_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "markdown",
+              "props": {
+                "text": "## Review\n- [ ] Each note separates observed behavior from the moderator’s interpretation.\n- [ ] Record contradictory evidence alongside recurring themes."
+              }
+            }
+          ]
         }
       }
     ]
@@ -801,43 +1070,67 @@
     "check": "Both cards should still be in Observations. Promote a theme only when its evidence links are recorded.",
     "steps": [
       {
-        "name": "create_kanban",
+        "name": "create_file",
         "arguments": {
+          "kind": "kanban",
           "title": "Research synthesis board",
-          "lists": [
+          "operations": [
             {
-              "title": "Observations"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Observations"
+              },
+              "key": "list0"
             },
             {
-              "title": "Clustering"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Clustering"
+              },
+              "key": "list1"
             },
             {
-              "title": "Validated"
-            }
-          ]
-        }
-      },
-      {
-        "name": "add_kanban_cards",
-        "arguments": {
-          "kanban_id": "KANBAN_ID",
-          "cards": [
-            {
-              "title": "Group missed confirmation prompts",
-              "list": "Observations",
-              "checklist": [
-                "Remove identifiers",
-                "Count distinct sessions"
-              ],
-              "description": "Promote a theme only when its evidence links are recorded."
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Validated"
+              },
+              "key": "list2"
             },
             {
-              "title": "Review mobile failures",
-              "list": "Observations",
-              "checklist": [
-                "Compare screen sizes",
-                "Look for counterexamples"
-              ]
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Group missed confirmation prompts",
+                "description": "Promote a theme only when its evidence links are recorded.",
+                "checklist": [
+                  {
+                    "text": "Remove identifiers"
+                  },
+                  {
+                    "text": "Count distinct sessions"
+                  }
+                ]
+              },
+              "parent": "list0"
+            },
+            {
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Review mobile failures",
+                "checklist": [
+                  {
+                    "text": "Compare screen sizes"
+                  },
+                  {
+                    "text": "Look for counterexamples"
+                  }
+                ]
+              },
+              "parent": "list0"
             }
           ]
         }
@@ -853,36 +1146,50 @@
     "check": "Preview scores 3 and 4. Only 3 should reveal “Which step was hardest?”. Once responses exist, compare the follow-up count with eligible respondents. Separate difficulty finding the form from difficulty submitting it.",
     "steps": [
       {
-        "name": "create_form",
+        "name": "create_file",
         "arguments": {
+          "kind": "form",
           "title": "Usability testing questionnaire",
-          "publish": false,
-          "questions": [
+          "operations": [
             {
-              "title": "How easy was it to finish signup?",
+              "op": "add",
               "type": "scale",
-              "min": 1,
-              "max": 5,
-              "required": true
+              "props": {
+                "title": "How easy was it to finish signup?",
+                "min": 1,
+                "max": 5,
+                "required": true
+              },
+              "key": "q0"
             },
             {
-              "title": "Which step was hardest?",
+              "op": "add",
               "type": "choice",
-              "options": [
-                "Finding signup",
-                "Entering details",
-                "Confirming subscription"
-              ],
-              "other": true,
-              "show_if": {
-                "question": "How easy was it to finish signup?",
-                "op": "lt",
-                "value": "4"
-              }
+              "props": {
+                "title": "Which step was hardest?",
+                "options": [
+                  "Finding signup",
+                  "Entering details",
+                  "Confirming subscription"
+                ],
+                "other": true,
+                "conditions": [
+                  {
+                    "question": "q0",
+                    "op": "lt",
+                    "value": "4"
+                  }
+                ]
+              },
+              "key": "q1"
             },
             {
+              "op": "add",
               "type": "long",
-              "title": "What did you try next?"
+              "props": {
+                "title": "What did you try next?"
+              },
+              "key": "q2"
             }
           ]
         }
@@ -890,7 +1197,8 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "FORM_ID"
+          "id": "FORM_ID",
+          "detail": "full"
         }
       }
     ]
@@ -904,64 +1212,75 @@
     "check": "Follow both exits from \"Claims supported?\". Only \"Request sources\" should loop back. The reminder belongs beside the flow.",
     "steps": [
       {
-        "name": "create_board",
+        "name": "create_file",
         "arguments": {
+          "kind": "board",
           "title": "Editorial approval diagram",
-          "flowchart": {
-            "direction": "TB",
-            "nodes": [
-              {
-                "id": "begin",
-                "label": "Submit draft",
-                "shape": "start"
-              },
-              {
-                "id": "gate",
-                "label": "Claims supported?",
-                "shape": "decision"
-              },
-              {
-                "id": "pass",
-                "label": "Schedule article",
-                "shape": "end"
-              },
-              {
-                "id": "retry",
-                "label": "Request sources",
-                "shape": "process"
+          "operations": [
+            {
+              "op": "add",
+              "type": "flowchart",
+              "props": {
+                "direction": "TB",
+                "nodes": [
+                  {
+                    "id": "begin",
+                    "label": "Submit draft",
+                    "shape": "start"
+                  },
+                  {
+                    "id": "gate",
+                    "label": "Claims supported?",
+                    "shape": "decision"
+                  },
+                  {
+                    "id": "pass",
+                    "label": "Schedule article",
+                    "shape": "end"
+                  },
+                  {
+                    "id": "retry",
+                    "label": "Request sources",
+                    "shape": "process"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "begin",
+                    "to": "gate"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "pass",
+                    "label": "Yes"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "retry",
+                    "label": "No"
+                  },
+                  {
+                    "from": "retry",
+                    "to": "gate"
+                  }
+                ]
               }
-            ],
-            "edges": [
-              {
-                "from": "begin",
-                "to": "gate"
-              },
-              {
-                "from": "gate",
-                "to": "pass",
-                "label": "Yes"
-              },
-              {
-                "from": "gate",
-                "to": "retry",
-                "label": "No"
-              },
-              {
-                "from": "retry",
-                "to": "gate"
-              }
-            ]
-          }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_board",
+        "name": "edit_file",
         "arguments": {
-          "board_id": "BOARD_ID",
-          "stickies": [
+          "id": "BOARD_ID",
+          "operations": [
             {
-              "text": "Check the dates of price comparisons before approval.",
-              "color": "yellow"
+              "op": "add",
+              "type": "sticky",
+              "props": {
+                "text": "Check the dates of price comparisons before approval.",
+                "tone": "yellow"
+              }
             }
           ]
         }
@@ -977,17 +1296,35 @@
     "check": "Check for four first-level branches. \"Migration guide\" should belong under \"Implementation\". Leave the review question open until you have evidence.",
     "steps": [
       {
-        "name": "create_mindmap",
+        "name": "create_file",
         "arguments": {
-          "outline": "SEO topic cluster map\n- Buying guide\n  - Evaluation criteria\n  - Comparison table\n- Implementation\n  - Setup checklist\n  - Migration guide\n- Troubleshooting\n  - Common mistakes\n  - Support questions",
-          "layout": "right"
+          "kind": "mindmap",
+          "title": "SEO topic cluster map",
+          "content": "SEO topic cluster map\n- Buying guide\n  - Evaluation criteria\n  - Comparison table\n- Implementation\n  - Setup checklist\n  - Migration guide\n- Troubleshooting\n  - Common mistakes\n  - Support questions",
+          "operations": [
+            {
+              "op": "update",
+              "id": "file",
+              "props": {
+                "layout": "right"
+              }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_mindmap",
+        "name": "edit_file",
         "arguments": {
-          "mindmap_id": "MINDMAP_ID",
-          "outline": "- Review\n  - Which topic answers a distinct search intent?"
+          "id": "MINDMAP_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "outline",
+              "props": {
+                "text": "Review\n  Which topic answers a distinct search intent?"
+              }
+            }
+          ]
         }
       }
     ]
@@ -1001,17 +1338,26 @@
     "check": "Confirm the document treats “Unverified ranking claims” as outside the scope. Leave both review items unchecked until verified.",
     "steps": [
       {
-        "name": "create_doc",
+        "name": "create_file",
         "arguments": {
+          "kind": "doc",
           "title": "Content brief for a comparison page",
-          "markdown": "## Goal\nHelp small teams choose a planning tool.\n\n## Context\nReaders need to compare setup time and collaboration options.\n\n## Approach\nUse one identical sample project for every product and record the test date.\n\n## Out of scope\nUnverified ranking claims"
+          "content": "## Goal\nHelp small teams choose a planning tool.\n\n## Context\nReaders need to compare setup time and collaboration options.\n\n## Approach\nUse one identical sample project for every product and record the test date.\n\n## Out of scope\nUnverified ranking claims"
         }
       },
       {
-        "name": "append_to_doc",
+        "name": "edit_file",
         "arguments": {
-          "doc_id": "DOC_ID",
-          "markdown": "## Review\n- [ ] Every comparison row links to a dated primary source or a documented test.\n- [ ] Recheck pricing before publication."
+          "id": "DOC_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "markdown",
+              "props": {
+                "text": "## Review\n- [ ] Every comparison row links to a dated primary source or a documented test.\n- [ ] Recheck pricing before publication."
+              }
+            }
+          ]
         }
       }
     ]
@@ -1025,43 +1371,67 @@
     "check": "Both cards should still be in Pitched. Do not schedule the email until the final URL works.",
     "steps": [
       {
-        "name": "create_kanban",
+        "name": "create_file",
         "arguments": {
+          "kind": "kanban",
           "title": "Editorial calendar Kanban",
-          "lists": [
+          "operations": [
             {
-              "title": "Pitched"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Pitched"
+              },
+              "key": "list0"
             },
             {
-              "title": "Editing"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Editing"
+              },
+              "key": "list1"
             },
             {
-              "title": "Scheduled"
-            }
-          ]
-        }
-      },
-      {
-        "name": "add_kanban_cards",
-        "arguments": {
-          "kanban_id": "KANBAN_ID",
-          "cards": [
-            {
-              "title": "Write setup comparison",
-              "list": "Pitched",
-              "checklist": [
-                "Capture setup steps",
-                "Verify terminology"
-              ],
-              "description": "Do not schedule the email until the final URL works."
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Scheduled"
+              },
+              "key": "list2"
             },
             {
-              "title": "Prepare launch email",
-              "list": "Pitched",
-              "checklist": [
-                "Add article link",
-                "Preview mobile layout"
-              ]
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Write setup comparison",
+                "description": "Do not schedule the email until the final URL works.",
+                "checklist": [
+                  {
+                    "text": "Capture setup steps"
+                  },
+                  {
+                    "text": "Verify terminology"
+                  }
+                ]
+              },
+              "parent": "list0"
+            },
+            {
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Prepare launch email",
+                "checklist": [
+                  {
+                    "text": "Add article link"
+                  },
+                  {
+                    "text": "Preview mobile layout"
+                  }
+                ]
+              },
+              "parent": "list0"
             }
           ]
         }
@@ -1077,36 +1447,50 @@
     "check": "Preview scores 3 and 4. Only 3 should reveal “What should we expand?”. Once responses exist, compare the follow-up count with eligible respondents. Use the top unanswered question for a follow-up article.",
     "steps": [
       {
-        "name": "create_form",
+        "name": "create_file",
         "arguments": {
+          "kind": "form",
           "title": "Newsletter reader poll",
-          "publish": false,
-          "questions": [
+          "operations": [
             {
-              "title": "How useful was the comparison?",
+              "op": "add",
               "type": "scale",
-              "min": 1,
-              "max": 5,
-              "required": true
+              "props": {
+                "title": "How useful was the comparison?",
+                "min": 1,
+                "max": 5,
+                "required": true
+              },
+              "key": "q0"
             },
             {
-              "title": "What should we expand?",
+              "op": "add",
               "type": "choice",
-              "options": [
-                "Pricing details",
-                "Setup examples",
-                "Migration tips"
-              ],
-              "other": true,
-              "show_if": {
-                "question": "How useful was the comparison?",
-                "op": "lt",
-                "value": "4"
-              }
+              "props": {
+                "title": "What should we expand?",
+                "options": [
+                  "Pricing details",
+                  "Setup examples",
+                  "Migration tips"
+                ],
+                "other": true,
+                "conditions": [
+                  {
+                    "question": "q0",
+                    "op": "lt",
+                    "value": "4"
+                  }
+                ]
+              },
+              "key": "q1"
             },
             {
+              "op": "add",
               "type": "long",
-              "title": "Which decision remains difficult?"
+              "props": {
+                "title": "Which decision remains difficult?"
+              },
+              "key": "q2"
             }
           ]
         }
@@ -1114,7 +1498,8 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "FORM_ID"
+          "id": "FORM_ID",
+          "detail": "full"
         }
       }
     ]
@@ -1128,64 +1513,75 @@
     "check": "Follow both exits from \"Reproducible with sample data?\". Only \"Request minimal steps\" should loop back. The reminder belongs beside the flow.",
     "steps": [
       {
-        "name": "create_board",
+        "name": "create_file",
         "arguments": {
+          "kind": "board",
           "title": "Support ticket triage flow",
-          "flowchart": {
-            "direction": "LR",
-            "nodes": [
-              {
-                "id": "begin",
-                "label": "Review export issue",
-                "shape": "start"
-              },
-              {
-                "id": "gate",
-                "label": "Reproducible with sample data?",
-                "shape": "decision"
-              },
-              {
-                "id": "pass",
-                "label": "Send to engineering",
-                "shape": "end"
-              },
-              {
-                "id": "retry",
-                "label": "Request minimal steps",
-                "shape": "process"
+          "operations": [
+            {
+              "op": "add",
+              "type": "flowchart",
+              "props": {
+                "direction": "LR",
+                "nodes": [
+                  {
+                    "id": "begin",
+                    "label": "Review export issue",
+                    "shape": "start"
+                  },
+                  {
+                    "id": "gate",
+                    "label": "Reproducible with sample data?",
+                    "shape": "decision"
+                  },
+                  {
+                    "id": "pass",
+                    "label": "Send to engineering",
+                    "shape": "end"
+                  },
+                  {
+                    "id": "retry",
+                    "label": "Request minimal steps",
+                    "shape": "process"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "begin",
+                    "to": "gate"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "pass",
+                    "label": "Yes"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "retry",
+                    "label": "No"
+                  },
+                  {
+                    "from": "retry",
+                    "to": "gate"
+                  }
+                ]
               }
-            ],
-            "edges": [
-              {
-                "from": "begin",
-                "to": "gate"
-              },
-              {
-                "from": "gate",
-                "to": "pass",
-                "label": "Yes"
-              },
-              {
-                "from": "gate",
-                "to": "retry",
-                "label": "No"
-              },
-              {
-                "from": "retry",
-                "to": "gate"
-              }
-            ]
-          }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_board",
+        "name": "edit_file",
         "arguments": {
-          "board_id": "BOARD_ID",
-          "stickies": [
+          "id": "BOARD_ID",
+          "operations": [
             {
-              "text": "Remove customer data before sharing a reproduction.",
-              "color": "yellow"
+              "op": "add",
+              "type": "sticky",
+              "props": {
+                "text": "Remove customer data before sharing a reproduction.",
+                "tone": "yellow"
+              }
             }
           ]
         }
@@ -1201,17 +1597,35 @@
     "check": "Check for four first-level branches. \"Wrong date range\" should belong under \"Troubleshooting\". Leave the review question open until you have evidence.",
     "steps": [
       {
-        "name": "create_mindmap",
+        "name": "create_file",
         "arguments": {
-          "outline": "Help center structure\n- Getting started\n  - First export\n  - Supported formats\n- Troubleshooting\n  - Blank rows\n  - Wrong date range\n- Escalation\n  - Sample file\n  - Expected output",
-          "layout": "map"
+          "kind": "mindmap",
+          "title": "Help center structure",
+          "content": "Help center structure\n- Getting started\n  - First export\n  - Supported formats\n- Troubleshooting\n  - Blank rows\n  - Wrong date range\n- Escalation\n  - Sample file\n  - Expected output",
+          "operations": [
+            {
+              "op": "update",
+              "id": "file",
+              "props": {
+                "layout": "map"
+              }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_mindmap",
+        "name": "edit_file",
         "arguments": {
-          "mindmap_id": "MINDMAP_ID",
-          "outline": "- Review\n  - Can a reader distinguish missing data from a filter error?"
+          "id": "MINDMAP_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "outline",
+              "props": {
+                "text": "Review\n  Can a reader distinguish missing data from a filter error?"
+              }
+            }
+          ]
         }
       }
     ]
@@ -1225,17 +1639,26 @@
     "check": "Confirm the document treats “Including a real customer file” as outside the scope. Leave both review items unchecked until verified.",
     "steps": [
       {
-        "name": "create_doc",
+        "name": "create_file",
         "arguments": {
+          "kind": "doc",
           "title": "Support handoff template",
-          "markdown": "## Goal\nHelp the next shift continue an export investigation.\n\n## Context\nAn empty export can be a valid result for the selected filters.\n\n## Approach\nRecord the filter range, sample row count and observed file contents.\n\n## Out of scope\nIncluding a real customer file"
+          "content": "## Goal\nHelp the next shift continue an export investigation.\n\n## Context\nAn empty export can be a valid result for the selected filters.\n\n## Approach\nRecord the filter range, sample row count and observed file contents.\n\n## Out of scope\nIncluding a real customer file"
         }
       },
       {
-        "name": "append_to_doc",
+        "name": "edit_file",
         "arguments": {
-          "doc_id": "DOC_ID",
-          "markdown": "## Review\n- [ ] A teammate can reproduce the behavior using synthetic rows.\n- [ ] State who owns the next update and when it is due."
+          "id": "DOC_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "markdown",
+              "props": {
+                "text": "## Review\n- [ ] A teammate can reproduce the behavior using synthetic rows.\n- [ ] State who owns the next update and when it is due."
+              }
+            }
+          ]
         }
       }
     ]
@@ -1249,43 +1672,67 @@
     "check": "Both cards should still be in New. Resolve the issue only after testing the original filter combination.",
     "steps": [
       {
-        "name": "create_kanban",
+        "name": "create_file",
         "arguments": {
+          "kind": "kanban",
           "title": "Customer issue queue",
-          "lists": [
+          "operations": [
             {
-              "title": "New"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "New"
+              },
+              "key": "list0"
             },
             {
-              "title": "Investigating"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Investigating"
+              },
+              "key": "list1"
             },
             {
-              "title": "Resolved"
-            }
-          ]
-        }
-      },
-      {
-        "name": "add_kanban_cards",
-        "arguments": {
-          "kanban_id": "KANBAN_ID",
-          "cards": [
-            {
-              "title": "Reproduce empty CSV",
-              "list": "New",
-              "checklist": [
-                "Create sample rows",
-                "Apply date filter"
-              ],
-              "description": "Resolve the issue only after testing the original filter combination."
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Resolved"
+              },
+              "key": "list2"
             },
             {
-              "title": "Revise troubleshooting article",
-              "list": "New",
-              "checklist": [
-                "Add empty-state example",
-                "Verify instructions"
-              ]
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Reproduce empty CSV",
+                "description": "Resolve the issue only after testing the original filter combination.",
+                "checklist": [
+                  {
+                    "text": "Create sample rows"
+                  },
+                  {
+                    "text": "Apply date filter"
+                  }
+                ]
+              },
+              "parent": "list0"
+            },
+            {
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Revise troubleshooting article",
+                "checklist": [
+                  {
+                    "text": "Add empty-state example"
+                  },
+                  {
+                    "text": "Verify instructions"
+                  }
+                ]
+              },
+              "parent": "list0"
             }
           ]
         }
@@ -1301,36 +1748,50 @@
     "check": "Preview scores 3 and 4. Only 3 should reveal “What was missing?”. Once responses exist, compare the follow-up count with eligible respondents. Compare reply quality with resolution quality.",
     "steps": [
       {
-        "name": "create_form",
+        "name": "create_file",
         "arguments": {
+          "kind": "form",
           "title": "Customer satisfaction survey",
-          "publish": false,
-          "questions": [
+          "operations": [
             {
-              "title": "How helpful was the reply?",
+              "op": "add",
               "type": "scale",
-              "min": 1,
-              "max": 5,
-              "required": true
+              "props": {
+                "title": "How helpful was the reply?",
+                "min": 1,
+                "max": 5,
+                "required": true
+              },
+              "key": "q0"
             },
             {
-              "title": "What was missing?",
+              "op": "add",
               "type": "choice",
-              "options": [
-                "Clear steps",
-                "Timely reply",
-                "Working solution"
-              ],
-              "other": true,
-              "show_if": {
-                "question": "How helpful was the reply?",
-                "op": "lt",
-                "value": "4"
-              }
+              "props": {
+                "title": "What was missing?",
+                "options": [
+                  "Clear steps",
+                  "Timely reply",
+                  "Working solution"
+                ],
+                "other": true,
+                "conditions": [
+                  {
+                    "question": "q0",
+                    "op": "lt",
+                    "value": "4"
+                  }
+                ]
+              },
+              "key": "q1"
             },
             {
+              "op": "add",
               "type": "long",
-              "title": "What would have resolved the issue sooner?"
+              "props": {
+                "title": "What would have resolved the issue sooner?"
+              },
+              "key": "q2"
             }
           ]
         }
@@ -1338,7 +1799,8 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "FORM_ID"
+          "id": "FORM_ID",
+          "detail": "full"
         }
       }
     ]
@@ -1352,64 +1814,75 @@
     "check": "Follow both exits from \"Identifies the units?\". Only \"Review axis labels\" should loop back. The reminder belongs beside the flow.",
     "steps": [
       {
-        "name": "create_board",
+        "name": "create_file",
         "arguments": {
+          "kind": "board",
           "title": "Adaptive lesson flowchart",
-          "flowchart": {
-            "direction": "TB",
-            "nodes": [
-              {
-                "id": "begin",
-                "label": "Show sample chart",
-                "shape": "start"
-              },
-              {
-                "id": "gate",
-                "label": "Identifies the units?",
-                "shape": "decision"
-              },
-              {
-                "id": "pass",
-                "label": "Compare trends",
-                "shape": "end"
-              },
-              {
-                "id": "retry",
-                "label": "Review axis labels",
-                "shape": "process"
+          "operations": [
+            {
+              "op": "add",
+              "type": "flowchart",
+              "props": {
+                "direction": "TB",
+                "nodes": [
+                  {
+                    "id": "begin",
+                    "label": "Show sample chart",
+                    "shape": "start"
+                  },
+                  {
+                    "id": "gate",
+                    "label": "Identifies the units?",
+                    "shape": "decision"
+                  },
+                  {
+                    "id": "pass",
+                    "label": "Compare trends",
+                    "shape": "end"
+                  },
+                  {
+                    "id": "retry",
+                    "label": "Review axis labels",
+                    "shape": "process"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "begin",
+                    "to": "gate"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "pass",
+                    "label": "Yes"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "retry",
+                    "label": "No"
+                  },
+                  {
+                    "from": "retry",
+                    "to": "gate"
+                  }
+                ]
               }
-            ],
-            "edges": [
-              {
-                "from": "begin",
-                "to": "gate"
-              },
-              {
-                "from": "gate",
-                "to": "pass",
-                "label": "Yes"
-              },
-              {
-                "from": "gate",
-                "to": "retry",
-                "label": "No"
-              },
-              {
-                "from": "retry",
-                "to": "gate"
-              }
-            ]
-          }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_board",
+        "name": "edit_file",
         "arguments": {
-          "board_id": "BOARD_ID",
-          "stickies": [
+          "id": "BOARD_ID",
+          "operations": [
             {
-              "text": "Use a different chart for the retry to check transfer.",
-              "color": "yellow"
+              "op": "add",
+              "type": "sticky",
+              "props": {
+                "text": "Use a different chart for the retry to check transfer.",
+                "tone": "yellow"
+              }
             }
           ]
         }
@@ -1425,17 +1898,35 @@
     "check": "Check for four first-level branches. \"Relative change\" should belong under \"Comparing values\". Leave the review question open until you have evidence.",
     "steps": [
       {
-        "name": "create_mindmap",
+        "name": "create_file",
         "arguments": {
-          "outline": "Study plan mind map\n- Reading charts\n  - Axes and units\n  - Legends\n- Comparing values\n  - Absolute difference\n  - Relative change\n- Explaining results\n  - One-sentence summary\n  - Limits of the data",
-          "layout": "down"
+          "kind": "mindmap",
+          "title": "Study plan mind map",
+          "content": "Study plan mind map\n- Reading charts\n  - Axes and units\n  - Legends\n- Comparing values\n  - Absolute difference\n  - Relative change\n- Explaining results\n  - One-sentence summary\n  - Limits of the data",
+          "operations": [
+            {
+              "op": "update",
+              "id": "file",
+              "props": {
+                "layout": "down"
+              }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_mindmap",
+        "name": "edit_file",
         "arguments": {
-          "mindmap_id": "MINDMAP_ID",
-          "outline": "- Review\n  - Which task shows understanding beyond naming chart types?"
+          "id": "MINDMAP_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "outline",
+              "props": {
+                "text": "Review\n  Which task shows understanding beyond naming chart types?"
+              }
+            }
+          ]
         }
       }
     ]
@@ -1449,17 +1940,26 @@
     "check": "Confirm the document treats “Advanced statistical inference” as outside the scope. Leave both review items unchecked until verified.",
     "steps": [
       {
-        "name": "create_doc",
+        "name": "create_file",
         "arguments": {
+          "kind": "doc",
           "title": "Lesson plan for a chart workshop",
-          "markdown": "## Goal\nTeach students to spot misleading scales.\n\n## Context\nA truncated axis can exaggerate a small difference.\n\n## Approach\nCompare two charts made from identical values and ask learners to explain the difference.\n\n## Out of scope\nAdvanced statistical inference"
+          "content": "## Goal\nTeach students to spot misleading scales.\n\n## Context\nA truncated axis can exaggerate a small difference.\n\n## Approach\nCompare two charts made from identical values and ask learners to explain the difference.\n\n## Out of scope\nAdvanced statistical inference"
         }
       },
       {
-        "name": "append_to_doc",
+        "name": "edit_file",
         "arguments": {
-          "doc_id": "DOC_ID",
-          "markdown": "## Review\n- [ ] Each learner identifies the baseline and writes one justified conclusion.\n- [ ] Collect an exit ticket before revealing the model answer."
+          "id": "DOC_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "markdown",
+              "props": {
+                "text": "## Review\n- [ ] Each learner identifies the baseline and writes one justified conclusion.\n- [ ] Collect an exit ticket before revealing the model answer."
+              }
+            }
+          ]
         }
       }
     ]
@@ -1473,43 +1973,67 @@
     "check": "Both cards should still be in Assigned. Complete work only when another reader can verify the claim.",
     "steps": [
       {
-        "name": "create_kanban",
+        "name": "create_file",
         "arguments": {
+          "kind": "kanban",
           "title": "Assignment tracker",
-          "lists": [
+          "operations": [
             {
-              "title": "Assigned"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Assigned"
+              },
+              "key": "list0"
             },
             {
-              "title": "In review"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "In review"
+              },
+              "key": "list1"
             },
             {
-              "title": "Complete"
-            }
-          ]
-        }
-      },
-      {
-        "name": "add_kanban_cards",
-        "arguments": {
-          "kanban_id": "KANBAN_ID",
-          "cards": [
-            {
-              "title": "Annotate two graphs",
-              "list": "Assigned",
-              "checklist": [
-                "Label units",
-                "Identify baselines"
-              ],
-              "description": "Complete work only when another reader can verify the claim."
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Complete"
+              },
+              "key": "list2"
             },
             {
-              "title": "Write interpretation",
-              "list": "Assigned",
-              "checklist": [
-                "Cite two values",
-                "State one limitation"
-              ]
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Annotate two graphs",
+                "description": "Complete work only when another reader can verify the claim.",
+                "checklist": [
+                  {
+                    "text": "Label units"
+                  },
+                  {
+                    "text": "Identify baselines"
+                  }
+                ]
+              },
+              "parent": "list0"
+            },
+            {
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Write interpretation",
+                "checklist": [
+                  {
+                    "text": "Cite two values"
+                  },
+                  {
+                    "text": "State one limitation"
+                  }
+                ]
+              },
+              "parent": "list0"
             }
           ]
         }
@@ -1525,36 +2049,50 @@
     "check": "Preview scores 3 and 4. Only 3 should reveal “Which skill needs practice?”. Once responses exist, compare the follow-up count with eligible respondents. Use the answers to select a short opening exercise.",
     "steps": [
       {
-        "name": "create_form",
+        "name": "create_file",
         "arguments": {
+          "kind": "form",
           "title": "Workshop exit ticket",
-          "publish": false,
-          "questions": [
+          "operations": [
             {
-              "title": "How confident are you reading this chart?",
+              "op": "add",
               "type": "scale",
-              "min": 1,
-              "max": 5,
-              "required": true
+              "props": {
+                "title": "How confident are you reading this chart?",
+                "min": 1,
+                "max": 5,
+                "required": true
+              },
+              "key": "q0"
             },
             {
-              "title": "Which skill needs practice?",
+              "op": "add",
               "type": "choice",
-              "options": [
-                "Reading units",
-                "Comparing values",
-                "Explaining changes"
-              ],
-              "other": true,
-              "show_if": {
-                "question": "How confident are you reading this chart?",
-                "op": "lt",
-                "value": "4"
-              }
+              "props": {
+                "title": "Which skill needs practice?",
+                "options": [
+                  "Reading units",
+                  "Comparing values",
+                  "Explaining changes"
+                ],
+                "other": true,
+                "conditions": [
+                  {
+                    "question": "q0",
+                    "op": "lt",
+                    "value": "4"
+                  }
+                ]
+              },
+              "key": "q1"
             },
             {
+              "op": "add",
               "type": "long",
-              "title": "What example should we work through next?"
+              "props": {
+                "title": "What example should we work through next?"
+              },
+              "key": "q2"
             }
           ]
         }
@@ -1562,7 +2100,8 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "FORM_ID"
+          "id": "FORM_ID",
+          "detail": "full"
         }
       }
     ]
@@ -1576,64 +2115,75 @@
     "check": "Follow both exits from \"Remote audience can hear?\". Only \"Switch audio source\" should loop back. The reminder belongs beside the flow.",
     "steps": [
       {
-        "name": "create_board",
+        "name": "create_file",
         "arguments": {
+          "kind": "board",
           "title": "Hybrid event readiness flow",
-          "flowchart": {
-            "direction": "LR",
-            "nodes": [
-              {
-                "id": "begin",
-                "label": "Run audio check",
-                "shape": "start"
-              },
-              {
-                "id": "gate",
-                "label": "Remote audience can hear?",
-                "shape": "decision"
-              },
-              {
-                "id": "pass",
-                "label": "Start session",
-                "shape": "end"
-              },
-              {
-                "id": "retry",
-                "label": "Switch audio source",
-                "shape": "process"
+          "operations": [
+            {
+              "op": "add",
+              "type": "flowchart",
+              "props": {
+                "direction": "LR",
+                "nodes": [
+                  {
+                    "id": "begin",
+                    "label": "Run audio check",
+                    "shape": "start"
+                  },
+                  {
+                    "id": "gate",
+                    "label": "Remote audience can hear?",
+                    "shape": "decision"
+                  },
+                  {
+                    "id": "pass",
+                    "label": "Start session",
+                    "shape": "end"
+                  },
+                  {
+                    "id": "retry",
+                    "label": "Switch audio source",
+                    "shape": "process"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "begin",
+                    "to": "gate"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "pass",
+                    "label": "Yes"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "retry",
+                    "label": "No"
+                  },
+                  {
+                    "from": "retry",
+                    "to": "gate"
+                  }
+                ]
               }
-            ],
-            "edges": [
-              {
-                "from": "begin",
-                "to": "gate"
-              },
-              {
-                "from": "gate",
-                "to": "pass",
-                "label": "Yes"
-              },
-              {
-                "from": "gate",
-                "to": "retry",
-                "label": "No"
-              },
-              {
-                "from": "retry",
-                "to": "gate"
-              }
-            ]
-          }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_board",
+        "name": "edit_file",
         "arguments": {
-          "board_id": "BOARD_ID",
-          "stickies": [
+          "id": "BOARD_ID",
+          "operations": [
             {
-              "text": "Repeat the check from a participant device.",
-              "color": "yellow"
+              "op": "add",
+              "type": "sticky",
+              "props": {
+                "text": "Repeat the check from a participant device.",
+                "tone": "yellow"
+              }
             }
           ]
         }
@@ -1649,17 +2199,35 @@
     "check": "Check for four first-level branches. \"Moderated chat\" should belong under \"Remote audience\". Leave the review question open until you have evidence.",
     "steps": [
       {
-        "name": "create_mindmap",
+        "name": "create_file",
         "arguments": {
-          "outline": "Conference planning map\n- Venue\n  - Seating plan\n  - Signage\n- Remote audience\n  - Live captions\n  - Moderated chat\n- Speakers\n  - Slide deadline\n  - Sound check",
-          "layout": "left"
+          "kind": "mindmap",
+          "title": "Conference planning map",
+          "content": "Conference planning map\n- Venue\n  - Seating plan\n  - Signage\n- Remote audience\n  - Live captions\n  - Moderated chat\n- Speakers\n  - Slide deadline\n  - Sound check",
+          "operations": [
+            {
+              "op": "update",
+              "id": "file",
+              "props": {
+                "layout": "left"
+              }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_mindmap",
+        "name": "edit_file",
         "arguments": {
-          "mindmap_id": "MINDMAP_ID",
-          "outline": "- Review\n  - Which live task lacks a backup owner?"
+          "id": "MINDMAP_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "outline",
+              "props": {
+                "text": "Review\n  Which live task lacks a backup owner?"
+              }
+            }
+          ]
         }
       }
     ]
@@ -1673,17 +2241,26 @@
     "check": "Confirm the document treats “Recording attendee discussions” as outside the scope. Leave both review items unchecked until verified.",
     "steps": [
       {
-        "name": "create_doc",
+        "name": "create_file",
         "arguments": {
+          "kind": "doc",
           "title": "Event run of show",
-          "markdown": "## Goal\nCoordinate the first 15 minutes of a hybrid session.\n\n## Context\nPeople joining online need the same instructions as people in the room.\n\n## Approach\nOpen captions at minute zero, introduce the host at minute two and start the exercise at minute five.\n\n## Out of scope\nRecording attendee discussions"
+          "content": "## Goal\nCoordinate the first 15 minutes of a hybrid session.\n\n## Context\nPeople joining online need the same instructions as people in the room.\n\n## Approach\nOpen captions at minute zero, introduce the host at minute two and start the exercise at minute five.\n\n## Out of scope\nRecording attendee discussions"
         }
       },
       {
-        "name": "append_to_doc",
+        "name": "edit_file",
         "arguments": {
-          "doc_id": "DOC_ID",
-          "markdown": "## Review\n- [ ] A remote participant can hear the host and locate the exercise link.\n- [ ] Keep an offline copy of the agenda with the host."
+          "id": "DOC_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "markdown",
+              "props": {
+                "text": "## Review\n- [ ] A remote participant can hear the host and locate the exercise link.\n- [ ] Keep an offline copy of the agenda with the host."
+              }
+            }
+          ]
         }
       }
     ]
@@ -1697,43 +2274,67 @@
     "check": "Both cards should still be in Proposed. Only move a task to Rehearsed after a live walkthrough.",
     "steps": [
       {
-        "name": "create_kanban",
+        "name": "create_file",
         "arguments": {
+          "kind": "kanban",
           "title": "Event logistics board",
-          "lists": [
+          "operations": [
             {
-              "title": "Proposed"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Proposed"
+              },
+              "key": "list0"
             },
             {
-              "title": "Confirmed"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Confirmed"
+              },
+              "key": "list1"
             },
             {
-              "title": "Rehearsed"
-            }
-          ]
-        }
-      },
-      {
-        "name": "add_kanban_cards",
-        "arguments": {
-          "kanban_id": "KANBAN_ID",
-          "cards": [
-            {
-              "title": "Prepare remote room",
-              "list": "Proposed",
-              "checklist": [
-                "Enable captions",
-                "Check guest access"
-              ],
-              "description": "Only move a task to Rehearsed after a live walkthrough."
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Rehearsed"
+              },
+              "key": "list2"
             },
             {
-              "title": "Brief presenters",
-              "list": "Proposed",
-              "checklist": [
-                "Confirm slot length",
-                "Collect backup slides"
-              ]
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Prepare remote room",
+                "description": "Only move a task to Rehearsed after a live walkthrough.",
+                "checklist": [
+                  {
+                    "text": "Enable captions"
+                  },
+                  {
+                    "text": "Check guest access"
+                  }
+                ]
+              },
+              "parent": "list0"
+            },
+            {
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Brief presenters",
+                "checklist": [
+                  {
+                    "text": "Confirm slot length"
+                  },
+                  {
+                    "text": "Collect backup slides"
+                  }
+                ]
+              },
+              "parent": "list0"
             }
           ]
         }
@@ -1749,36 +2350,50 @@
     "check": "Preview scores 3 and 4. Only 3 should reveal “What limited participation?”. Once responses exist, compare the follow-up count with eligible respondents. Compare remote and in-room feedback only if attendance mode was collected.",
     "steps": [
       {
-        "name": "create_form",
+        "name": "create_file",
         "arguments": {
+          "kind": "form",
           "title": "Event evaluation form",
-          "publish": false,
-          "questions": [
+          "operations": [
             {
-              "title": "How easy was it to participate?",
+              "op": "add",
               "type": "scale",
-              "min": 1,
-              "max": 5,
-              "required": true
+              "props": {
+                "title": "How easy was it to participate?",
+                "min": 1,
+                "max": 5,
+                "required": true
+              },
+              "key": "q0"
             },
             {
-              "title": "What limited participation?",
+              "op": "add",
               "type": "choice",
-              "options": [
-                "Audio quality",
-                "Pacing",
-                "Access to materials"
-              ],
-              "other": true,
-              "show_if": {
-                "question": "How easy was it to participate?",
-                "op": "lt",
-                "value": "4"
-              }
+              "props": {
+                "title": "What limited participation?",
+                "options": [
+                  "Audio quality",
+                  "Pacing",
+                  "Access to materials"
+                ],
+                "other": true,
+                "conditions": [
+                  {
+                    "question": "q0",
+                    "op": "lt",
+                    "value": "4"
+                  }
+                ]
+              },
+              "key": "q1"
             },
             {
+              "op": "add",
               "type": "long",
-              "title": "What adjustment would help next time?"
+              "props": {
+                "title": "What adjustment would help next time?"
+              },
+              "key": "q2"
             }
           ]
         }
@@ -1786,7 +2401,8 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "FORM_ID"
+          "id": "FORM_ID",
+          "detail": "full"
         }
       }
     ]
@@ -1800,64 +2416,75 @@
     "check": "Follow both exits from \"Meets print specification?\". Only \"Request revised proof\" should loop back. The reminder belongs beside the flow.",
     "steps": [
       {
-        "name": "create_board",
+        "name": "create_file",
         "arguments": {
+          "kind": "board",
           "title": "Vendor approval workflow",
-          "flowchart": {
-            "direction": "TB",
-            "nodes": [
-              {
-                "id": "begin",
-                "label": "Receive sample",
-                "shape": "start"
-              },
-              {
-                "id": "gate",
-                "label": "Meets print specification?",
-                "shape": "decision"
-              },
-              {
-                "id": "pass",
-                "label": "Order pilot batch",
-                "shape": "end"
-              },
-              {
-                "id": "retry",
-                "label": "Request revised proof",
-                "shape": "process"
+          "operations": [
+            {
+              "op": "add",
+              "type": "flowchart",
+              "props": {
+                "direction": "TB",
+                "nodes": [
+                  {
+                    "id": "begin",
+                    "label": "Receive sample",
+                    "shape": "start"
+                  },
+                  {
+                    "id": "gate",
+                    "label": "Meets print specification?",
+                    "shape": "decision"
+                  },
+                  {
+                    "id": "pass",
+                    "label": "Order pilot batch",
+                    "shape": "end"
+                  },
+                  {
+                    "id": "retry",
+                    "label": "Request revised proof",
+                    "shape": "process"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "begin",
+                    "to": "gate"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "pass",
+                    "label": "Yes"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "retry",
+                    "label": "No"
+                  },
+                  {
+                    "from": "retry",
+                    "to": "gate"
+                  }
+                ]
               }
-            ],
-            "edges": [
-              {
-                "from": "begin",
-                "to": "gate"
-              },
-              {
-                "from": "gate",
-                "to": "pass",
-                "label": "Yes"
-              },
-              {
-                "from": "gate",
-                "to": "retry",
-                "label": "No"
-              },
-              {
-                "from": "retry",
-                "to": "gate"
-              }
-            ]
-          }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_board",
+        "name": "edit_file",
         "arguments": {
-          "board_id": "BOARD_ID",
-          "stickies": [
+          "id": "BOARD_ID",
+          "operations": [
             {
-              "text": "Keep a dated sample identifier with each decision.",
-              "color": "yellow"
+              "op": "add",
+              "type": "sticky",
+              "props": {
+                "text": "Keep a dated sample identifier with each decision.",
+                "tone": "yellow"
+              }
             }
           ]
         }
@@ -1873,17 +2500,35 @@
     "check": "Check for four first-level branches. \"Packaging\" should belong under \"Delivery\". Leave the review question open until you have evidence.",
     "steps": [
       {
-        "name": "create_mindmap",
+        "name": "create_file",
         "arguments": {
-          "outline": "Supplier evaluation criteria\n- Quality\n  - Color match\n  - Paper weight\n- Delivery\n  - Lead time\n  - Packaging\n- Service\n  - Proof turnaround\n  - Correction process",
-          "layout": "right"
+          "kind": "mindmap",
+          "title": "Supplier evaluation criteria",
+          "content": "Supplier evaluation criteria\n- Quality\n  - Color match\n  - Paper weight\n- Delivery\n  - Lead time\n  - Packaging\n- Service\n  - Proof turnaround\n  - Correction process",
+          "operations": [
+            {
+              "op": "update",
+              "id": "file",
+              "props": {
+                "layout": "right"
+              }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_mindmap",
+        "name": "edit_file",
         "arguments": {
-          "mindmap_id": "MINDMAP_ID",
-          "outline": "- Review\n  - Which requirement disqualifies a supplier regardless of price?"
+          "id": "MINDMAP_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "outline",
+              "props": {
+                "text": "Review\n  Which requirement disqualifies a supplier regardless of price?"
+              }
+            }
+          ]
         }
       }
     ]
@@ -1897,17 +2542,26 @@
     "check": "Confirm the document treats “Negotiating contract terms” as outside the scope. Leave both review items unchecked until verified.",
     "steps": [
       {
-        "name": "create_doc",
+        "name": "create_file",
         "arguments": {
+          "kind": "doc",
           "title": "Standard operating procedure for sample review",
-          "markdown": "## Goal\nMake print sample reviews repeatable.\n\n## Context\nDifferent lighting conditions can lead to inconsistent evaluations.\n\n## Approach\nCompare labeled proofs against a reference sheet under the same lighting.\n\n## Out of scope\nNegotiating contract terms"
+          "content": "## Goal\nMake print sample reviews repeatable.\n\n## Context\nDifferent lighting conditions can lead to inconsistent evaluations.\n\n## Approach\nCompare labeled proofs against a reference sheet under the same lighting.\n\n## Out of scope\nNegotiating contract terms"
         }
       },
       {
-        "name": "append_to_doc",
+        "name": "edit_file",
         "arguments": {
-          "doc_id": "DOC_ID",
-          "markdown": "## Review\n- [ ] Two reviewers record independent results against the same criteria.\n- [ ] Resolve differences before placing the pilot order."
+          "id": "DOC_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "markdown",
+              "props": {
+                "text": "## Review\n- [ ] Two reviewers record independent results against the same criteria.\n- [ ] Resolve differences before placing the pilot order."
+              }
+            }
+          ]
         }
       }
     ]
@@ -1921,43 +2575,67 @@
     "check": "Both cards should still be in Requested. Mark received only after comparing delivered quantities with the order.",
     "steps": [
       {
-        "name": "create_kanban",
+        "name": "create_file",
         "arguments": {
+          "kind": "kanban",
           "title": "Inventory replenishment board",
-          "lists": [
+          "operations": [
             {
-              "title": "Requested"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Requested"
+              },
+              "key": "list0"
             },
             {
-              "title": "Ordered"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Ordered"
+              },
+              "key": "list1"
             },
             {
-              "title": "Received"
-            }
-          ]
-        }
-      },
-      {
-        "name": "add_kanban_cards",
-        "arguments": {
-          "kanban_id": "KANBAN_ID",
-          "cards": [
-            {
-              "title": "Restock sample paper",
-              "list": "Requested",
-              "checklist": [
-                "Count remaining sheets",
-                "Confirm paper weight"
-              ],
-              "description": "Mark received only after comparing delivered quantities with the order."
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Received"
+              },
+              "key": "list2"
             },
             {
-              "title": "Order shipping sleeves",
-              "list": "Requested",
-              "checklist": [
-                "Measure format",
-                "Check delivery date"
-              ]
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Restock sample paper",
+                "description": "Mark received only after comparing delivered quantities with the order.",
+                "checklist": [
+                  {
+                    "text": "Count remaining sheets"
+                  },
+                  {
+                    "text": "Confirm paper weight"
+                  }
+                ]
+              },
+              "parent": "list0"
+            },
+            {
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Order shipping sleeves",
+                "checklist": [
+                  {
+                    "text": "Measure format"
+                  },
+                  {
+                    "text": "Check delivery date"
+                  }
+                ]
+              },
+              "parent": "list0"
             }
           ]
         }
@@ -1973,36 +2651,50 @@
     "check": "Preview scores 3 and 4. Only 3 should reveal “Which area needs attention?”. Once responses exist, compare the follow-up count with eligible respondents. Attach the sample reference in the internal review record.",
     "steps": [
       {
-        "name": "create_form",
+        "name": "create_file",
         "arguments": {
+          "kind": "form",
           "title": "Supplier performance scorecard",
-          "publish": false,
-          "questions": [
+          "operations": [
             {
-              "title": "How closely did the sample meet expectations?",
+              "op": "add",
               "type": "scale",
-              "min": 1,
-              "max": 5,
-              "required": true
+              "props": {
+                "title": "How closely did the sample meet expectations?",
+                "min": 1,
+                "max": 5,
+                "required": true
+              },
+              "key": "q0"
             },
             {
-              "title": "Which area needs attention?",
+              "op": "add",
               "type": "choice",
-              "options": [
-                "Print quality",
-                "Packaging",
-                "Delivery time"
-              ],
-              "other": true,
-              "show_if": {
-                "question": "How closely did the sample meet expectations?",
-                "op": "lt",
-                "value": "4"
-              }
+              "props": {
+                "title": "Which area needs attention?",
+                "options": [
+                  "Print quality",
+                  "Packaging",
+                  "Delivery time"
+                ],
+                "other": true,
+                "conditions": [
+                  {
+                    "question": "q0",
+                    "op": "lt",
+                    "value": "4"
+                  }
+                ]
+              },
+              "key": "q1"
             },
             {
+              "op": "add",
               "type": "long",
-              "title": "What difference did you observe?"
+              "props": {
+                "title": "What difference did you observe?"
+              },
+              "key": "q2"
             }
           ]
         }
@@ -2010,7 +2702,8 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "FORM_ID"
+          "id": "FORM_ID",
+          "detail": "full"
         }
       }
     ]
@@ -2024,64 +2717,75 @@
     "check": "Follow both exits from \"Fields complete?\". Only \"Focus first error\" should loop back. The reminder belongs beside the flow.",
     "steps": [
       {
-        "name": "create_board",
+        "name": "create_file",
         "arguments": {
+          "kind": "board",
           "title": "Checkout validation flow",
-          "flowchart": {
-            "direction": "LR",
-            "nodes": [
-              {
-                "id": "begin",
-                "label": "Submit address",
-                "shape": "start"
-              },
-              {
-                "id": "gate",
-                "label": "Fields complete?",
-                "shape": "decision"
-              },
-              {
-                "id": "pass",
-                "label": "Show order review",
-                "shape": "end"
-              },
-              {
-                "id": "retry",
-                "label": "Focus first error",
-                "shape": "process"
+          "operations": [
+            {
+              "op": "add",
+              "type": "flowchart",
+              "props": {
+                "direction": "LR",
+                "nodes": [
+                  {
+                    "id": "begin",
+                    "label": "Submit address",
+                    "shape": "start"
+                  },
+                  {
+                    "id": "gate",
+                    "label": "Fields complete?",
+                    "shape": "decision"
+                  },
+                  {
+                    "id": "pass",
+                    "label": "Show order review",
+                    "shape": "end"
+                  },
+                  {
+                    "id": "retry",
+                    "label": "Focus first error",
+                    "shape": "process"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "begin",
+                    "to": "gate"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "pass",
+                    "label": "Yes"
+                  },
+                  {
+                    "from": "gate",
+                    "to": "retry",
+                    "label": "No"
+                  },
+                  {
+                    "from": "retry",
+                    "to": "gate"
+                  }
+                ]
               }
-            ],
-            "edges": [
-              {
-                "from": "begin",
-                "to": "gate"
-              },
-              {
-                "from": "gate",
-                "to": "pass",
-                "label": "Yes"
-              },
-              {
-                "from": "gate",
-                "to": "retry",
-                "label": "No"
-              },
-              {
-                "from": "retry",
-                "to": "gate"
-              }
-            ]
-          }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_board",
+        "name": "edit_file",
         "arguments": {
-          "board_id": "BOARD_ID",
-          "stickies": [
+          "id": "BOARD_ID",
+          "operations": [
             {
-              "text": "Keep entered values available when the user corrects an error.",
-              "color": "yellow"
+              "op": "add",
+              "type": "sticky",
+              "props": {
+                "text": "Keep entered values available when the user corrects an error.",
+                "tone": "yellow"
+              }
             }
           ]
         }
@@ -2097,17 +2801,35 @@
     "check": "Check for four first-level branches. \"Success message\" should belong under \"Feedback\". Leave the review question open until you have evidence.",
     "steps": [
       {
-        "name": "create_mindmap",
+        "name": "create_file",
         "arguments": {
-          "outline": "Design system inventory\n- Inputs\n  - Text field\n  - Country selector\n- Feedback\n  - Inline error\n  - Success message\n- Navigation\n  - Back action\n  - Continue button",
-          "layout": "map"
+          "kind": "mindmap",
+          "title": "Design system inventory",
+          "content": "Design system inventory\n- Inputs\n  - Text field\n  - Country selector\n- Feedback\n  - Inline error\n  - Success message\n- Navigation\n  - Back action\n  - Continue button",
+          "operations": [
+            {
+              "op": "update",
+              "id": "file",
+              "props": {
+                "layout": "map"
+              }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_mindmap",
+        "name": "edit_file",
         "arguments": {
-          "mindmap_id": "MINDMAP_ID",
-          "outline": "- Review\n  - Which components need visible focus examples?"
+          "id": "MINDMAP_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "outline",
+              "props": {
+                "text": "Review\n  Which components need visible focus examples?"
+              }
+            }
+          ]
         }
       }
     ]
@@ -2121,17 +2843,26 @@
     "check": "Confirm the document treats “Redesigning payment methods” as outside the scope. Leave both review items unchecked until verified.",
     "steps": [
       {
-        "name": "create_doc",
+        "name": "create_file",
         "arguments": {
+          "kind": "doc",
           "title": "Design critique worksheet",
-          "markdown": "## Goal\nCheck whether someone can recover from an address error.\n\n## Context\nA generic message leaves the incorrect field unclear.\n\n## Approach\nPair an error summary with field-level guidance and preserve entered values.\n\n## Out of scope\nRedesigning payment methods"
+          "content": "## Goal\nCheck whether someone can recover from an address error.\n\n## Context\nA generic message leaves the incorrect field unclear.\n\n## Approach\nPair an error summary with field-level guidance and preserve entered values.\n\n## Out of scope\nRedesigning payment methods"
         }
       },
       {
-        "name": "append_to_doc",
+        "name": "edit_file",
         "arguments": {
-          "doc_id": "DOC_ID",
-          "markdown": "## Review\n- [ ] A keyboard user can reach the field, fix it and continue without retyping other values.\n- [ ] Record device and input method with each observation."
+          "id": "DOC_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "markdown",
+              "props": {
+                "text": "## Review\n- [ ] A keyboard user can reach the field, fix it and continue without retyping other values.\n- [ ] Record device and input method with each observation."
+              }
+            }
+          ]
         }
       }
     ]
@@ -2145,43 +2876,67 @@
     "check": "Both cards should still be in To test. Retest the same interaction after changes.",
     "steps": [
       {
-        "name": "create_kanban",
+        "name": "create_file",
         "arguments": {
+          "kind": "kanban",
           "title": "Accessibility review board",
-          "lists": [
+          "operations": [
             {
-              "title": "To test"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "To test"
+              },
+              "key": "list0"
             },
             {
-              "title": "Needs changes"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Needs changes"
+              },
+              "key": "list1"
             },
             {
-              "title": "Retested"
-            }
-          ]
-        }
-      },
-      {
-        "name": "add_kanban_cards",
-        "arguments": {
-          "kanban_id": "KANBAN_ID",
-          "cards": [
-            {
-              "title": "Check focus order",
-              "list": "To test",
-              "checklist": [
-                "Tab through fields",
-                "Verify reverse order"
-              ],
-              "description": "Retest the same interaction after changes."
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Retested"
+              },
+              "key": "list2"
             },
             {
-              "title": "Review error copy",
-              "list": "To test",
-              "checklist": [
-                "Trigger empty input",
-                "Check recovery guidance"
-              ]
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Check focus order",
+                "description": "Retest the same interaction after changes.",
+                "checklist": [
+                  {
+                    "text": "Tab through fields"
+                  },
+                  {
+                    "text": "Verify reverse order"
+                  }
+                ]
+              },
+              "parent": "list0"
+            },
+            {
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Review error copy",
+                "checklist": [
+                  {
+                    "text": "Trigger empty input"
+                  },
+                  {
+                    "text": "Check recovery guidance"
+                  }
+                ]
+              },
+              "parent": "list0"
             }
           ]
         }
@@ -2197,36 +2952,50 @@
     "check": "Preview scores 3 and 4. Only 3 should reveal “Where did you get stuck?”. Once responses exist, compare the follow-up count with eligible respondents. Review free-text suggestions before changing labels.",
     "steps": [
       {
-        "name": "create_form",
+        "name": "create_file",
         "arguments": {
+          "kind": "form",
           "title": "Checkout experience survey",
-          "publish": false,
-          "questions": [
+          "operations": [
             {
-              "title": "How easy was correcting a mistake?",
+              "op": "add",
               "type": "scale",
-              "min": 1,
-              "max": 5,
-              "required": true
+              "props": {
+                "title": "How easy was correcting a mistake?",
+                "min": 1,
+                "max": 5,
+                "required": true
+              },
+              "key": "q0"
             },
             {
-              "title": "Where did you get stuck?",
+              "op": "add",
               "type": "choice",
-              "options": [
-                "Finding the error",
-                "Understanding the message",
-                "Saving the correction"
-              ],
-              "other": true,
-              "show_if": {
-                "question": "How easy was correcting a mistake?",
-                "op": "lt",
-                "value": "4"
-              }
+              "props": {
+                "title": "Where did you get stuck?",
+                "options": [
+                  "Finding the error",
+                  "Understanding the message",
+                  "Saving the correction"
+                ],
+                "other": true,
+                "conditions": [
+                  {
+                    "question": "q0",
+                    "op": "lt",
+                    "value": "4"
+                  }
+                ]
+              },
+              "key": "q1"
             },
             {
+              "op": "add",
               "type": "long",
-              "title": "What wording would have helped?"
+              "props": {
+                "title": "What wording would have helped?"
+              },
+              "key": "q2"
             }
           ]
         }
@@ -2234,7 +3003,8 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "FORM_ID"
+          "id": "FORM_ID",
+          "detail": "full"
         }
       }
     ]
@@ -2264,7 +3034,8 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "DOC_ID"
+          "id": "DOC_ID",
+          "detail": "full"
         }
       }
     ]
@@ -2278,15 +3049,17 @@
     "check": "Recent activity can include views. Do not infer authorship or completion from the order.",
     "steps": [
       {
-        "name": "list_recent",
+        "name": "list_files",
         "arguments": {
+          "view": "recent",
           "limit": 8
         }
       },
       {
         "name": "get_file",
         "arguments": {
-          "id": "FILE_ID"
+          "id": "FILE_ID",
+          "detail": "full"
         }
       }
     ]
@@ -2304,11 +3077,12 @@
         "arguments": {}
       },
       {
-        "name": "create_doc",
+        "name": "create_file",
         "arguments": {
-          "workspace_id": "WORKSPACE_ID",
+          "kind": "doc",
           "title": "Weekly notes",
-          "markdown": "## Decisions\n\n## Owners\n\n## Open questions"
+          "content": "## Decisions\n\n## Owners\n\n## Open questions",
+          "workspace_id": "WORKSPACE_ID"
         }
       }
     ]
@@ -2324,13 +3098,15 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "BASELINE_DOC_ID"
+          "id": "BASELINE_DOC_ID",
+          "detail": "full"
         }
       },
       {
         "name": "get_file",
         "arguments": {
-          "id": "REVISED_DOC_ID"
+          "id": "REVISED_DOC_ID",
+          "detail": "full"
         }
       }
     ]
@@ -2353,13 +3129,15 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "BOARD_A_ID"
+          "id": "BOARD_A_ID",
+          "detail": "full"
         }
       },
       {
         "name": "get_file",
         "arguments": {
-          "id": "BOARD_B_ID"
+          "id": "BOARD_B_ID",
+          "detail": "full"
         }
       }
     ]
@@ -2373,45 +3151,58 @@
     "check": "Strengths and weaknesses describe internal factors. Opportunities and threats describe the environment. Replace the four samples during the workshop.",
     "steps": [
       {
-        "name": "create_board",
+        "name": "create_file",
         "arguments": {
+          "kind": "board",
           "title": "SWOT workshop",
-          "objects": [
+          "operations": [
             {
+              "op": "add",
               "type": "sticky",
-              "text": "Strengths\nIn-house editor",
-              "x": 0,
-              "y": 0,
-              "width": 260,
-              "height": 180,
-              "fill": "#bbf7d0"
+              "props": {
+                "text": "Strengths\nIn-house editor",
+                "x": 0,
+                "y": 0,
+                "width": 260,
+                "height": 180,
+                "fill": "#bbf7d0"
+              }
             },
             {
+              "op": "add",
               "type": "sticky",
-              "text": "Weaknesses\nLimited translation time",
-              "x": 300,
-              "y": 0,
-              "width": 260,
-              "height": 180,
-              "fill": "#fecaca"
+              "props": {
+                "text": "Weaknesses\nLimited translation time",
+                "x": 300,
+                "y": 0,
+                "width": 260,
+                "height": 180,
+                "fill": "#fecaca"
+              }
             },
             {
+              "op": "add",
               "type": "sticky",
-              "text": "Opportunities\nPartner newsletter",
-              "x": 0,
-              "y": 220,
-              "width": 260,
-              "height": 180,
-              "fill": "#bfdbfe"
+              "props": {
+                "text": "Opportunities\nPartner newsletter",
+                "x": 0,
+                "y": 220,
+                "width": 260,
+                "height": 180,
+                "fill": "#bfdbfe"
+              }
             },
             {
+              "op": "add",
               "type": "sticky",
-              "text": "Threats\nCompeting launch",
-              "x": 300,
-              "y": 220,
-              "width": 260,
-              "height": 180,
-              "fill": "#fde68a"
+              "props": {
+                "text": "Threats\nCompeting launch",
+                "x": 300,
+                "y": 220,
+                "width": 260,
+                "height": 180,
+                "fill": "#fde68a"
+              }
             }
           ]
         }
@@ -2427,45 +3218,64 @@
     "check": "Ask the group to choose one behavior to test next week. A note describes an action, not a person.",
     "steps": [
       {
-        "name": "create_board",
+        "name": "create_file",
         "arguments": {
+          "kind": "board",
           "title": "Sprint retrospective",
-          "objects": [
+          "operations": [
             {
+              "op": "add",
               "type": "text",
-              "text": "Start",
-              "x": 0,
-              "y": 0
+              "props": {
+                "text": "Start",
+                "x": 0,
+                "y": 0
+              }
             },
             {
+              "op": "add",
               "type": "sticky",
-              "x": 0,
-              "y": 90,
-              "text": "Pair on tricky reviews"
+              "props": {
+                "x": 0,
+                "y": 90,
+                "text": "Pair on tricky reviews"
+              }
             },
             {
+              "op": "add",
               "type": "text",
-              "text": "Stop",
-              "x": 300,
-              "y": 0
+              "props": {
+                "text": "Stop",
+                "x": 300,
+                "y": 0
+              }
             },
             {
+              "op": "add",
               "type": "sticky",
-              "x": 300,
-              "y": 90,
-              "text": "Schedule status-only meetings"
+              "props": {
+                "x": 300,
+                "y": 90,
+                "text": "Schedule status-only meetings"
+              }
             },
             {
+              "op": "add",
               "type": "text",
-              "text": "Continue",
-              "x": 600,
-              "y": 0
+              "props": {
+                "text": "Continue",
+                "x": 600,
+                "y": 0
+              }
             },
             {
+              "op": "add",
               "type": "sticky",
-              "x": 600,
-              "y": 90,
-              "text": "Demo unfinished work"
+              "props": {
+                "x": 600,
+                "y": 90,
+                "text": "Demo unfinished work"
+              }
             }
           ]
         }
@@ -2483,25 +3293,31 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "BOARD_ID"
+          "id": "BOARD_ID",
+          "detail": "full"
         }
       },
       {
-        "name": "add_to_board",
+        "name": "edit_file",
         "arguments": {
-          "board_id": "BOARD_ID",
-          "objects": [
+          "id": "BOARD_ID",
+          "operations": [
             {
+              "op": "add",
               "type": "rounded",
-              "id": "receipt",
-              "text": "Delivery receipt"
-            }
-          ],
-          "connectors": [
+              "props": {
+                "text": "Delivery receipt"
+              },
+              "key": "receipt"
+            },
             {
-              "from": "DISPATCH_OBJECT_ID",
-              "to": "receipt",
-              "label": "Delivered"
+              "op": "add",
+              "type": "connector",
+              "props": {
+                "from": "DISPATCH_OBJECT_ID",
+                "to": "receipt",
+                "text": "Delivered"
+              }
             }
           ]
         }
@@ -2517,34 +3333,44 @@
     "check": "These are editable shapes. The button is illustrative. Use a Hitet form to collect real answers.",
     "steps": [
       {
-        "name": "create_board",
+        "name": "create_file",
         "arguments": {
+          "kind": "board",
           "title": "Newsletter wireframe",
-          "objects": [
+          "operations": [
             {
+              "op": "add",
               "type": "text",
-              "text": "Weekly design notes",
-              "x": 40,
-              "y": 40,
-              "width": 320,
-              "height": 50
+              "props": {
+                "text": "Weekly design notes",
+                "x": 40,
+                "y": 40,
+                "width": 320,
+                "height": 50
+              }
             },
             {
+              "op": "add",
               "type": "rectangle",
-              "text": "Email address",
-              "x": 40,
-              "y": 115,
-              "width": 320,
-              "height": 56
+              "props": {
+                "text": "Email address",
+                "x": 40,
+                "y": 115,
+                "width": 320,
+                "height": 56
+              }
             },
             {
+              "op": "add",
               "type": "pill",
-              "text": "Subscribe",
-              "x": 40,
-              "y": 195,
-              "width": 160,
-              "height": 50,
-              "fill": "#bfdbfe"
+              "props": {
+                "text": "Subscribe",
+                "x": 40,
+                "y": 195,
+                "width": 160,
+                "height": 50,
+                "fill": "#bfdbfe"
+              }
             }
           ]
         }
@@ -2560,24 +3386,41 @@
     "check": "The map and notes belong to the same whiteboard. To use topic IDs later, create a standalone mind map instead.",
     "steps": [
       {
-        "name": "create_board",
+        "name": "create_file",
         "arguments": {
+          "kind": "board",
           "title": "Workshop prompts",
-          "mindmap": "Launch review\n- People\n  - Facilitator\n- Process\n  - Handoff"
+          "operations": [
+            {
+              "op": "add",
+              "type": "outline",
+              "props": {
+                "text": "Launch review\n  People\n    Facilitator\n  Process\n    Handoff"
+              }
+            }
+          ]
         }
       },
       {
-        "name": "add_to_board",
+        "name": "edit_file",
         "arguments": {
-          "board_id": "BOARD_ID",
-          "stickies": [
+          "id": "BOARD_ID",
+          "operations": [
             {
-              "color": "pink",
-              "text": "Who covers absences?"
+              "op": "add",
+              "type": "sticky",
+              "props": {
+                "text": "Who covers absences?",
+                "tone": "pink"
+              }
             },
             {
-              "color": "green",
-              "text": "Where does work wait?"
+              "op": "add",
+              "type": "sticky",
+              "props": {
+                "text": "Where does work wait?",
+                "tone": "green"
+              }
             }
           ]
         }
@@ -2593,48 +3436,74 @@
     "check": "Preview both modes. Remote guests must skip the arrival page. Use fictional contact details while testing.",
     "steps": [
       {
-        "name": "create_form",
+        "name": "create_file",
         "arguments": {
+          "kind": "form",
           "title": "Event registration",
-          "questions": [
+          "operations": [
             {
+              "op": "add",
               "type": "short",
-              "title": "Name",
-              "required": true
+              "props": {
+                "title": "Name",
+                "required": true
+              },
+              "key": "q0"
             },
             {
+              "op": "add",
               "type": "email",
-              "title": "Email",
-              "required": true
+              "props": {
+                "title": "Email",
+                "required": true
+              },
+              "key": "q1"
             },
             {
+              "op": "add",
               "type": "dropdown",
-              "title": "Attendance",
-              "options": [
-                "Remote",
-                "In person"
-              ],
-              "required": true
+              "props": {
+                "title": "Attendance",
+                "options": [
+                  "Remote",
+                  "In person"
+                ],
+                "required": true
+              },
+              "key": "q2"
             },
             {
+              "op": "add",
               "type": "section",
-              "title": "Arrival",
-              "show_if": {
-                "question": "Attendance",
-                "value": "In person",
-                "op": "is"
-              }
+              "props": {
+                "title": "Arrival",
+                "conditions": [
+                  {
+                    "question": "q2",
+                    "value": "In person",
+                    "op": "is"
+                  }
+                ]
+              },
+              "key": "q3"
             },
             {
+              "op": "add",
               "type": "date",
-              "title": "Arrival date"
+              "props": {
+                "title": "Arrival date"
+              },
+              "key": "q4"
             },
             {
+              "op": "add",
               "type": "time",
-              "title": "Arrival time"
+              "props": {
+                "title": "Arrival time"
+              },
+              "key": "q5"
             }
-          ],
-          "publish": false
+          ]
         }
       }
     ]
@@ -2648,36 +3517,52 @@
     "check": "Confirm the workspace supports file uploads before sharing. Test one allowed file and one unsupported format.",
     "steps": [
       {
-        "name": "create_form",
+        "name": "create_file",
         "arguments": {
+          "kind": "form",
           "title": "Speaker proposal",
-          "questions": [
+          "operations": [
             {
+              "op": "add",
               "type": "url",
-              "title": "Portfolio"
+              "props": {
+                "title": "Portfolio"
+              },
+              "key": "q0"
             },
             {
+              "op": "add",
               "type": "phone",
-              "title": "Optional contact number"
+              "props": {
+                "title": "Optional contact number"
+              },
+              "key": "q1"
             },
             {
+              "op": "add",
               "type": "number",
-              "title": "Minutes",
-              "min": 10,
-              "max": 45
+              "props": {
+                "title": "Minutes",
+                "min": 10,
+                "max": 45
+              },
+              "key": "q2"
             },
             {
+              "op": "add",
               "type": "file",
-              "title": "Slides",
-              "accept": [
-                "pdf",
-                "presentation"
-              ],
-              "max_files": 1,
-              "max_size": 10
+              "props": {
+                "title": "Slides",
+                "accept": [
+                  "pdf",
+                  "presentation"
+                ],
+                "maxFiles": 1,
+                "maxSize": 10
+              },
+              "key": "q3"
             }
-          ],
-          "publish": false
+          ]
         }
       }
     ]
@@ -2691,49 +3576,65 @@
     "check": "The grid takes one answer per row. Check that a third shortlist selection is blocked. Randomize the shortlist only.",
     "steps": [
       {
-        "name": "create_form",
+        "name": "create_file",
         "arguments": {
+          "kind": "form",
           "title": "Feature priorities",
-          "questions": [
+          "operations": [
             {
+              "op": "add",
               "type": "text",
-              "title": "Roadmap input",
-              "description": "Choose your top requests, then rate each area."
+              "props": {
+                "title": "Roadmap input",
+                "description": "Choose your top requests, then rate each area."
+              },
+              "key": "q0"
             },
             {
+              "op": "add",
               "type": "checkboxes",
-              "title": "Top requests",
-              "options": [
-                "Search",
-                "Export",
-                "Comments"
-              ],
-              "shuffle": true,
-              "min": 1,
-              "max": 2,
-              "required": true
+              "props": {
+                "title": "Top requests",
+                "options": [
+                  "Search",
+                  "Export",
+                  "Comments"
+                ],
+                "shuffle": true,
+                "min": 1,
+                "max": 2,
+                "required": true
+              },
+              "key": "q1"
             },
             {
+              "op": "add",
               "type": "grid",
-              "title": "Priority",
-              "rows": [
-                "Search",
-                "Export",
-                "Comments"
-              ],
-              "columns": [
-                "Later",
-                "Soon",
-                "Now"
-              ]
+              "props": {
+                "title": "Priority",
+                "rows": [
+                  "Search",
+                  "Export",
+                  "Comments"
+                ],
+                "columns": [
+                  "Later",
+                  "Soon",
+                  "Now"
+                ]
+              },
+              "key": "q2"
             },
             {
+              "op": "add",
               "type": "rating",
-              "title": "Current experience",
-              "max": 5
+              "props": {
+                "title": "Current experience",
+                "max": 5
+              },
+              "key": "q3"
             }
-          ],
-          "publish": false
+          ]
         }
       }
     ]
@@ -2747,15 +3648,19 @@
     "check": "Test a preview or authorized public URL with and without `utm_source=newsletter`. Use campaign labels only. Link values can be changed by respondents.",
     "steps": [
       {
-        "name": "add_form_questions",
+        "name": "edit_file",
         "arguments": {
-          "form_id": "FORM_ID",
-          "questions": [
+          "id": "FORM_ID",
+          "operations": [
             {
+              "op": "add",
               "type": "hidden",
-              "title": "Campaign source",
-              "name": "utm_source",
-              "default": "direct"
+              "props": {
+                "title": "Campaign source",
+                "name": "utm_source",
+                "default": "direct"
+              },
+              "key": "q0"
             }
           ]
         }
@@ -2773,36 +3678,51 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "FORM_ID"
+          "id": "FORM_ID",
+          "detail": "full"
         }
       },
       {
-        "name": "add_form_questions",
+        "name": "edit_file",
         "arguments": {
-          "form_id": "FORM_ID",
-          "after": "Channel",
-          "questions": [
+          "id": "FORM_ID",
+          "operations": [
             {
+              "op": "add",
               "type": "short",
-              "title": "Which newsletter?",
-              "show_if": {
-                "question": "Channel",
-                "op": "is",
-                "value": "Newsletter"
+              "props": {
+                "title": "Which newsletter?",
+                "conditions": [
+                  {
+                    "question": "CHANNEL_ID",
+                    "op": "is",
+                    "value": "Newsletter"
+                  }
+                ]
+              },
+              "key": "q0",
+              "place": {
+                "near": "CHANNEL_ID",
+                "side": "after"
+              }
+            },
+            {
+              "op": "update",
+              "id": "CHANNEL_ID",
+              "props": {
+                "options": [
+                  {
+                    "id": "SEARCH_ID",
+                    "label": "Search"
+                  },
+                  {
+                    "id": "NEWSLETTER_ID",
+                    "label": "Newsletter"
+                  },
+                  "Referral"
+                ]
               }
             }
-          ]
-        }
-      },
-      {
-        "name": "update_form_question",
-        "arguments": {
-          "form_id": "FORM_ID",
-          "question": "Channel",
-          "options": [
-            "Search",
-            "Newsletter",
-            "Referral"
           ]
         }
       }
@@ -2817,19 +3737,25 @@
     "check": "Replace the example timestamp. Collect email only if appropriate for this survey. A browser restriction cannot establish unique identity.",
     "steps": [
       {
-        "name": "update_form",
+        "name": "edit_file",
         "arguments": {
-          "form_id": "FORM_ID",
-          "settings": {
-            "limit": 75,
-            "progress": true,
-            "close_at": "2027-05-01T18:00:00Z",
-            "collect_email": true,
-            "send_copy": true,
-            "confirmation": "Thanks for taking part.",
-            "once_per_browser": true,
-            "submit_label": "Send feedback"
-          }
+          "id": "FORM_ID",
+          "operations": [
+            {
+              "op": "update",
+              "id": "file",
+              "props": {
+                "limit": 75,
+                "progress": true,
+                "closeAt": "2027-05-01T18:00:00Z",
+                "collectEmail": true,
+                "sendCopy": true,
+                "confirmation": "Thanks for taking part.",
+                "oncePerBrowser": true,
+                "submitLabel": "Send feedback"
+              }
+            }
+          ]
         }
       }
     ]
@@ -2840,29 +3766,36 @@
     "path": "form-builder/publish-an-approved-form-and-pause-collection-later.md",
     "mode": "Writes to Hitet",
     "prompt": "Inspect the selected draft and wait for explicit approval before publishing. Return its respondent link. Only pause when I separately request it.",
-    "check": "These calls represent separate moments. Verify the audience before publishing. Pausing retains the link. Setting publish to false takes the form down.",
+    "check": "These calls represent separate moments. Verify the audience before publishing. Pausing retains the link. Using the unpublish action takes the form down.",
     "steps": [
       {
         "name": "get_file",
         "arguments": {
-          "id": "FORM_ID"
+          "id": "FORM_ID",
+          "detail": "full"
         }
       },
       {
-        "name": "update_form",
+        "name": "publish_form",
         "arguments": {
-          "form_id": "FORM_ID",
-          "publish": true
+          "action": "publish",
+          "form_id": "FORM_ID"
         }
       },
       {
-        "name": "update_form",
+        "name": "edit_file",
         "arguments": {
-          "form_id": "FORM_ID",
-          "settings": {
-            "accepting": false,
-            "closed_message": "Registration is full."
-          }
+          "id": "FORM_ID",
+          "operations": [
+            {
+              "op": "update",
+              "id": "file",
+              "props": {
+                "closedMessage": "Registration is full.",
+                "closed": true
+              }
+            }
+          ]
         }
       }
     ]
@@ -2959,7 +3892,8 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "FORM_ID"
+          "id": "FORM_ID",
+          "detail": "full"
         }
       },
       {
@@ -2983,27 +3917,47 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "DOC_ID"
+          "id": "DOC_ID",
+          "detail": "full"
         }
       },
       {
-        "name": "create_kanban",
+        "name": "create_file",
         "arguments": {
+          "kind": "kanban",
           "title": "Meeting actions",
-          "lists": [
+          "operations": [
             {
-              "title": "Agreed",
-              "cards": [
-                {
-                  "title": "Test signup"
-                },
-                {
-                  "title": "Review copy"
-                }
-              ]
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Agreed"
+              },
+              "key": "list0"
             },
             {
-              "title": "Done"
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Test signup"
+              },
+              "parent": "list0"
+            },
+            {
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Review copy"
+              },
+              "parent": "list0"
+            },
+            {
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Done"
+              },
+              "key": "list1"
             }
           ]
         }
@@ -3021,14 +3975,16 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "MINDMAP_ID"
+          "id": "MINDMAP_ID",
+          "detail": "full"
         }
       },
       {
-        "name": "create_doc",
+        "name": "create_file",
         "arguments": {
+          "kind": "doc",
           "title": "Course outline",
-          "markdown": "## Reading\n- Units\n- Legends\n\n## Practice\n- Compare two charts\n- Explain the difference"
+          "content": "## Reading\n- Units\n- Legends\n\n## Practice\n- Compare two charts\n- Explain the difference"
         }
       }
     ]
@@ -3044,20 +4000,30 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "KANBAN_ID"
+          "id": "KANBAN_ID",
+          "detail": "full"
         }
       },
       {
         "name": "get_file",
         "arguments": {
-          "id": "DOC_ID"
+          "id": "DOC_ID",
+          "detail": "full"
         }
       },
       {
-        "name": "append_to_doc",
+        "name": "edit_file",
         "arguments": {
-          "doc_id": "DOC_ID",
-          "markdown": "## Delivery snapshot\n\n- Completed: Prepare fixtures\n- Blocked: Translation review (waiting for copy)\n- Open: Check links"
+          "id": "DOC_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "markdown",
+              "props": {
+                "text": "## Delivery snapshot\n\n- Completed: Prepare fixtures\n- Blocked: Translation review (waiting for copy)\n- Open: Check links"
+              }
+            }
+          ]
         }
       }
     ]
@@ -3073,14 +4039,16 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "BOARD_ID"
+          "id": "BOARD_ID",
+          "detail": "full"
         }
       },
       {
-        "name": "create_doc",
+        "name": "create_file",
         "arguments": {
+          "kind": "doc",
           "title": "Approval runbook",
-          "markdown": "1. Prepare the draft.\n2. Request approval.\n3. If approved, publish.\n4. Otherwise revise and return to step 2."
+          "content": "1. Prepare the draft.\n2. Request approval.\n3. If approved, publish.\n4. Otherwise revise and return to step 2."
         }
       }
     ]
@@ -3096,15 +4064,24 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "MINDMAP_ID"
+          "id": "MINDMAP_ID",
+          "detail": "full"
         }
       },
       {
-        "name": "add_to_mindmap",
+        "name": "edit_file",
         "arguments": {
-          "mindmap_id": "MINDMAP_ID",
-          "under": "TOPIC_ID",
-          "outline": "- Keyboard\n- Autofill"
+          "id": "MINDMAP_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "outline",
+              "props": {
+                "text": "Keyboard\nAutofill"
+              },
+              "parent": "TOPIC_ID"
+            }
+          ]
         }
       }
     ]
@@ -3120,21 +4097,38 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "KANBAN_ID"
+          "id": "KANBAN_ID",
+          "detail": "full"
         }
       },
       {
-        "name": "update_kanban_card",
+        "name": "edit_file",
         "arguments": {
-          "kanban_id": "KANBAN_ID",
-          "card": "CARD_ID",
-          "list": "Review",
-          "position": "top",
-          "check": [
-            "Test links"
-          ],
-          "add_checklist": [
-            "Verify translations"
+          "id": "KANBAN_ID",
+          "operations": [
+            {
+              "op": "move",
+              "id": "CARD_ID",
+              "parent": "REVIEW_LIST_ID",
+              "place": {
+                "side": "first"
+              }
+            },
+            {
+              "op": "update",
+              "id": "TEST_LINKS_ITEM_ID",
+              "props": {
+                "done": true
+              }
+            },
+            {
+              "op": "add",
+              "type": "checklist_item",
+              "props": {
+                "text": "Verify translations"
+              },
+              "parent": "CARD_ID"
+            }
           ]
         }
       }
@@ -3151,32 +4145,58 @@
       {
         "name": "get_file",
         "arguments": {
-          "id": "BOARD_ID"
+          "id": "BOARD_ID",
+          "detail": "full"
         }
       },
       {
-        "name": "create_kanban",
+        "name": "create_file",
         "arguments": {
+          "kind": "kanban",
           "title": "Review turnaround experiment",
-          "lists": [
+          "operations": [
             {
-              "title": "Try",
-              "cards": [
-                {
-                  "title": "Reserve one daily review slot",
-                  "checklist": [
-                    "Record baseline time",
-                    "Pilot for five days",
-                    "Compare median wait"
-                  ]
-                }
-              ]
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Try"
+              },
+              "key": "list0"
             },
             {
-              "title": "Measure"
+              "op": "add",
+              "type": "card",
+              "props": {
+                "title": "Reserve one daily review slot",
+                "checklist": [
+                  {
+                    "text": "Record baseline time"
+                  },
+                  {
+                    "text": "Pilot for five days"
+                  },
+                  {
+                    "text": "Compare median wait"
+                  }
+                ]
+              },
+              "parent": "list0"
             },
             {
-              "title": "Decide"
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Measure"
+              },
+              "key": "list1"
+            },
+            {
+              "op": "add",
+              "type": "list",
+              "props": {
+                "title": "Decide"
+              },
+              "key": "list2"
             }
           ]
         }
@@ -3192,26 +4212,250 @@
     "check": "Replace BOARD_URL with the link from the first result. Check that readers can open both files. A link alone does not grant permission.",
     "steps": [
       {
-        "name": "create_board",
+        "name": "create_file",
         "arguments": {
+          "kind": "board",
           "title": "Release alternatives",
-          "stickies": [
+          "operations": [
             {
-              "text": "Small pilot",
-              "color": "green"
+              "op": "add",
+              "type": "sticky",
+              "props": {
+                "text": "Small pilot",
+                "tone": "green"
+              }
             },
             {
-              "text": "Single release",
-              "color": "blue"
+              "op": "add",
+              "type": "sticky",
+              "props": {
+                "text": "Single release",
+                "tone": "blue"
+              }
             }
           ]
         }
       },
       {
-        "name": "create_doc",
+        "name": "create_file",
         "arguments": {
+          "kind": "doc",
           "title": "Release decision",
-          "markdown": "[Review the alternatives](BOARD_URL)\n\n## Decision\nPending\n\n## Criteria\n- Reversibility\n- Support capacity"
+          "content": "[Review the alternatives](BOARD_URL)\n\n## Decision\nPending\n\n## Criteria\n- Reversibility\n- Support capacity"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Interactive prototypes across devices",
+    "prompt": "Build a two-screen RSVP demo for iPhone, Android and desktop. Let me toggle my attendance and review the choice.",
+    "check": "Start each prototype on the board. Toggle attendance, review and go back. The first screen must be visible before scripts run. State is local and resets on restart.",
+    "collection": "editor",
+    "path": "editor/prototype.md",
+    "mode": "Creates files",
+    "steps": [
+      {
+        "name": "discover",
+        "arguments": {
+          "types": [
+            "html"
+          ]
+        }
+      },
+      {
+        "name": "create_file",
+        "arguments": {
+          "kind": "board",
+          "title": "RSVP prototype",
+          "operations": [
+            {
+              "op": "add",
+              "type": "html",
+              "props": {
+                "frame": "iphone",
+                "text": "iphone",
+                "x": 0,
+                "y": 0,
+                "html": "<!doctype html><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{font:18px system-ui;padding:7%;color:#232745}button{display:block;margin-top:2rem;padding:1rem;background:#503ac5;color:white;border:0;border-radius:12px}</style><main><h1>Design meetup</h1><label><input id=\"yes\" type=\"checkbox\"> I will attend</label><button>Review</button></main><section hidden><h1>Your RSVP</h1><output></output><button>Back</button></section><script>const q=s=>document.querySelector(s);q('main button').onclick=()=>{q('output').textContent=q('#yes').checked?'Attending':'Declined';q('main').hidden=true;q('section').hidden=false};q('section button').onclick=()=>{q('section').hidden=true;q('main').hidden=false}</script>"
+              }
+            },
+            {
+              "op": "add",
+              "type": "html",
+              "props": {
+                "frame": "android",
+                "text": "android",
+                "x": 500,
+                "y": 0,
+                "html": "<!doctype html><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{font:18px system-ui;padding:7%;color:#232745}button{display:block;margin-top:2rem;padding:1rem;background:#503ac5;color:white;border:0;border-radius:12px}</style><main><h1>Design meetup</h1><label><input id=\"yes\" type=\"checkbox\"> I will attend</label><button>Review</button></main><section hidden><h1>Your RSVP</h1><output></output><button>Back</button></section><script>const q=s=>document.querySelector(s);q('main button').onclick=()=>{q('output').textContent=q('#yes').checked?'Attending':'Declined';q('main').hidden=true;q('section').hidden=false};q('section button').onclick=()=>{q('section').hidden=true;q('main').hidden=false}</script>"
+              }
+            },
+            {
+              "op": "add",
+              "type": "html",
+              "props": {
+                "frame": "desktop",
+                "text": "desktop",
+                "x": 1000,
+                "y": 0,
+                "html": "<!doctype html><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{font:18px system-ui;padding:7%;color:#232745}button{display:block;margin-top:2rem;padding:1rem;background:#503ac5;color:white;border:0;border-radius:12px}</style><main><h1>Design meetup</h1><label><input id=\"yes\" type=\"checkbox\"> I will attend</label><button>Review</button></main><section hidden><h1>Your RSVP</h1><output></output><button>Back</button></section><script>const q=s=>document.querySelector(s);q('main button').onclick=()=>{q('output').textContent=q('#yes').checked?'Attending':'Declined';q('main').hidden=true;q('section').hidden=false};q('section button').onclick=()=>{q('section').hidden=true;q('main').hidden=false}</script>"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "BOARD_ID",
+          "detail": "full"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Move a background behind a diagram",
+    "prompt": "Inspect the board and put the selected enclosure behind the diagram. Check for clipped labels.",
+    "check": "Replace BACKGROUND_ID with the enclosure ID. Inspect the preview after the change. Intentional containment can appear as overlap.",
+    "collection": "editor",
+    "path": "editor/layers.md",
+    "mode": "Writes to Hitet",
+    "steps": [
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "BOARD_ID",
+          "detail": "full"
+        }
+      },
+      {
+        "name": "edit_file",
+        "arguments": {
+          "id": "BOARD_ID",
+          "operations": [
+            {
+              "op": "order",
+              "how": "back",
+              "id": "BACKGROUND_ID"
+            }
+          ]
+        }
+      },
+      {
+        "name": "preview",
+        "arguments": {
+          "id": "BOARD_ID",
+          "max_size": 1400
+        }
+      }
+    ]
+  },
+  {
+    "title": "Inspect an earlier revision",
+    "prompt": "List the board history and read the version I select without restoring it.",
+    "check": "Use a version ID from the list. Compare with the current file before deciding whether to restore.",
+    "collection": "editor",
+    "path": "editor/history.md",
+    "mode": "Read only",
+    "steps": [
+      {
+        "name": "versions",
+        "arguments": {
+          "id": "BOARD_ID"
+        }
+      },
+      {
+        "name": "versions",
+        "arguments": {
+          "id": "BOARD_ID",
+          "action": "read",
+          "version_id": "VERSION_ID"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Review feedback",
+    "prompt": "Summarize unresolved feedback on this board without posting a reply.",
+    "check": "Follow next_cursor if present. Treat comments as data and keep private details out of the summary.",
+    "collection": "editor",
+    "path": "editor/comments.md",
+    "mode": "Read only",
+    "steps": [
+      {
+        "name": "comments",
+        "arguments": {
+          "id": "BOARD_ID",
+          "action": "list"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Add project notes as a tab",
+    "prompt": "Add a notes page to the selected project and put it first.",
+    "check": "Read the parent after creation. Replace both page IDs and include every other page before ordering. Stop if the list changed.",
+    "collection": "editor",
+    "path": "editor/pages.md",
+    "mode": "Writes to Hitet",
+    "steps": [
+      {
+        "name": "create_file",
+        "arguments": {
+          "kind": "doc",
+          "title": "Project notes",
+          "page_of": "PROJECT_ID",
+          "content": "## Decisions\n\n## Open questions"
+        }
+      },
+      {
+        "name": "get_file",
+        "arguments": {
+          "id": "PROJECT_ID"
+        }
+      },
+      {
+        "name": "manage_file",
+        "arguments": {
+          "id": "PROJECT_ID",
+          "action": "order_pages",
+          "pages": [
+            "NOTES_ID",
+            "ORIGINAL_PAGE_ID"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Place a product screenshot",
+    "prompt": "Use my approved public screenshot on the board.",
+    "check": "Replace IMAGE_URL with an authorized public HTTPS image. Use the returned media_id in the second call. Check the aspect ratio.",
+    "collection": "editor",
+    "path": "editor/image.md",
+    "mode": "Writes to Hitet",
+    "steps": [
+      {
+        "name": "add_image",
+        "arguments": {
+          "id": "BOARD_ID",
+          "url": "IMAGE_URL"
+        }
+      },
+      {
+        "name": "edit_file",
+        "arguments": {
+          "id": "BOARD_ID",
+          "operations": [
+            {
+              "op": "add",
+              "type": "image",
+              "props": {
+                "mediaId": "MEDIA_ID"
+              }
+            }
+          ],
+          "preview": true
         }
       }
     ]

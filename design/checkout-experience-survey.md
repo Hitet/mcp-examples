@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Design and accessibility](README.md) · **Creates files**
 
-A design team is revising a checkout form. Test comprehension with a keyboard and a small screen.
-
 ## Prompt
 
 > Draft "Checkout experience survey" in Hitet. Require a 1–5 score for “How easy was correcting a mistake?”. Only below 4, ask “Where did you get stuck?” with Finding the error, Understanding the message, Saving the correction and Other as single-choice options. Ask everyone “What wording would have helped?” as optional text. Keep it unpublished.
@@ -14,51 +12,66 @@ Preview scores 3 and 4. Only 3 should reveal “Where did you get stuck?”. Onc
 
 ## MCP arguments
 
-Replace `FORM_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `FORM_ID` with values from the selected file or prior results.
 
-### 1. [`create_form`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#create_form)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "form",
   "title": "Checkout experience survey",
-  "publish": false,
-  "questions": [
+  "operations": [
     {
-      "title": "How easy was correcting a mistake?",
+      "op": "add",
       "type": "scale",
-      "min": 1,
-      "max": 5,
-      "required": true
+      "props": {
+        "title": "How easy was correcting a mistake?",
+        "min": 1,
+        "max": 5,
+        "required": true
+      },
+      "key": "q0"
     },
     {
-      "title": "Where did you get stuck?",
+      "op": "add",
       "type": "choice",
-      "options": [
-        "Finding the error",
-        "Understanding the message",
-        "Saving the correction"
-      ],
-      "other": true,
-      "show_if": {
-        "question": "How easy was correcting a mistake?",
-        "op": "lt",
-        "value": "4"
-      }
+      "props": {
+        "title": "Where did you get stuck?",
+        "options": [
+          "Finding the error",
+          "Understanding the message",
+          "Saving the correction"
+        ],
+        "other": true,
+        "conditions": [
+          {
+            "question": "q0",
+            "op": "lt",
+            "value": "4"
+          }
+        ]
+      },
+      "key": "q1"
     },
     {
+      "op": "add",
       "type": "long",
-      "title": "What wording would have helped?"
+      "props": {
+        "title": "What wording would have helped?"
+      },
+      "key": "q2"
     }
   ]
 }
 ```
 
-### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "FORM_ID"
+  "id": "FORM_ID",
+  "detail": "full"
 }
 ```
 
-**Next in this collection** · [Checkout validation flow](checkout-validation-flow.md)
+Next → [Checkout validation flow](checkout-validation-flow.md)

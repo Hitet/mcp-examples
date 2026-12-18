@@ -12,52 +12,65 @@ Strengths and weaknesses describe internal factors. Opportunities and threats de
 
 ## MCP arguments
 
-Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples)
 
-### 1. [`create_board`](https://github.com/Hitet/mcp/blob/main/docs/boards.md#create_board)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "board",
   "title": "SWOT workshop",
-  "objects": [
+  "operations": [
     {
+      "op": "add",
       "type": "sticky",
-      "text": "Strengths\nIn-house editor",
-      "x": 0,
-      "y": 0,
-      "width": 260,
-      "height": 180,
-      "fill": "#bbf7d0"
+      "props": {
+        "text": "Strengths\nIn-house editor",
+        "x": 0,
+        "y": 0,
+        "width": 260,
+        "height": 180,
+        "fill": "#bbf7d0"
+      }
     },
     {
+      "op": "add",
       "type": "sticky",
-      "text": "Weaknesses\nLimited translation time",
-      "x": 300,
-      "y": 0,
-      "width": 260,
-      "height": 180,
-      "fill": "#fecaca"
+      "props": {
+        "text": "Weaknesses\nLimited translation time",
+        "x": 300,
+        "y": 0,
+        "width": 260,
+        "height": 180,
+        "fill": "#fecaca"
+      }
     },
     {
+      "op": "add",
       "type": "sticky",
-      "text": "Opportunities\nPartner newsletter",
-      "x": 0,
-      "y": 220,
-      "width": 260,
-      "height": 180,
-      "fill": "#bfdbfe"
+      "props": {
+        "text": "Opportunities\nPartner newsletter",
+        "x": 0,
+        "y": 220,
+        "width": 260,
+        "height": 180,
+        "fill": "#bfdbfe"
+      }
     },
     {
+      "op": "add",
       "type": "sticky",
-      "text": "Threats\nCompeting launch",
-      "x": 300,
-      "y": 220,
-      "width": 260,
-      "height": 180,
-      "fill": "#fde68a"
+      "props": {
+        "text": "Threats\nCompeting launch",
+        "x": 300,
+        "y": 220,
+        "width": 260,
+        "height": 180,
+        "fill": "#fde68a"
+      }
     }
   ]
 }
 ```
 
-**Next in this collection** · [Start stop continue retrospective](start-stop-continue-retrospective.md)
+Next → [Start stop continue retrospective](start-stop-continue-retrospective.md)

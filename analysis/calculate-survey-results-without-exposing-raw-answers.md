@@ -12,9 +12,9 @@ Use each question’s answer count as its denominator. Conditional questions may
 
 ## MCP arguments
 
-Replace `FORM_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `FORM_ID` with values from the selected file or prior results.
 
-### 1. [`get_form_responses`](https://github.com/Hitet/mcp/blob/main/docs/responses.md#get_form_responses)
+### 1. [`get_form_responses`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_form_responses)
 
 ```json
 {
@@ -23,4 +23,4 @@ Replace `FORM_ID` with values from your selected files or earlier results. Use e
 }
 ```
 
-**Next in this collection** · [Read survey answers in batches](read-survey-answers-in-batches.md)
+Next → [Read survey answers in batches](read-survey-answers-in-batches.md)

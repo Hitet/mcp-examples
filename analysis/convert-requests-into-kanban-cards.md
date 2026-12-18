@@ -12,9 +12,9 @@ Confirm responses 1–50 are already imported. Each card contains all answers. O
 
 ## MCP arguments
 
-Replace `FORM_ID`, `KANBAN_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `FORM_ID`, `KANBAN_ID` with values from the selected file or prior results.
 
-### 1. [`export_form_responses`](https://github.com/Hitet/mcp/blob/main/docs/responses.md#export_form_responses)
+### 1. [`export_form_responses`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#export_form_responses)
 
 ```json
 {
@@ -27,4 +27,4 @@ Replace `FORM_ID`, `KANBAN_ID` with values from your selected files or earlier r
 }
 ```
 
-**Next in this collection** · [Create a fresh survey report with AI insights](create-a-fresh-survey-report-with-ai-insights.md)
+Next → [Create a fresh survey report with AI insights](create-a-fresh-survey-report-with-ai-insights.md)

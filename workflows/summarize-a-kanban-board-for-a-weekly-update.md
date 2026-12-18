@@ -12,31 +12,41 @@ Check the log for an existing update first. Use a blocker only when explicitly r
 
 ## MCP arguments
 
-Replace `KANBAN_ID`, `DOC_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `KANBAN_ID`, `DOC_ID` with values from the selected file or prior results.
 
-### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
-
-```json
-{
-  "id": "KANBAN_ID"
-}
-```
-
-### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "DOC_ID"
+  "id": "KANBAN_ID",
+  "detail": "full"
 }
 ```
 
-### 3. [`append_to_doc`](https://github.com/Hitet/mcp/blob/main/docs/documents.md#append_to_doc)
+### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "doc_id": "DOC_ID",
-  "markdown": "## Delivery snapshot\n\n- Completed: Prepare fixtures\n- Blocked: Translation review (waiting for copy)\n- Open: Check links"
+  "id": "DOC_ID",
+  "detail": "full"
 }
 ```
 
-**Next in this collection** · [Turn a process diagram into a runbook](turn-a-process-diagram-into-a-runbook.md)
+### 3. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
+
+```json
+{
+  "id": "DOC_ID",
+  "operations": [
+    {
+      "op": "add",
+      "type": "markdown",
+      "props": {
+        "text": "## Delivery snapshot\n\n- Completed: Prepare fixtures\n- Blocked: Translation review (waiting for copy)\n- Open: Check links"
+      }
+    }
+  ]
+}
+```
+
+Next → [Turn a process diagram into a runbook](turn-a-process-diagram-into-a-runbook.md)

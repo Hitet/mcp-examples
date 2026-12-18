@@ -12,22 +12,23 @@ Verify the chosen workspace ID before creating the doc. Omitting it would save t
 
 ## MCP arguments
 
-Replace `WORKSPACE_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `WORKSPACE_ID` with values from the selected file or prior results.
 
-### 1. [`list_workspaces`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#list_workspaces)
+### 1. [`list_workspaces`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#list_workspaces)
 
 ```json
 {}
 ```
 
-### 2. [`create_doc`](https://github.com/Hitet/mcp/blob/main/docs/documents.md#create_doc)
+### 2. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
-  "workspace_id": "WORKSPACE_ID",
+  "kind": "doc",
   "title": "Weekly notes",
-  "markdown": "## Decisions\n\n## Owners\n\n## Open questions"
+  "content": "## Decisions\n\n## Owners\n\n## Open questions",
+  "workspace_id": "WORKSPACE_ID"
 }
 ```
 
-**Next in this collection** · [Compare two versions of a proposal](compare-two-versions-of-a-proposal.md)
+Next → [Compare two versions of a proposal](compare-two-versions-of-a-proposal.md)

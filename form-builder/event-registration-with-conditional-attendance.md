@@ -12,53 +12,79 @@ Preview both modes. Remote guests must skip the arrival page. Use fictional cont
 
 ## MCP arguments
 
-Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples)
 
-### 1. [`create_form`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#create_form)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "form",
   "title": "Event registration",
-  "questions": [
+  "operations": [
     {
+      "op": "add",
       "type": "short",
-      "title": "Name",
-      "required": true
+      "props": {
+        "title": "Name",
+        "required": true
+      },
+      "key": "q0"
     },
     {
+      "op": "add",
       "type": "email",
-      "title": "Email",
-      "required": true
+      "props": {
+        "title": "Email",
+        "required": true
+      },
+      "key": "q1"
     },
     {
+      "op": "add",
       "type": "dropdown",
-      "title": "Attendance",
-      "options": [
-        "Remote",
-        "In person"
-      ],
-      "required": true
+      "props": {
+        "title": "Attendance",
+        "options": [
+          "Remote",
+          "In person"
+        ],
+        "required": true
+      },
+      "key": "q2"
     },
     {
+      "op": "add",
       "type": "section",
-      "title": "Arrival",
-      "show_if": {
-        "question": "Attendance",
-        "value": "In person",
-        "op": "is"
-      }
+      "props": {
+        "title": "Arrival",
+        "conditions": [
+          {
+            "question": "q2",
+            "value": "In person",
+            "op": "is"
+          }
+        ]
+      },
+      "key": "q3"
     },
     {
+      "op": "add",
       "type": "date",
-      "title": "Arrival date"
+      "props": {
+        "title": "Arrival date"
+      },
+      "key": "q4"
     },
     {
+      "op": "add",
       "type": "time",
-      "title": "Arrival time"
+      "props": {
+        "title": "Arrival time"
+      },
+      "key": "q5"
     }
-  ],
-  "publish": false
+  ]
 }
 ```
 
-**Next in this collection** · [Collect a speaker proposal with file uploads](collect-a-speaker-proposal-with-file-uploads.md)
+Next → [Collect a speaker proposal with file uploads](collect-a-speaker-proposal-with-file-uploads.md)

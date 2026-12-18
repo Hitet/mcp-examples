@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Product management](README.md) · **Creates files**
 
-A team is testing a shorter onboarding path. Decide whether a faster first session actually helps people return.
-
 ## Prompt
 
 > Create "Sprint planning board" in Hitet with lists Ready → Building → Acceptance. Put both tasks in Ready with their own checklists. Add starter page: Create sample fixture, Test blank option. Measure first publish: Exclude staff events, Check repeated clicks. Add this rule to the first card: Move the sample only after the blank path still works.
@@ -14,52 +12,74 @@ Both cards should still be in Ready. Move the sample only after the blank path s
 
 ## MCP arguments
 
-Replace `KANBAN_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples)
 
-### 1. [`create_kanban`](https://github.com/Hitet/mcp/blob/main/docs/kanban.md#create_kanban)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "kanban",
   "title": "Sprint planning board",
-  "lists": [
+  "operations": [
     {
-      "title": "Ready"
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Ready"
+      },
+      "key": "list0"
     },
     {
-      "title": "Building"
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Building"
+      },
+      "key": "list1"
     },
     {
-      "title": "Acceptance"
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Acceptance"
+      },
+      "key": "list2"
+    },
+    {
+      "op": "add",
+      "type": "card",
+      "props": {
+        "title": "Add starter page",
+        "description": "Move the sample only after the blank path still works.",
+        "checklist": [
+          {
+            "text": "Create sample fixture"
+          },
+          {
+            "text": "Test blank option"
+          }
+        ]
+      },
+      "parent": "list0"
+    },
+    {
+      "op": "add",
+      "type": "card",
+      "props": {
+        "title": "Measure first publish",
+        "checklist": [
+          {
+            "text": "Exclude staff events"
+          },
+          {
+            "text": "Check repeated clicks"
+          }
+        ]
+      },
+      "parent": "list0"
     }
   ]
 }
 ```
 
-### 2. [`add_kanban_cards`](https://github.com/Hitet/mcp/blob/main/docs/kanban.md#add_kanban_cards)
-
-```json
-{
-  "kanban_id": "KANBAN_ID",
-  "cards": [
-    {
-      "title": "Add starter page",
-      "list": "Ready",
-      "checklist": [
-        "Create sample fixture",
-        "Test blank option"
-      ],
-      "description": "Move the sample only after the blank path still works."
-    },
-    {
-      "title": "Measure first publish",
-      "list": "Ready",
-      "checklist": [
-        "Exclude staff events",
-        "Check repeated clicks"
-      ]
-    }
-  ]
-}
-```
-
-**Next in this collection** · [Beta feedback survey](beta-feedback-survey.md)
+Next → [Beta feedback survey](beta-feedback-survey.md)

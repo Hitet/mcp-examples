@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Operations and procurement](README.md) · **Creates files**
 
-A studio is choosing a print supplier for a small pilot. Keep evaluation criteria consistent between vendors.
-
 ## Prompt
 
 > Draft "Supplier performance scorecard" in Hitet. Require a 1–5 score for “How closely did the sample meet expectations?”. Only below 4, ask “Which area needs attention?” with Print quality, Packaging, Delivery time and Other as single-choice options. Ask everyone “What difference did you observe?” as optional text. Keep it unpublished.
@@ -14,51 +12,66 @@ Preview scores 3 and 4. Only 3 should reveal “Which area needs attention?”. 
 
 ## MCP arguments
 
-Replace `FORM_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `FORM_ID` with values from the selected file or prior results.
 
-### 1. [`create_form`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#create_form)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "form",
   "title": "Supplier performance scorecard",
-  "publish": false,
-  "questions": [
+  "operations": [
     {
-      "title": "How closely did the sample meet expectations?",
+      "op": "add",
       "type": "scale",
-      "min": 1,
-      "max": 5,
-      "required": true
+      "props": {
+        "title": "How closely did the sample meet expectations?",
+        "min": 1,
+        "max": 5,
+        "required": true
+      },
+      "key": "q0"
     },
     {
-      "title": "Which area needs attention?",
+      "op": "add",
       "type": "choice",
-      "options": [
-        "Print quality",
-        "Packaging",
-        "Delivery time"
-      ],
-      "other": true,
-      "show_if": {
-        "question": "How closely did the sample meet expectations?",
-        "op": "lt",
-        "value": "4"
-      }
+      "props": {
+        "title": "Which area needs attention?",
+        "options": [
+          "Print quality",
+          "Packaging",
+          "Delivery time"
+        ],
+        "other": true,
+        "conditions": [
+          {
+            "question": "q0",
+            "op": "lt",
+            "value": "4"
+          }
+        ]
+      },
+      "key": "q1"
     },
     {
+      "op": "add",
       "type": "long",
-      "title": "What difference did you observe?"
+      "props": {
+        "title": "What difference did you observe?"
+      },
+      "key": "q2"
     }
   ]
 }
 ```
 
-### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "FORM_ID"
+  "id": "FORM_ID",
+  "detail": "full"
 }
 ```
 
-**Next in this collection** · [Vendor approval workflow](vendor-approval-workflow.md)
+Next → [Vendor approval workflow](vendor-approval-workflow.md)

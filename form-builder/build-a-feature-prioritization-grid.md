@@ -12,54 +12,70 @@ The grid takes one answer per row. Check that a third shortlist selection is blo
 
 ## MCP arguments
 
-Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples)
 
-### 1. [`create_form`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#create_form)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "form",
   "title": "Feature priorities",
-  "questions": [
+  "operations": [
     {
+      "op": "add",
       "type": "text",
-      "title": "Roadmap input",
-      "description": "Choose your top requests, then rate each area."
+      "props": {
+        "title": "Roadmap input",
+        "description": "Choose your top requests, then rate each area."
+      },
+      "key": "q0"
     },
     {
+      "op": "add",
       "type": "checkboxes",
-      "title": "Top requests",
-      "options": [
-        "Search",
-        "Export",
-        "Comments"
-      ],
-      "shuffle": true,
-      "min": 1,
-      "max": 2,
-      "required": true
+      "props": {
+        "title": "Top requests",
+        "options": [
+          "Search",
+          "Export",
+          "Comments"
+        ],
+        "shuffle": true,
+        "min": 1,
+        "max": 2,
+        "required": true
+      },
+      "key": "q1"
     },
     {
+      "op": "add",
       "type": "grid",
-      "title": "Priority",
-      "rows": [
-        "Search",
-        "Export",
-        "Comments"
-      ],
-      "columns": [
-        "Later",
-        "Soon",
-        "Now"
-      ]
+      "props": {
+        "title": "Priority",
+        "rows": [
+          "Search",
+          "Export",
+          "Comments"
+        ],
+        "columns": [
+          "Later",
+          "Soon",
+          "Now"
+        ]
+      },
+      "key": "q2"
     },
     {
+      "op": "add",
       "type": "rating",
-      "title": "Current experience",
-      "max": 5
+      "props": {
+        "title": "Current experience",
+        "max": 5
+      },
+      "key": "q3"
     }
-  ],
-  "publish": false
+  ]
 }
 ```
 
-**Next in this collection** · [Track a newsletter campaign with hidden fields](track-a-newsletter-campaign-with-hidden-fields.md)
+Next → [Track a newsletter campaign with hidden fields](track-a-newsletter-campaign-with-hidden-fields.md)

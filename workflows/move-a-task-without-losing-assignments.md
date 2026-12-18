@@ -12,31 +12,48 @@ Use a card ID when titles repeat. Omit members and labels to preserve them. Movi
 
 ## MCP arguments
 
-Replace `KANBAN_ID`, `CARD_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `KANBAN_ID`, `CARD_ID`, `REVIEW_LIST_ID`, `TEST_LINKS_ITEM_ID` with values from the selected file or prior results.
 
-### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "KANBAN_ID"
+  "id": "KANBAN_ID",
+  "detail": "full"
 }
 ```
 
-### 2. [`update_kanban_card`](https://github.com/Hitet/mcp/blob/main/docs/kanban.md#update_kanban_card)
+### 2. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
 
 ```json
 {
-  "kanban_id": "KANBAN_ID",
-  "card": "CARD_ID",
-  "list": "Review",
-  "position": "top",
-  "check": [
-    "Test links"
-  ],
-  "add_checklist": [
-    "Verify translations"
+  "id": "KANBAN_ID",
+  "operations": [
+    {
+      "op": "move",
+      "id": "CARD_ID",
+      "parent": "REVIEW_LIST_ID",
+      "place": {
+        "side": "first"
+      }
+    },
+    {
+      "op": "update",
+      "id": "TEST_LINKS_ITEM_ID",
+      "props": {
+        "done": true
+      }
+    },
+    {
+      "op": "add",
+      "type": "checklist_item",
+      "props": {
+        "text": "Verify translations"
+      },
+      "parent": "CARD_ID"
+    }
   ]
 }
 ```
 
-**Next in this collection** · [Build a retrospective action plan from sticky notes](build-a-retrospective-action-plan-from-sticky-notes.md)
+Next → [Build a retrospective action plan from sticky notes](build-a-retrospective-action-plan-from-sticky-notes.md)

@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Customer support](README.md) · **Creates files**
 
-A support team is reducing repeat contacts about missing exports. Separate reproduction work from customer communication.
-
 ## Prompt
 
 > Write a Hitet doc called "Support handoff template". Goal: Help the next shift continue an export investigation. Context: An empty export can be a valid result for the selected filters. Approach: Record the filter range, sample row count and observed file contents. Out of scope: Including a real customer file. End with these two unchecked review items: A teammate can reproduce the behavior using synthetic rows. State who owns the next update and when it is due.
@@ -14,24 +12,33 @@ Confirm the document treats “Including a real customer file” as outside the 
 
 ## MCP arguments
 
-Replace `DOC_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `DOC_ID` with values from the selected file or prior results.
 
-### 1. [`create_doc`](https://github.com/Hitet/mcp/blob/main/docs/documents.md#create_doc)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "doc",
   "title": "Support handoff template",
-  "markdown": "## Goal\nHelp the next shift continue an export investigation.\n\n## Context\nAn empty export can be a valid result for the selected filters.\n\n## Approach\nRecord the filter range, sample row count and observed file contents.\n\n## Out of scope\nIncluding a real customer file"
+  "content": "## Goal\nHelp the next shift continue an export investigation.\n\n## Context\nAn empty export can be a valid result for the selected filters.\n\n## Approach\nRecord the filter range, sample row count and observed file contents.\n\n## Out of scope\nIncluding a real customer file"
 }
 ```
 
-### 2. [`append_to_doc`](https://github.com/Hitet/mcp/blob/main/docs/documents.md#append_to_doc)
+### 2. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
 
 ```json
 {
-  "doc_id": "DOC_ID",
-  "markdown": "## Review\n- [ ] A teammate can reproduce the behavior using synthetic rows.\n- [ ] State who owns the next update and when it is due."
+  "id": "DOC_ID",
+  "operations": [
+    {
+      "op": "add",
+      "type": "markdown",
+      "props": {
+        "text": "## Review\n- [ ] A teammate can reproduce the behavior using synthetic rows.\n- [ ] State who owns the next update and when it is due."
+      }
+    }
+  ]
 }
 ```
 
-**Next in this collection** · [Customer issue queue](customer-issue-queue.md)
+Next → [Customer issue queue](customer-issue-queue.md)

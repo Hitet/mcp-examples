@@ -12,33 +12,43 @@ Replace BOARD_URL with the link from the first result. Check that readers can op
 
 ## MCP arguments
 
-Replace `BOARD_URL` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `BOARD_URL` with values from the selected file or prior results.
 
-### 1. [`create_board`](https://github.com/Hitet/mcp/blob/main/docs/boards.md#create_board)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "board",
   "title": "Release alternatives",
-  "stickies": [
+  "operations": [
     {
-      "text": "Small pilot",
-      "color": "green"
+      "op": "add",
+      "type": "sticky",
+      "props": {
+        "text": "Small pilot",
+        "tone": "green"
+      }
     },
     {
-      "text": "Single release",
-      "color": "blue"
+      "op": "add",
+      "type": "sticky",
+      "props": {
+        "text": "Single release",
+        "tone": "blue"
+      }
     }
   ]
 }
 ```
 
-### 2. [`create_doc`](https://github.com/Hitet/mcp/blob/main/docs/documents.md#create_doc)
+### 2. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "doc",
   "title": "Release decision",
-  "markdown": "[Review the alternatives](BOARD_URL)\n\n## Decision\nPending\n\n## Criteria\n- Reversibility\n- Support capacity"
+  "content": "[Review the alternatives](BOARD_URL)\n\n## Decision\nPending\n\n## Criteria\n- Reversibility\n- Support capacity"
 }
 ```
 
-**Next in this collection** · [Turn meeting notes into a project board](turn-meeting-notes-into-a-project-board.md)
+Next → [Turn meeting notes into a project board](turn-meeting-notes-into-a-project-board.md)

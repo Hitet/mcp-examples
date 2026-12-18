@@ -12,52 +12,71 @@ Ask the group to choose one behavior to test next week. A note describes an acti
 
 ## MCP arguments
 
-Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples)
 
-### 1. [`create_board`](https://github.com/Hitet/mcp/blob/main/docs/boards.md#create_board)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "board",
   "title": "Sprint retrospective",
-  "objects": [
+  "operations": [
     {
+      "op": "add",
       "type": "text",
-      "text": "Start",
-      "x": 0,
-      "y": 0
+      "props": {
+        "text": "Start",
+        "x": 0,
+        "y": 0
+      }
     },
     {
+      "op": "add",
       "type": "sticky",
-      "x": 0,
-      "y": 90,
-      "text": "Pair on tricky reviews"
+      "props": {
+        "x": 0,
+        "y": 90,
+        "text": "Pair on tricky reviews"
+      }
     },
     {
+      "op": "add",
       "type": "text",
-      "text": "Stop",
-      "x": 300,
-      "y": 0
+      "props": {
+        "text": "Stop",
+        "x": 300,
+        "y": 0
+      }
     },
     {
+      "op": "add",
       "type": "sticky",
-      "x": 300,
-      "y": 90,
-      "text": "Schedule status-only meetings"
+      "props": {
+        "x": 300,
+        "y": 90,
+        "text": "Schedule status-only meetings"
+      }
     },
     {
+      "op": "add",
       "type": "text",
-      "text": "Continue",
-      "x": 600,
-      "y": 0
+      "props": {
+        "text": "Continue",
+        "x": 600,
+        "y": 0
+      }
     },
     {
+      "op": "add",
       "type": "sticky",
-      "x": 600,
-      "y": 90,
-      "text": "Demo unfinished work"
+      "props": {
+        "x": 600,
+        "y": 90,
+        "text": "Demo unfinished work"
+      }
     }
   ]
 }
 ```
 
-**Next in this collection** · [Connect a new step to an existing diagram](connect-a-new-step-to-an-existing-diagram.md)
+Next → [Connect a new step to an existing diagram](connect-a-new-step-to-an-existing-diagram.md)

@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Content and marketing](README.md) · **Creates files**
 
-A small editorial team is preparing a comparison guide. Review claims before scheduling distribution.
-
 ## Prompt
 
 > Draft "Newsletter reader poll" in Hitet. Require a 1–5 score for “How useful was the comparison?”. Only below 4, ask “What should we expand?” with Pricing details, Setup examples, Migration tips and Other as single-choice options. Ask everyone “Which decision remains difficult?” as optional text. Keep it unpublished.
@@ -14,51 +12,66 @@ Preview scores 3 and 4. Only 3 should reveal “What should we expand?”. Once 
 
 ## MCP arguments
 
-Replace `FORM_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `FORM_ID` with values from the selected file or prior results.
 
-### 1. [`create_form`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#create_form)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "form",
   "title": "Newsletter reader poll",
-  "publish": false,
-  "questions": [
+  "operations": [
     {
-      "title": "How useful was the comparison?",
+      "op": "add",
       "type": "scale",
-      "min": 1,
-      "max": 5,
-      "required": true
+      "props": {
+        "title": "How useful was the comparison?",
+        "min": 1,
+        "max": 5,
+        "required": true
+      },
+      "key": "q0"
     },
     {
-      "title": "What should we expand?",
+      "op": "add",
       "type": "choice",
-      "options": [
-        "Pricing details",
-        "Setup examples",
-        "Migration tips"
-      ],
-      "other": true,
-      "show_if": {
-        "question": "How useful was the comparison?",
-        "op": "lt",
-        "value": "4"
-      }
+      "props": {
+        "title": "What should we expand?",
+        "options": [
+          "Pricing details",
+          "Setup examples",
+          "Migration tips"
+        ],
+        "other": true,
+        "conditions": [
+          {
+            "question": "q0",
+            "op": "lt",
+            "value": "4"
+          }
+        ]
+      },
+      "key": "q1"
     },
     {
+      "op": "add",
       "type": "long",
-      "title": "Which decision remains difficult?"
+      "props": {
+        "title": "Which decision remains difficult?"
+      },
+      "key": "q2"
     }
   ]
 }
 ```
 
-### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "FORM_ID"
+  "id": "FORM_ID",
+  "detail": "full"
 }
 ```
 
-**Next in this collection** · [Editorial approval diagram](editorial-approval-diagram.md)
+Next → [Editorial approval diagram](editorial-approval-diagram.md)

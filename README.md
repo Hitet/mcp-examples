@@ -1,10 +1,12 @@
 # Hitet MCP Examples
 
-**80 workflows · 15 collections · 19 MCP tools · 154 example calls**
+**86 workflows · 16 collections · 15 MCP tools · 157 example calls**
 
 Use [Hitet](https://hitet.com/) with Claude, ChatGPT, Cursor, VS Code or Codex to turn a conversation into an editable whiteboard, document, mind map, Kanban board or form. Each recipe includes a copyable prompt, JSON arguments and a concrete check for the result.
 
 [Connect an assistant](https://github.com/Hitet/mcp/blob/main/docs/setup.md) · [Browse by tool](TOOLS.md) · [Full tool reference](https://github.com/Hitet/mcp) · [JSON catalog](catalog.json)
+
+[Build a clickable prototype](editor/prototype.md) · [Check diagram layers](editor/layers.md) · [Browse object types](https://github.com/Hitet/mcp/blob/main/reference/types.md)
 
 ## Try one task
 
@@ -25,6 +27,8 @@ Use [Hitet](https://hitet.com/) with Claude, ChatGPT, Cursor, VS Code or Codex t
 2. **Choose a recipe.** In chat, copy the prompt and adapt names and facts. For a first test, ask the assistant to show the intended changes before writing. New files default to your personal workspace.
 3. **For developers**, each JSON block is the arguments object for the tool named above it. Resolve IDs from earlier results or a selected file. A key such as `BOARD_ID` is a placeholder. The examples illustrate calls at different stages, including conditional steps. Read the checks before executing any step.
 4. **Verify.** Open the returned link or inspect the file with `get_file`. If a write times out, check what was saved before retrying.
+
+Before using an unfamiliar type, call `discover` with its type name. Read existing targets with `get_file` and `detail: full`. Use the actual revision for edits and test create/edit arguments with `dry_run: true`. Keys are local to a single request. Use returned IDs or links for later steps. For retries within a day, reuse the same `request_id` with the identical write.
 
 ## Collections
 
@@ -47,6 +51,7 @@ The first ten collections each cover one project from five angles. Choose the ar
 | [Advanced forms and survey logic](form-builder/README.md) | 7 | Event registration with conditional attendance · Publish an approved form and pause collection later |
 | [Survey results and response exports](analysis/README.md) | 5 | Calculate survey results without exposing raw answers · Create a fresh survey report with AI insights |
 | [Multi-file workflows and maintenance](workflows/README.md) | 8 | Turn meeting notes into a project board · Create a decision log with a linked board |
+| [Editor and prototypes](editor/README.md) | 6 | Interactive HTML · Layers · Pages · Images · Comments · Versions |
 
 ## Combine recipes into a project
 
@@ -78,7 +83,7 @@ Each entry in [catalog.json](catalog.json) includes a relative Markdown path, co
 
 ```sh
 jq -r '.[] | select(.mode == "Read only") | .title' catalog.json
-jq -r '.[] | select(any(.steps[]; .name == "create_form")) | .path' catalog.json
+jq -r '.[] | select(any(.steps[]; .name == "create_file" and .arguments.kind == "form")) | .path' catalog.json
 ```
 
 The catalog is designed for lookup. Some steps require a separate approval, a real file ID or a decision based on an earlier result. Never replay the whole catalog. For current input definitions use MCP `tools/list` or consult the [schema snapshot](https://github.com/Hitet/mcp/blob/main/reference/tools.json).
@@ -91,3 +96,7 @@ The catalog is designed for lookup. Some steps require a separate approval, a re
 - When updating cards, send only the fields you intend to change. Supplied label and member arrays replace the existing sets.
 
 [Suggest a recipe](https://github.com/Hitet/mcp-examples/issues) with a goal, a fictional input and the expected result. Please include the tool name if reporting a mismatch.
+
+## Validate the catalog
+
+With both repositories checked out side by side, run `python3 validate.py ../mcp/reference/tools.json` from this directory. This checks tool coverage, argument types, required fields, bounds, enums and JSON parity with Markdown. Dynamic object properties and live permissions require server validation.

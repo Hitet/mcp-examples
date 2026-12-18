@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Product management](README.md) · **Creates files**
 
-A team is testing a shorter onboarding path. Decide whether a faster first session actually helps people return.
-
 ## Prompt
 
 > Draft "Beta feedback survey" in Hitet. Require a 1–5 score for “How easy was it to publish your first page?”. Only below 4, ask “What slowed you down?” with Finding the editor, Choosing a template, Sharing the page and Other as single-choice options. Ask everyone “What did you expect to see instead?” as optional text. Keep it unpublished.
@@ -14,51 +12,66 @@ Preview scores 3 and 4. Only 3 should reveal “What slowed you down?”. Once r
 
 ## MCP arguments
 
-Replace `FORM_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `FORM_ID` with values from the selected file or prior results.
 
-### 1. [`create_form`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#create_form)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "form",
   "title": "Beta feedback survey",
-  "publish": false,
-  "questions": [
+  "operations": [
     {
-      "title": "How easy was it to publish your first page?",
+      "op": "add",
       "type": "scale",
-      "min": 1,
-      "max": 5,
-      "required": true
+      "props": {
+        "title": "How easy was it to publish your first page?",
+        "min": 1,
+        "max": 5,
+        "required": true
+      },
+      "key": "q0"
     },
     {
-      "title": "What slowed you down?",
+      "op": "add",
       "type": "choice",
-      "options": [
-        "Finding the editor",
-        "Choosing a template",
-        "Sharing the page"
-      ],
-      "other": true,
-      "show_if": {
-        "question": "How easy was it to publish your first page?",
-        "op": "lt",
-        "value": "4"
-      }
+      "props": {
+        "title": "What slowed you down?",
+        "options": [
+          "Finding the editor",
+          "Choosing a template",
+          "Sharing the page"
+        ],
+        "other": true,
+        "conditions": [
+          {
+            "question": "q0",
+            "op": "lt",
+            "value": "4"
+          }
+        ]
+      },
+      "key": "q1"
     },
     {
+      "op": "add",
       "type": "long",
-      "title": "What did you expect to see instead?"
+      "props": {
+        "title": "What did you expect to see instead?"
+      },
+      "key": "q2"
     }
   ]
 }
 ```
 
-### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "FORM_ID"
+  "id": "FORM_ID",
+  "detail": "full"
 }
 ```
 
-**Next in this collection** · [Feature rollout flowchart](feature-rollout-flowchart.md)
+Next → [Feature rollout flowchart](feature-rollout-flowchart.md)

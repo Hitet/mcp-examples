@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Career planning and job search](README.md) · **Creates files**
 
-A job seeker is moving into product analytics. Keep employer requirements separate from personal preferences.
-
 ## Prompt
 
 > Draft "Mock interview feedback form" in Hitet. Require a 1–5 score for “How clear was the candidate’s reasoning?”. Only below 4, ask “Where was more detail needed?” with Problem framing, Analysis, Recommendation and Other as single-choice options. Ask everyone “What follow-up question would help?” as optional text. Keep it unpublished.
@@ -14,51 +12,66 @@ Preview scores 3 and 4. Only 3 should reveal “Where was more detail needed?”
 
 ## MCP arguments
 
-Replace `FORM_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `FORM_ID` with values from the selected file or prior results.
 
-### 1. [`create_form`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#create_form)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "form",
   "title": "Mock interview feedback form",
-  "publish": false,
-  "questions": [
+  "operations": [
     {
-      "title": "How clear was the candidate’s reasoning?",
+      "op": "add",
       "type": "scale",
-      "min": 1,
-      "max": 5,
-      "required": true
+      "props": {
+        "title": "How clear was the candidate’s reasoning?",
+        "min": 1,
+        "max": 5,
+        "required": true
+      },
+      "key": "q0"
     },
     {
-      "title": "Where was more detail needed?",
+      "op": "add",
       "type": "choice",
-      "options": [
-        "Problem framing",
-        "Analysis",
-        "Recommendation"
-      ],
-      "other": true,
-      "show_if": {
-        "question": "How clear was the candidate’s reasoning?",
-        "op": "lt",
-        "value": "4"
-      }
+      "props": {
+        "title": "Where was more detail needed?",
+        "options": [
+          "Problem framing",
+          "Analysis",
+          "Recommendation"
+        ],
+        "other": true,
+        "conditions": [
+          {
+            "question": "q0",
+            "op": "lt",
+            "value": "4"
+          }
+        ]
+      },
+      "key": "q1"
     },
     {
+      "op": "add",
       "type": "long",
-      "title": "What follow-up question would help?"
+      "props": {
+        "title": "What follow-up question would help?"
+      },
+      "key": "q2"
     }
   ]
 }
 ```
 
-### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "FORM_ID"
+  "id": "FORM_ID",
+  "detail": "full"
 }
 ```
 
-**Next in this collection** · [Remote job screening flowchart](remote-job-screening-flowchart.md)
+Next → [Remote job screening flowchart](remote-job-screening-flowchart.md)

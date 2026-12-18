@@ -12,9 +12,9 @@ Run the second search only if necessary. Check the file title and matching passa
 
 ## MCP arguments
 
-Replace `DOC_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `DOC_ID` with values from the selected file or prior results.
 
-### 1. [`search`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#search)
+### 1. [`search`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#search)
 
 ```json
 {
@@ -23,7 +23,7 @@ Replace `DOC_ID` with values from your selected files or earlier results. Use ea
 }
 ```
 
-### 2. [`search`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#search)
+### 2. [`search`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#search)
 
 ```json
 {
@@ -32,12 +32,13 @@ Replace `DOC_ID` with values from your selected files or earlier results. Use ea
 }
 ```
 
-### 3. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 3. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "DOC_ID"
+  "id": "DOC_ID",
+  "detail": "full"
 }
 ```
 
-**Next in this collection** · [Resume work after a break](resume-work-after-a-break.md)
+Next → [Resume work after a break](resume-work-after-a-break.md)

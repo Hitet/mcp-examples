@@ -12,23 +12,25 @@ Compare the runbook against every outgoing connector. This sample assumes a sing
 
 ## MCP arguments
 
-Replace `BOARD_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `BOARD_ID` with values from the selected file or prior results.
 
-### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "BOARD_ID"
+  "id": "BOARD_ID",
+  "detail": "full"
 }
 ```
 
-### 2. [`create_doc`](https://github.com/Hitet/mcp/blob/main/docs/documents.md#create_doc)
+### 2. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "doc",
   "title": "Approval runbook",
-  "markdown": "1. Prepare the draft.\n2. Request approval.\n3. If approved, publish.\n4. Otherwise revise and return to step 2."
+  "content": "1. Prepare the draft.\n2. Request approval.\n3. If approved, publish.\n4. Otherwise revise and return to step 2."
 }
 ```
 
-**Next in this collection** · [Expand a research branch by topic ID](expand-a-research-branch-by-topic-id.md)
+Next → [Expand a research branch by topic ID](expand-a-research-branch-by-topic-id.md)

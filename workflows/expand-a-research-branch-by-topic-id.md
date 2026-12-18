@@ -12,24 +12,33 @@ When Mobile occurs twice, verify the parent in the outline. Replace TOPIC_ID wit
 
 ## MCP arguments
 
-Replace `MINDMAP_ID`, `TOPIC_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `MINDMAP_ID`, `TOPIC_ID` with values from the selected file or prior results.
 
-### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
-
-```json
-{
-  "id": "MINDMAP_ID"
-}
-```
-
-### 2. [`add_to_mindmap`](https://github.com/Hitet/mcp/blob/main/docs/mind-maps.md#add_to_mindmap)
+### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "mindmap_id": "MINDMAP_ID",
-  "under": "TOPIC_ID",
-  "outline": "- Keyboard\n- Autofill"
+  "id": "MINDMAP_ID",
+  "detail": "full"
 }
 ```
 
-**Next in this collection** · [Move a task without losing assignments](move-a-task-without-losing-assignments.md)
+### 2. [`edit_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#edit_file)
+
+```json
+{
+  "id": "MINDMAP_ID",
+  "operations": [
+    {
+      "op": "add",
+      "type": "outline",
+      "props": {
+        "text": "Keyboard\nAutofill"
+      },
+      "parent": "TOPIC_ID"
+    }
+  ]
+}
+```
+
+Next → [Move a task without losing assignments](move-a-task-without-losing-assignments.md)

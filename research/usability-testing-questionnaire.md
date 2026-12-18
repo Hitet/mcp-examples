@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [User research](README.md) · **Creates files**
 
-Investigate why readers abandon a newsletter signup. Keep participant identities out of shared notes.
-
 ## Prompt
 
 > Draft "Usability testing questionnaire" in Hitet. Require a 1–5 score for “How easy was it to finish signup?”. Only below 4, ask “Which step was hardest?” with Finding signup, Entering details, Confirming subscription and Other as single-choice options. Ask everyone “What did you try next?” as optional text. Keep it unpublished.
@@ -14,51 +12,66 @@ Preview scores 3 and 4. Only 3 should reveal “Which step was hardest?”. Once
 
 ## MCP arguments
 
-Replace `FORM_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `FORM_ID` with values from the selected file or prior results.
 
-### 1. [`create_form`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#create_form)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "form",
   "title": "Usability testing questionnaire",
-  "publish": false,
-  "questions": [
+  "operations": [
     {
-      "title": "How easy was it to finish signup?",
+      "op": "add",
       "type": "scale",
-      "min": 1,
-      "max": 5,
-      "required": true
+      "props": {
+        "title": "How easy was it to finish signup?",
+        "min": 1,
+        "max": 5,
+        "required": true
+      },
+      "key": "q0"
     },
     {
-      "title": "Which step was hardest?",
+      "op": "add",
       "type": "choice",
-      "options": [
-        "Finding signup",
-        "Entering details",
-        "Confirming subscription"
-      ],
-      "other": true,
-      "show_if": {
-        "question": "How easy was it to finish signup?",
-        "op": "lt",
-        "value": "4"
-      }
+      "props": {
+        "title": "Which step was hardest?",
+        "options": [
+          "Finding signup",
+          "Entering details",
+          "Confirming subscription"
+        ],
+        "other": true,
+        "conditions": [
+          {
+            "question": "q0",
+            "op": "lt",
+            "value": "4"
+          }
+        ]
+      },
+      "key": "q1"
     },
     {
+      "op": "add",
       "type": "long",
-      "title": "What did you try next?"
+      "props": {
+        "title": "What did you try next?"
+      },
+      "key": "q2"
     }
   ]
 }
 ```
 
-### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "FORM_ID"
+  "id": "FORM_ID",
+  "detail": "full"
 }
 ```
 
-**Next in this collection** · [Usability test flowchart](usability-test-flowchart.md)
+Next → [Usability test flowchart](usability-test-flowchart.md)

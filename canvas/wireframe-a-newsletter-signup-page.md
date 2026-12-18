@@ -12,41 +12,51 @@ These are editable shapes. The button is illustrative. Use a Hitet form to colle
 
 ## MCP arguments
 
-Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples)
 
-### 1. [`create_board`](https://github.com/Hitet/mcp/blob/main/docs/boards.md#create_board)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "board",
   "title": "Newsletter wireframe",
-  "objects": [
+  "operations": [
     {
+      "op": "add",
       "type": "text",
-      "text": "Weekly design notes",
-      "x": 40,
-      "y": 40,
-      "width": 320,
-      "height": 50
+      "props": {
+        "text": "Weekly design notes",
+        "x": 40,
+        "y": 40,
+        "width": 320,
+        "height": 50
+      }
     },
     {
+      "op": "add",
       "type": "rectangle",
-      "text": "Email address",
-      "x": 40,
-      "y": 115,
-      "width": 320,
-      "height": 56
+      "props": {
+        "text": "Email address",
+        "x": 40,
+        "y": 115,
+        "width": 320,
+        "height": 56
+      }
     },
     {
+      "op": "add",
       "type": "pill",
-      "text": "Subscribe",
-      "x": 40,
-      "y": 195,
-      "width": 160,
-      "height": 50,
-      "fill": "#bfdbfe"
+      "props": {
+        "text": "Subscribe",
+        "x": 40,
+        "y": 195,
+        "width": 160,
+        "height": 50,
+        "fill": "#bfdbfe"
+      }
     }
   ]
 }
 ```
 
-**Next in this collection** · [Brainstorm beside a mind map](brainstorm-beside-a-mind-map.md)
+Next → [Brainstorm beside a mind map](brainstorm-beside-a-mind-map.md)

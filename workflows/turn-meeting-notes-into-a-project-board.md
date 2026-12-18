@@ -12,38 +12,58 @@ For “We will test signup and review copy. Maybe redesign later”, create two 
 
 ## MCP arguments
 
-Replace `DOC_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `DOC_ID` with values from the selected file or prior results.
 
-### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "DOC_ID"
+  "id": "DOC_ID",
+  "detail": "full"
 }
 ```
 
-### 2. [`create_kanban`](https://github.com/Hitet/mcp/blob/main/docs/kanban.md#create_kanban)
+### 2. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "kanban",
   "title": "Meeting actions",
-  "lists": [
+  "operations": [
     {
-      "title": "Agreed",
-      "cards": [
-        {
-          "title": "Test signup"
-        },
-        {
-          "title": "Review copy"
-        }
-      ]
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Agreed"
+      },
+      "key": "list0"
     },
     {
-      "title": "Done"
+      "op": "add",
+      "type": "card",
+      "props": {
+        "title": "Test signup"
+      },
+      "parent": "list0"
+    },
+    {
+      "op": "add",
+      "type": "card",
+      "props": {
+        "title": "Review copy"
+      },
+      "parent": "list0"
+    },
+    {
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Done"
+      },
+      "key": "list1"
     }
   ]
 }
 ```
 
-**Next in this collection** · [Convert a mind map into a structured document](convert-a-mind-map-into-a-structured-document.md)
+Next → [Convert a mind map into a structured document](convert-a-mind-map-into-a-structured-document.md)

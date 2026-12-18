@@ -12,41 +12,57 @@ Confirm the workspace supports file uploads before sharing. Test one allowed fil
 
 ## MCP arguments
 
-Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples)
 
-### 1. [`create_form`](https://github.com/Hitet/mcp/blob/main/docs/forms.md#create_form)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "form",
   "title": "Speaker proposal",
-  "questions": [
+  "operations": [
     {
+      "op": "add",
       "type": "url",
-      "title": "Portfolio"
+      "props": {
+        "title": "Portfolio"
+      },
+      "key": "q0"
     },
     {
+      "op": "add",
       "type": "phone",
-      "title": "Optional contact number"
+      "props": {
+        "title": "Optional contact number"
+      },
+      "key": "q1"
     },
     {
+      "op": "add",
       "type": "number",
-      "title": "Minutes",
-      "min": 10,
-      "max": 45
+      "props": {
+        "title": "Minutes",
+        "min": 10,
+        "max": 45
+      },
+      "key": "q2"
     },
     {
+      "op": "add",
       "type": "file",
-      "title": "Slides",
-      "accept": [
-        "pdf",
-        "presentation"
-      ],
-      "max_files": 1,
-      "max_size": 10
+      "props": {
+        "title": "Slides",
+        "accept": [
+          "pdf",
+          "presentation"
+        ],
+        "maxFiles": 1,
+        "maxSize": 10
+      },
+      "key": "q3"
     }
-  ],
-  "publish": false
+  ]
 }
 ```
 
-**Next in this collection** · [Build a feature prioritization grid](build-a-feature-prioritization-grid.md)
+Next → [Build a feature prioritization grid](build-a-feature-prioritization-grid.md)

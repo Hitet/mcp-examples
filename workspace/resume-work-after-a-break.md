@@ -12,22 +12,24 @@ Recent activity can include views. Do not infer authorship or completion from th
 
 ## MCP arguments
 
-Replace `FILE_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `FILE_ID` with values from the selected file or prior results.
 
-### 1. [`list_recent`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#list_recent)
+### 1. [`list_files`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#list_files)
 
 ```json
 {
+  "view": "recent",
   "limit": 8
 }
 ```
 
-### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "FILE_ID"
+  "id": "FILE_ID",
+  "detail": "full"
 }
 ```
 
-**Next in this collection** · [Choose a team workspace for meeting notes](choose-a-team-workspace-for-meeting-notes.md)
+Next → [Choose a team workspace for meeting notes](choose-a-team-workspace-for-meeting-notes.md)

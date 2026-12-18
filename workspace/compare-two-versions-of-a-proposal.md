@@ -12,22 +12,24 @@ Compare content, not just titles. Report which document you treated as the basel
 
 ## MCP arguments
 
-Replace `BASELINE_DOC_ID`, `REVISED_DOC_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples) · Replace `BASELINE_DOC_ID`, `REVISED_DOC_ID` with values from the selected file or prior results.
 
-### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
-
-```json
-{
-  "id": "BASELINE_DOC_ID"
-}
-```
-
-### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/discovery.md#get_file)
+### 1. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
 
 ```json
 {
-  "id": "REVISED_DOC_ID"
+  "id": "BASELINE_DOC_ID",
+  "detail": "full"
 }
 ```
 
-**Next in this collection** · [Check for duplicate project boards](check-for-duplicate-project-boards.md)
+### 2. [`get_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#get_file)
+
+```json
+{
+  "id": "REVISED_DOC_ID",
+  "detail": "full"
+}
+```
+
+Next → [Check for duplicate project boards](check-for-duplicate-project-boards.md)

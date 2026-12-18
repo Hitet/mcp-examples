@@ -2,8 +2,6 @@
 
 [All examples](../README.md) / [Software engineering](README.md) · **Creates files**
 
-A reporting service is switching to a new data store. Keep the release reversible until output matches.
-
 ## Prompt
 
 > Create "Release checklist board" in Hitet with lists Queued → Implementing → Verified. Put both tasks in Queued with their own checklists. Build parity fixtures: Include leap day, Include empty date range. Document rollback: Identify read switch, Rehearse in staging. Add this rule to the first card: Keep rollback open until someone other than the author can follow it.
@@ -14,52 +12,74 @@ Both cards should still be in Queued. Keep rollback open until someone other tha
 
 ## MCP arguments
 
-Replace `KANBAN_ID` with values from your selected files or earlier results. Use each block as the arguments for its named tool. [How to run examples](../README.md#how-to-use-the-examples)
+[How to run examples](../README.md#how-to-use-the-examples)
 
-### 1. [`create_kanban`](https://github.com/Hitet/mcp/blob/main/docs/kanban.md#create_kanban)
+### 1. [`create_file`](https://github.com/Hitet/mcp/blob/main/docs/tools.md#create_file)
 
 ```json
 {
+  "kind": "kanban",
   "title": "Release checklist board",
-  "lists": [
+  "operations": [
     {
-      "title": "Queued"
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Queued"
+      },
+      "key": "list0"
     },
     {
-      "title": "Implementing"
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Implementing"
+      },
+      "key": "list1"
     },
     {
-      "title": "Verified"
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Verified"
+      },
+      "key": "list2"
+    },
+    {
+      "op": "add",
+      "type": "card",
+      "props": {
+        "title": "Build parity fixtures",
+        "description": "Keep rollback open until someone other than the author can follow it.",
+        "checklist": [
+          {
+            "text": "Include leap day"
+          },
+          {
+            "text": "Include empty date range"
+          }
+        ]
+      },
+      "parent": "list0"
+    },
+    {
+      "op": "add",
+      "type": "card",
+      "props": {
+        "title": "Document rollback",
+        "checklist": [
+          {
+            "text": "Identify read switch"
+          },
+          {
+            "text": "Rehearse in staging"
+          }
+        ]
+      },
+      "parent": "list0"
     }
   ]
 }
 ```
 
-### 2. [`add_kanban_cards`](https://github.com/Hitet/mcp/blob/main/docs/kanban.md#add_kanban_cards)
-
-```json
-{
-  "kanban_id": "KANBAN_ID",
-  "cards": [
-    {
-      "title": "Build parity fixtures",
-      "list": "Queued",
-      "checklist": [
-        "Include leap day",
-        "Include empty date range"
-      ],
-      "description": "Keep rollback open until someone other than the author can follow it."
-    },
-    {
-      "title": "Document rollback",
-      "list": "Queued",
-      "checklist": [
-        "Identify read switch",
-        "Rehearse in staging"
-      ]
-    }
-  ]
-}
-```
-
-**Next in this collection** · [Developer experience survey](developer-experience-survey.md)
+Next → [Developer experience survey](developer-experience-survey.md)
